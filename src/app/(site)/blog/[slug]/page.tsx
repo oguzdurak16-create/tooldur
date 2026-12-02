@@ -12,6 +12,11 @@ import { getBlogVisual } from '@/lib/visualAssets';
 export const revalidate = false;
 
 const BASE = 'https://www.tooldur.com';
+const M12_GUIDE_SLUG = 'm12-kilavuz-matkap-capi-kac-mm';
+const m12GuideCopy = {
+  title: 'M12 Kılavuz Matkap Çapı Kaç mm? Ø10,2 mm',
+  description: 'M12 × 1,75 kaba diş için Ø10,2 mm matkap kullanılır. M12 × 1,5 için Ø10,5 mm, M12 × 1,25 için yaklaşık Ø10,8 mm. Hatveye göre ön delik çapını karşılaştırın.',
+};
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -24,30 +29,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const post = getBlogPost(slug);
   if (!post) return {};
   const visual = getBlogVisual(post);
+  const { title, description } = slug === M12_GUIDE_SLUG ? m12GuideCopy : post;
 
   return {
-    title: post.title,
-    description: post.description,
+    title,
+    description,
     keywords: post.keywords,
     alternates: {
       canonical: `${BASE}/blog/${post.slug}`,
       ...(getEnglishGuide(post.slug) ? { languages: languageAlternates('blog-post', post.slug) } : {}),
     },
     openGraph: {
-      title: post.title,
-      description: post.description,
+      title,
+      description,
       url: `${BASE}/blog/${post.slug}`,
       type: 'article',
       publishedTime: post.date,
       modifiedTime: post.date,
       authors: ['Tooldur'],
       siteName: 'Tooldur',
-      images: [{ url: visual.og, width: 1200, height: 630, alt: `${post.title} – ${visual.alt}` }],
+      images: [{ url: visual.og, width: 1200, height: 630, alt: `${title} – ${visual.alt}` }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
-      description: post.description,
+      title,
+      description,
       images: [visual.og],
     },
   };
@@ -58,6 +64,11 @@ export default async function BlogDetailPage({ params }: PageProps) {
   const post = getBlogPost(slug);
   if (!post) notFound();
 
+  const isM12Guide = slug === M12_GUIDE_SLUG;
+  const { title, description } = isM12Guide ? m12GuideCopy : post;
+  const m12Calculator = isM12Guide
+    ? post.relatedTools.find(({ href }) => href.startsWith('/arac/kilavuz-matkap-hesaplama?'))
+    : undefined;
   const visual = getBlogVisual(post);
   const postTerms = new Set([post.category, ...post.keywords].map((item) => item.toLocaleLowerCase('tr-TR')));
   const relatedArticles = blogPosts
@@ -82,8 +93,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
       {
         '@type': 'Article',
         '@id': `${BASE}/blog/${post.slug}#article`,
-        headline: post.title,
-        description: post.description,
+        headline: title,
+        description,
         datePublished: post.date,
         dateModified: post.date,
         inLanguage: 'tr-TR',
@@ -97,7 +108,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: BASE },
           { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE}/blog` },
-          { '@type': 'ListItem', position: 3, name: post.title, item: `${BASE}/blog/${post.slug}` },
+          { '@type': 'ListItem', position: 3, name: title, item: `${BASE}/blog/${post.slug}` },
         ],
       },
     ],
@@ -207,12 +218,18 @@ export default async function BlogDetailPage({ params }: PageProps) {
         <div className="td-post-main">
           <Link href="/blog" className="td-post-back">← Bloga dön</Link>
           <div className="td-post-badge"><BookOpen size={16} /> {post.category}</div>
-          <h1>{post.title}</h1>
-          <p className="td-post-desc">{post.description}</p>
+          <h1>{title}</h1>
+          <p className="td-post-desc">{description}</p>
           <div className="td-post-meta">
             <span><CalendarDays size={15} /> {post.date}</span>
             <span><Clock size={15} /> {post.readTime}</span>
           </div>
+
+          {m12Calculator && (
+            <Link href={m12Calculator.href} className="td-tool-link" style={{ marginBottom: 24 }}>
+              M12 × 1,75 için hesabı aç <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          )}
 
           <figure className="td-post-cover">
             <Image
