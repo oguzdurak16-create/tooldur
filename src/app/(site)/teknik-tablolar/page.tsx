@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Circle, Gauge, GitCommitHorizontal, KeyRound, Ruler } from 'lucide-react';
-import styles from '../reference.module.css';
+import styles from './reference.module.css';
 import { Favorites } from './favorites';
 import { referencePath, references } from './reference-data';
 

@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import styles from '../reference.module.css';
+import styles from './reference.module.css';
 import { externalRings, internalRings, keyways, pipes, type ReferenceSlug } from './reference-data';
 
 const formatter = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 3 });

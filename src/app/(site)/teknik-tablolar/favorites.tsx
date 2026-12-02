@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Star } from 'lucide-react';
 import { useState, useSyncExternalStore } from 'react';
-import styles from '../reference.module.css';
+import styles from './reference.module.css';
 import { referencePath, references, type ReferenceSlug } from './reference-data';
 
 const key = 'tooldur-technical-reference-favorites';

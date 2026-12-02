@@ -6,7 +6,7 @@ import { getEnglishGuide } from '@/data/englishBlog';
 import { mgStories, MG_SITE_PUBLISHED_AT } from '@/data/mgStories';
 import { getIndexableCategories, getIndexableTools } from '@/lib/seoFocus';
 import { BASE_URL, getLocalizedPath, type Locale } from '@/lib/siteLanguage';
-import { referencePath, referencePublishedAt, references } from '@/app/(reference)/teknik-tablolar/reference-data';
+import { referencePath, referencePublishedAt, references } from '@/app/(site)/teknik-tablolar/reference-data';
 
 const BASE = BASE_URL;
 // ES/ZH/HI/AR remain available to visitors but are intentionally noindex until

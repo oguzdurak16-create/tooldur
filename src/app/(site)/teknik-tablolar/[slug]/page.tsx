@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
-import styles from '../../reference.module.css';
+import styles from '../reference.module.css';
 import { FavoriteButton } from '../favorites';
 import { referencePath, references, sources } from '../reference-data';
 import { ReferenceTool } from '../reference-tools';
