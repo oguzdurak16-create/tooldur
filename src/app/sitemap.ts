@@ -6,6 +6,7 @@ import { getEnglishGuide } from '@/data/englishBlog';
 import { mgStories, MG_SITE_PUBLISHED_AT } from '@/data/mgStories';
 import { getIndexableCategories, getIndexableTools } from '@/lib/seoFocus';
 import { BASE_URL, getLocalizedPath, type Locale } from '@/lib/siteLanguage';
+import { referencePath, referencePublishedAt, references } from '@/app/(reference)/teknik-tablolar/reference-data';
 
 const BASE = BASE_URL;
 // ES/ZH/HI/AR remain available to visitors but are intentionally noindex until
@@ -128,6 +129,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...localizedStatic,
     ...trOnlyStatic,
+    ...[referencePath, ...references.map(({ slug }) => `${referencePath}/${slug}`)].map((path) => ({
+      url: `${BASE}${path}`,
+      lastModified: new Date(referencePublishedAt),
+    })),
     { url: `${BASE}${bushingGuidePath}`, lastModified: new Date(bushingGuideDate) },
     ...categoryPages,
     ...toolPages,
