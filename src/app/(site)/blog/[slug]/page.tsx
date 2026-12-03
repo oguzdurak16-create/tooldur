@@ -231,6 +231,12 @@ export default async function BlogDetailPage({ params }: PageProps) {
             </Link>
           )}
 
+          {slug === 'segman-kanali-olcusu-nasil-belirlenir' && (
+            <Link href="/teknik-tablolar/segman-kanal-olculeri" className="td-tool-link" style={{ marginBottom: 24 }}>
+              DIN 471/472 kanal ölçüsünü bul <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          )}
+
           <figure className="td-post-cover">
             <Image
               src={visual.src}
