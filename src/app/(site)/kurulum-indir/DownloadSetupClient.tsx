@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Download, Lock, ShieldCheck, HeartHandshake, MonitorCog, PanelRight, Ruler, Copy, ListChecks, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Download, Lock, ShieldCheck, HeartHandshake, PanelRight, Ruler, Copy, ListChecks, CheckCircle2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
 type SetupFile = {
@@ -30,19 +30,10 @@ const FILES: SetupFile[] = [
     key: 'solidworks',
     title: 'TooldurCAD SolidWorks Setup',
     desc: 'Lisanslı SOLIDWORKS kullanıcıları için görev bölmesi paneli ve CAD destek araçları kurulum paketi.',
-    fileName: 'TooldurCAD-SolidWorks-Setup-v1.0.3.exe',
-    version: 'v1.0.3',
-    size: '2.46 MB',
-    updatedAt: '01.06.2026',
-  },
-  {
-    key: 'universal',
-    title: 'TooldurCAD Universal Lite Setup',
-    desc: 'Bağımsız masaüstü kullanım için hafif TooldurCAD kurulum paketi.',
-    fileName: 'TooldurCAD-Universal-Lite-Setup-v1.0.3.exe',
-    version: 'v1.0.3',
-    size: '2.05 MB',
-    updatedAt: '01.06.2026',
+    fileName: 'TooldurCAD-SolidWorks-Setup-v1.0.37.exe',
+    version: 'v1.0.37',
+    size: '3,24 MB',
+    updatedAt: '07.12.2026',
   },
 ];
 
@@ -68,25 +59,10 @@ const SCREENSHOTS: CadShot[] = [
     width: 363,
     height: 978,
   },
-  {
-    src: '/tooldurcad/desktop-kama-genis-ekran.png',
-    title: 'Masaüstü geniş ekran görünümü',
-    desc: 'Hesap formu, ana sonuçlar, işleme önerileri, tolerans kartları ve kopyalanabilir teknik çağrı geniş panelde görüntülenir.',
-    width: 1919,
-    height: 1026,
-  },
-  {
-    src: '/tooldurcad/desktop-kilavuz-matkap.png',
-    title: 'Kılavuz / matkap hesabı',
-    desc: 'Vida ölçüsüne göre hatve, kılavuz matkap çapı, boşluk deliği, iç/dış diş önerileri ve pah bilgisi üretilir.',
-    width: 1919,
-    height: 1026,
-  },
 ];
 
 const FEATURE_LIST = [
   'SolidWorks içinde yan panel olarak kullanılabilir.',
-  'Aynı araçlar bağımsız masaüstü penceresinde de çalışır.',
   'Hesap sonucunu teknik çağrı formatında kopyalamaya uygundur.',
   'Tolerans, yüzey ve işleme notlarını tasarımcıya hızlı verir.',
   'Mekanik tasarımda sık kullanılan ölçü tablolarını tek ekranda toplar.',
@@ -130,7 +106,7 @@ export default function DownloadSetupClient() {
 
       window.location.href = data.signedUrl;
     } catch (e: any) {
-      setError(e?.message || 'İndirme başlatılamadı. Bucket adı, dosya adı ve Storage policy ayarlarını kontrol edin.');
+      setError(e?.message || 'İndirme başlatılamadı. Yeniden giriş yapıp tekrar deneyin.');
     } finally {
       setLoadingKey(null);
     }
@@ -140,23 +116,22 @@ export default function DownloadSetupClient() {
     <main style={{ minHeight: '80vh', padding: '56px 16px 80px', background: 'var(--bg)' }}>
       <section className="td-container" style={{ maxWidth: 1180 }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 13px', borderRadius: 999, background: 'rgba(255,177,27,.1)', border: '1px solid rgba(255,177,27,.22)', color: 'var(--amber)', fontWeight: 900, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase' }}>
-          TooldurCAD · Güncel sürüm v1.0.3
+          TooldurCAD · Güncel sürüm v1.0.37
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.05fr) minmax(300px, .95fr)', gap: 26, alignItems: 'center', marginTop: 18 }} className="tdcad-hero-grid">
           <div>
             <h1 style={{ margin: '0 0 12px', color: 'var(--ink)', fontSize: 'clamp(34px, 5vw, 58px)', lineHeight: 1.02, letterSpacing: '-.05em' }}>
-              TooldurCAD v1.0.3 kurulum dosyaları
+              TooldurCAD v1.0.37 SOLIDWORKS eklentisi
             </h1>
 
             <p style={{ maxWidth: 790, color: 'var(--ink-3)', fontSize: 17, lineHeight: 1.75, marginBottom: 22 }}>
-              TooldurCAD v1.0.3, mekanik tasarım sırasında sık kullanılan hesapları SolidWorks içinde veya bağımsız masaüstü panelinde hızlıca çalıştırmak için geliştirilen CAD destek aracıdır. Kama, segman, kılavuz/matkap, tolerans, rulman geçme, O-ring kanalı, yüzey pürüzlülüğü ve benzeri araçları tek yerde toplar.
+              TooldurCAD, mekanik tasarım sırasında sık kullanılan hesapları SOLIDWORKS görev bölmesinde hızlıca çalıştırmak için geliştirilen bir eklentidir. Kama, segman, kılavuz/matkap, tolerans, rulman geçme, O-ring kanalı, yüzey pürüzlülüğü ve benzeri araçları tek yerde toplar.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12, marginBottom: 24 }}>
               {[
                 { icon: PanelRight, title: 'SolidWorks Paneli', text: 'Yan görev bölmesinden hızlı kullanım' },
-                { icon: MonitorCog, title: 'Masaüstü Modu', text: 'Geniş ekranda bağımsız hesap paneli' },
                 { icon: Copy, title: 'Teknik Çağrı', text: 'Sonucu kopyalanabilir çağrıya dönüştürür' },
               ].map((item) => {
                 const Icon = item.icon;
@@ -219,9 +194,9 @@ export default function DownloadSetupClient() {
         <section id="ekranlar" style={{ marginTop: 34 }}>
           <div style={{ marginBottom: 16 }}>
             <div style={{ color: 'var(--amber)', fontWeight: 900, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 8 }}>Ekran görüntüleri</div>
-            <h2 style={{ margin: 0, color: 'var(--ink)', fontSize: 'clamp(26px, 4vw, 38px)', letterSpacing: '-.05em' }}>SolidWorks paneli ve masaüstü görünümü</h2>
+            <h2 style={{ margin: 0, color: 'var(--ink)', fontSize: 'clamp(26px, 4vw, 38px)', letterSpacing: '-.05em' }}>SOLIDWORKS görev bölmesi</h2>
             <p style={{ margin: '9px 0 0', color: 'var(--ink-3)', lineHeight: 1.65, maxWidth: 760 }}>
-              Aşağıdaki görseller programın SolidWorks içi dar panel kullanımını ve bağımsız geniş ekran kullanımını gösterir.
+              Aşağıdaki görseller eklentinin SOLIDWORKS içindeki görev bölmesini gösterir.
             </p>
           </div>
 
@@ -252,7 +227,7 @@ export default function DownloadSetupClient() {
             <div style={{ color: 'var(--amber)', fontWeight: 900, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 8 }}>Üyelere özel indirme</div>
             <h2 style={{ margin: 0, color: 'var(--ink)', fontSize: 'clamp(26px, 4vw, 38px)', letterSpacing: '-.05em' }}>Kurulum dosyaları</h2>
             <p style={{ maxWidth: 760, color: 'var(--ink-3)', fontSize: 16, lineHeight: 1.7, margin: '9px 0 0' }}>
-              TooldurCAD v1.0.3 Universal Lite ve SolidWorks destek kurulum dosyalarını indirmek için üye girişi gerekir. Linkler her indirmede kısa süreli ve üyeye özel oluşturulur.
+              SOLIDWORKS eklentisinin çevrimdışı kurulum dosyasını indirmek için üye girişi gerekir. İndirme bağlantısı kısa süreli ve üyeye özeldir.
             </p>
           </div>
 
@@ -272,11 +247,26 @@ export default function DownloadSetupClient() {
                 </div>
                 <button onClick={() => downloadFile(file)} disabled={loadingKey === file.key} style={{ width: '100%', minHeight: 48, marginTop: 'auto', borderRadius: 15, border: '1px solid rgba(255,177,27,.22)', background: user ? 'linear-gradient(180deg, #ffd47a, #ffb11b)' : 'rgba(255,255,255,.05)', color: user ? '#090d15' : 'var(--ink-3)', fontWeight: 900, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 9 }}>
                   {user ? <Download size={17} /> : <Lock size={17} />}
-                  {loadingKey === file.key ? 'Link hazırlanıyor...' : user ? 'İndir' : 'Üye girişi gerekli'}
+                  {loadingKey === file.key ? 'Bağlantı hazırlanıyor…' : user ? 'Setup (.exe) indir' : 'Giriş yap ve indir'}
                 </button>
               </article>
             ))}
           </div>
+          <section aria-labelledby="kurulum-adimlari" style={{ marginTop: 20, padding: 22, borderRadius: 20, border: '1px solid var(--border)', color: 'var(--ink-2)', lineHeight: 1.7 }}>
+            <h3 id="kurulum-adimlari" style={{ margin: '0 0 8px', color: 'var(--ink)', fontSize: 22 }}>Nasıl kurulur?</h3>
+            <p style={{ margin: '0 0 10px' }}>Gerekenler: 64 bit Windows, kurulu SOLIDWORKS ve .NET Framework 4.8. Derleyici veya SDK gerekmez; dosyayı indirdikten sonra eklenti kurulumu internet bağlantısı istemez.</p>
+            <ol style={{ paddingInlineStart: 24, margin: '0 0 12px', listStyle: 'decimal' }}>
+              <li>Setup dosyasını indirin ve açıksa SOLIDWORKS’ü kapatın.</li>
+              <li>Setup dosyasına sağ tıklayın, <strong>Yönetici olarak çalıştır</strong> seçeneğini seçin ve Windows izin ekranını onaylayın.</li>
+              <li>Kurulum başarı mesajı verince SOLIDWORKS’ü açın. <strong>Araçlar → Eklentiler</strong> (Tools → Add-Ins) bölümünden <strong>Tooldur CAD Yardımcısı</strong> kutusunu işaretleyin. Her açılışta yüklenmesi için başlangıç kutusunu da işaretleyebilirsiniz.</li>
+            </ol>
+            <p style={{ margin: 0 }}>Kurulum hata verirse günlük dosyası: <code style={{ overflowWrap: 'anywhere' }}>%TEMP%\TooldurCAD_1.0.37_offline_install.log</code></p>
+            <details style={{ marginTop: 10 }}>
+              <summary>İndirme doğrulaması (SHA-256)</summary>
+              <p style={{ margin: '6px 0' }}>Kurulum dosyası dijital olarak imzalanmamıştır. Dosyayı yalnızca bu resmi Tooldur sayfasından indirin.</p>
+              <code style={{ overflowWrap: 'anywhere' }}>70b2907433d4f97b077eaa5e3f61cb2b0dc2a9d9d83e72cf48b9cc52bb714ea3</code>
+            </details>
+          </section>
         </section>
 
         <div id="destek" style={{ marginTop: 30, border: '1px solid rgba(255,177,27,.16)', borderRadius: 22, padding: 22, background: 'linear-gradient(135deg, rgba(255,177,27,.09), rgba(255,255,255,.03))' }}>

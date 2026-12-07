@@ -5,11 +5,11 @@ import { Download, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'TooldurCAD Download | English',
-  description: 'Download TooldurCAD v1.0.3 SolidWorks helper and Universal Lite setup files. Independent engineering helper for machine designers.',
+  description: 'Download the TooldurCAD v1.0.37 offline Windows installer for SOLIDWORKS. Independent engineering helper for machine designers.',
   alternates: { canonical: 'https://www.tooldur.com/en/tooldurcad' },
   openGraph: {
     title: 'TooldurCAD Download | English',
-    description: 'Download TooldurCAD v1.0.3 SolidWorks helper and Universal Lite setup files. Independent engineering helper for machine designers.',
+    description: 'Download the TooldurCAD v1.0.37 offline Windows installer for SOLIDWORKS. Independent engineering helper for machine designers.',
     url: 'https://www.tooldur.com/en/tooldurcad',
     type: 'website',
     locale: 'en_US',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'TooldurCAD Download | English',
-    description: 'SolidWorks helpers and Universal Lite setup files for machine design workflows.',
+    description: 'Offline Windows installer for the TooldurCAD SOLIDWORKS add-in.',
     images: ['/visuals/topics/tool-software-og.webp'],
   },
 };
@@ -37,12 +37,7 @@ export default function EnglishTooldurCadPage() {
         <Link href="/kurulum-indir" style={{ textDecoration: 'none', border: '1px solid rgba(255,177,27,.24)', background: 'rgba(255,177,27,.08)', borderRadius: 22, padding: 22, display: 'grid', gap: 10, color: 'var(--ink)' }}>
           <Download color="var(--amber)" />
           <strong>TooldurCAD SolidWorks Setup</strong>
-          <span style={{ color: 'var(--ink-4)' }}>TooldurCAD-SolidWorks-Setup-v1.0.3.exe</span>
-        </Link>
-        <Link href="/kurulum-indir" style={{ textDecoration: 'none', border: '1px solid var(--border)', background: 'var(--bg-card)', borderRadius: 22, padding: 22, display: 'grid', gap: 10, color: 'var(--ink)' }}>
-          <Download color="var(--amber)" />
-          <strong>TooldurCAD Universal Lite</strong>
-          <span style={{ color: 'var(--ink-4)' }}>TooldurCAD-Universal-Lite-Setup-v1.0.3.exe</span>
+          <span style={{ color: 'var(--ink-4)' }}>TooldurCAD-SolidWorks-Setup-v1.0.37.exe</span>
         </Link>
       </div>
       <div style={{ marginTop: 24, border: '1px solid var(--border)', borderRadius: 20, padding: 18, color: 'var(--ink-4)', lineHeight: 1.65, display: 'flex', gap: 12 }}>
