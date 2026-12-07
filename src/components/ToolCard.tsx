@@ -11,6 +11,7 @@ import { getToolVisual } from '@/lib/visualAssets';
 interface ToolCardProps {
   tool: Tool;
   locale?: Locale;
+  href?: string;
 }
 
 const colorMap: Record<string, { accent: string; bg: string; soft: string }> = {
@@ -21,7 +22,7 @@ const colorMap: Record<string, { accent: string; bg: string; soft: string }> = {
   purple: { accent: '#c4b5fd', bg: 'rgba(196,181,253,0.12)', soft: 'rgba(196,181,253,0.08)' },
 };
 
-export default function ToolCard({ tool, locale = 'tr' }: ToolCardProps) {
+export default function ToolCard({ tool, locale = 'tr', href }: ToolCardProps) {
   const IconComponent = getIcon(tool.icon, Calculator);
   const category = getLocalizedCategoryById(tool.category, locale);
   const colors = colorMap[category?.color || 'yellow'] || colorMap.yellow;
@@ -36,7 +37,7 @@ export default function ToolCard({ tool, locale = 'tr' }: ToolCardProps) {
   } as CSSProperties;
 
   return (
-    <Link href={getToolHref(tool.slug, locale)} className="tool-card-link">
+    <Link href={href || getToolHref(tool.slug, locale)} className="tool-card-link">
       <article className="tool-card-modern" style={style}>
         <div className="tool-card-glow" />
 

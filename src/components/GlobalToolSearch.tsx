@@ -6,7 +6,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, Calculator, FolderKanban, Search, Wrench, X } from 'lucide-react';
 import type { Locale } from '@/lib/siteLanguage';
 import { getLocalizedPath } from '@/lib/siteLanguage';
-import { getLocalizedCategories, getLocalizedTools, getToolHref } from '@/lib/toolLocalization';
+import { getLocalizedCategories } from '@/lib/toolLocalization';
+import { getDiscoveryTools } from '@/lib/discoveryCatalog';
 import { discoveryQuickQueries, normalizeToolQuery, rankTools } from '@/lib/toolDiscovery';
 import { useModalDialog } from '@/hooks/useModalDialog';
 import { recordZeroSearch } from '@/lib/searchInsights';
@@ -31,7 +32,7 @@ export default function GlobalToolSearch({ locale }: Props) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const tools = useMemo(() => getLocalizedTools(locale), [locale]);
+  const tools = useMemo(() => getDiscoveryTools(locale), [locale]);
   const categories = useMemo(() => getLocalizedCategories(locale), [locale]);
   const categoryMap = useMemo(() => new Map(categories.map((item) => [item.id, item.name])), [categories]);
 
@@ -46,7 +47,7 @@ export default function GlobalToolSearch({ locale }: Props) {
     {
       href: getLocalizedPath(locale, 'tooldurcad'),
       title: 'TooldurCAD',
-      description: locale === 'tr' ? 'SolidWorks ve masaüstü mühendislik araçları.' : 'SolidWorks and desktop engineering utilities.',
+      description: locale === 'tr' ? 'SolidWorks eklentisi ve kurulum adımları.' : 'SOLIDWORKS add-in and setup instructions.',
       icon: Wrench,
       terms: 'cad cam solidworks eklenti addin desktop kurulum indir',
     },
@@ -127,7 +128,7 @@ export default function GlobalToolSearch({ locale }: Props) {
 
   const selectByIndex = (index: number) => {
     const destinations = [
-      ...matchedTools.map((tool) => getToolHref(tool.slug, locale)),
+      ...matchedTools.map((tool) => tool.href),
       ...matchedPages.map((page) => page.href),
     ];
     const destination = destinations[index];
@@ -180,7 +181,7 @@ export default function GlobalToolSearch({ locale }: Props) {
               {matchedTools.map((tool, index) => (
                 <Link
                   key={tool.slug}
-                  href={getToolHref(tool.slug, locale)}
+                  href={tool.href}
                   className={`td-command-result${activeIndex === index ? ' active' : ''}`}
                   onMouseEnter={() => setActiveIndex(index)}
                 >

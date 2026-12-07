@@ -1,18 +1,19 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
 import { useModalDialog } from '@/hooks/useModalDialog';
 import styles from './CookieConsent.module.css';
+import { ADSENSE_CLIENT, getAdConsent, isAdContentPath, publishAdConsent, subscribeAdConsent } from '@/lib/adPlacement';
 import { UI_TEXT, getLocaleFromPathname, getLocalizedPath } from '@/lib/siteLanguage';
 
 const COOKIE_CONSENT_KEY = 'tooldur_cookie_consent';
 const CONSENT_VERSION = 3;
 const GA_ID = 'G-J5SC4H2SQE';
 const ADS_ID = 'AW-877286241';
-const ADSENSE_CLIENT = 'ca-pub-4491868887846507';
+
 
 type ConsentType = {
   necessary: true;
@@ -86,7 +87,7 @@ function setDefaultDeniedConsent() {
   });
 }
 
-function removeGoogleCookies() {
+function removeGoogleCookies(advertisingOnly = false) {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
   const names = document.cookie
@@ -94,9 +95,7 @@ function removeGoogleCookies() {
     .map((cookie) => cookie.split('=')[0]?.trim())
     .filter(Boolean)
     .filter((name) =>
-      name.startsWith('_ga') ||
-      name.startsWith('_gid') ||
-      name.startsWith('_gat') ||
+      (!advertisingOnly && (name.startsWith('_ga') || name.startsWith('_gid') || name.startsWith('_gat'))) ||
       name.startsWith('_gcl') ||
       name.startsWith('__gads') ||
       name.startsWith('__gpi') ||
@@ -152,12 +151,6 @@ function loadGoogleTags(consent: ConsentType) {
     }
   });
 
-  if (consent.advertising) {
-    injectScript(
-      'tooldur-adsense-script',
-      `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`
-    );
-  }
 }
 
 function removeOptionalStorageAndAds() {
@@ -171,6 +164,14 @@ function removeOptionalStorageAndAds() {
 export default function CookieConsent() {
   const pathname = usePathname();
   const locale = getLocaleFromPathname(pathname);
+  const allowAds = useSyncExternalStore(subscribeAdConsent, getAdConsent, () => false);
+  useEffect(() => {
+    if (!allowAds || !isAdContentPath(pathname)) return;
+    injectScript(
+      'tooldur-adsense-script',
+      `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`,
+    );
+  }, [allowAds, pathname]);
   const t = UI_TEXT[locale].cookie;
   const [isVisible, setIsVisible] = useState(true);
   const [showSettings, setShowSettings] = useState(false);
@@ -204,6 +205,7 @@ export default function CookieConsent() {
         setConsent(parsed);
         setIsVisible(false);
         updateGoogleConsent(parsed);
+        publishAdConsent(parsed.advertising);
         if (parsed.analytics || parsed.advertising) loadGoogleTags(parsed);
         if (!parsed.analytics && !parsed.advertising) removeOptionalStorageAndAds();
       } catch {
@@ -223,13 +225,17 @@ export default function CookieConsent() {
       version: CONSENT_VERSION,
     };
 
+    const wasAdvertising = getAdConsent();
+    let saved = false;
     try {
       localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(nextConsent));
+      saved = true;
       if (!nextConsent.analytics) localStorage.removeItem('tooldur-traffic-browser');
     }
     catch { /* Apply this visit's choice even when persistent storage is blocked. */ }
     setConsent(nextConsent);
     updateGoogleConsent(nextConsent);
+    publishAdConsent(nextConsent.advertising);
     window.dispatchEvent(new Event('tooldur:analytics-consent'));
 
     if (nextConsent.analytics || nextConsent.advertising) {
@@ -238,6 +244,13 @@ export default function CookieConsent() {
       removeOptionalStorageAndAds();
     }
 
+    if (wasAdvertising && !nextConsent.advertising) {
+      // Removing a loaded script cannot undo its code. Restart without the ad
+      // script once the new preference has been persisted.
+      document.getElementById('tooldur-adsense-script')?.remove();
+      removeGoogleCookies(true);
+      if (saved) window.location.reload();
+    }
     document.documentElement.dataset.tdConsentKnown = 'true';
     setIsVisible(false);
     setShowSettings(false);

@@ -138,6 +138,16 @@ export default function CadViewer({ locale = 'tr' }: { locale?: CadLocale }) {
     }
   }
 
+  async function loadPracticeFile() {
+    try {
+      const response = await fetch('/cad-viewer/examples/tooldur-ornek-lama.step');
+      if (!response.ok) throw new Error('Sample STEP unavailable');
+      await load(new File([await response.blob()], 'tooldur-ornek-lama.step'));
+    } catch {
+      setError(copy.readError);
+    }
+  }
+
   function fit(direction?: Direction) {
     viewport.current?.fit(direction);
   }
@@ -167,6 +177,9 @@ export default function CadViewer({ locale = 'tr' }: { locale?: CadLocale }) {
           <FileUp size={17} aria-hidden /> {copy.open}
         </button>
         <div className={styles.tools}>
+          <button type="button" disabled={busy} onClick={() => void loadPracticeFile()}>
+            <Box size={16} aria-hidden /> {locale === 'tr' ? 'Örnek STEP aç' : 'Open sample STEP'}
+          </button>
           <button type="button" disabled={!extents} onClick={() => fit()}><Focus size={16} aria-hidden /> {copy.fit}</button>
           <button type="button" disabled={!extents} aria-pressed={wantMeasure} onClick={() => changeMode(!wantMeasure)}><Ruler size={16} aria-hidden /> {copy.measure}</button>
           <button type="button" disabled={!points.length} onClick={() => setPoints([])}><RotateCcw size={15} aria-hidden /> {copy.clear}</button>

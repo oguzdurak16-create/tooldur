@@ -17,6 +17,7 @@ const landing = {
     related: 'İlgili araçlar', tools: 'Tüm mühendislik araçları', sheet: 'Sac yerleşim hesabı', licenses: 'Görüntüleyici kaynakları ve lisanslar',
     locale: 'tr_TR', imageAlt: 'Tooldur DWG ve STEP görüntüleyici',
     sections: [
+      { title: 'Örnek ölçüm: 60 × 40 × 4 mm lama', body: 'Kendi çizimin yoksa “Örnek STEP aç” düğmesiyle düz lamayı yükle. Dış ölçülerde 60 × 40 × 4 mm görünür. Üst görünüşte uzun kenarın iki köşesini seçersen 60 mm, karşı köşeleri seçersen yaklaşık 72,11 mm ölçersin. Bu örnek ideal geometriyi gösterir, imalat toleransı içermez.' },
       { title: 'DWG veya STEP dosyası nasıl açılır?', body: 'Dosya aç düğmesine bas veya çizimini görüntüleyiciye sürükle. 35 MB’a kadar .dwg, .step ve .stp dosyaları desteklenir. Görüntüleyici WebGL 2 ile çalışır. Dosyan sunucuya yüklenmeden cihazında işlenir.' },
       { title: 'Çizimden nasıl ölçü alınır?', body: 'Mesafe ölç düğmesini aç ve çizimde iki nokta seç. İşaretçi yakın bir köşeyi yakalarsa ölçüm o köşeye oturur. Araç toplam mesafeyi, X, Y ve Z yönlerindeki farkları ve modelin dış ölçülerini gösterir.' },
       { title: 'DWG ve STEP ölçü birimleri', body: 'STEP modelleri milimetreye çevrilerek 3B açılır. DWG dosyasının birimi okunabiliyorsa otomatik seçilir. Birimsiz DWG’de doğru çizim birimini seçtikten sonra sonuç milimetreye çevrilir.' },
@@ -31,6 +32,7 @@ const landing = {
     related: 'Related tools', tools: 'Engineering calculators', sheet: 'Sheet layout calculator (Turkish)', licenses: 'Viewer source and licenses',
     locale: 'en_US', imageAlt: 'Tooldur online DWG and STEP viewer',
     sections: [
+      { title: 'Practice measurement: a 60 × 40 × 4 mm plate', body: 'Choose “Open sample STEP” to load a drawing without uploading your own. The outside dimensions are 60 × 40 × 4 mm. In top view, pick both ends of the long edge to measure 60 mm, or opposite corners to measure about 72.11 mm. This example is ideal geometry without manufacturing tolerances.' },
       { title: 'How to open a DWG or STEP file', body: 'Choose Open file or drop your drawing onto the viewer. It supports .dwg, .step and .stp files up to 35 MB. The viewer requires WebGL 2 and processes your file locally in the browser.' },
       { title: 'How to measure a CAD drawing', body: 'Select Measure distance and click two points in the drawing. A click near a supported corner snaps to that corner. The viewer reports the point-to-point distance, X, Y and Z offsets, and the overall dimensions of the model.' },
       { title: 'DWG and STEP measurement units', body: 'STEP models open in 3D with dimensions converted to millimeters. For DWG files, the viewer uses the drawing units when available. For a unitless DWG, select the unit used to draw the file before reading measurements in millimeters.' },

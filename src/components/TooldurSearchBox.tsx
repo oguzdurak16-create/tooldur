@@ -4,8 +4,9 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, ArrowRight, X } from 'lucide-react';
-import { tools, categories } from '@/data/tools';
+import { categories } from '@/data/tools';
 import { recordZeroSearch } from '@/lib/searchInsights';
+import { getDiscoveryTools } from '@/lib/discoveryCatalog';
 import { discoveryQuickQueries, normalizeToolQuery, rankTools } from '@/lib/toolDiscovery';
 import styles from './TooldurSearchBox.module.css';
 
@@ -74,7 +75,7 @@ export default function TooldurSearchBox({ compact = false }: { compact?: boolea
   }, [compact, normalizedQuery]);
 
   const matches = useMemo(() => {
-    return rankTools(tools, query)
+    return rankTools(getDiscoveryTools(), query)
       .slice(0, normalizedQuery ? 7 : 6)
       .map((tool) => ({ tool, category: categories.find((category) => category.id === tool.category) }));
   }, [normalizedQuery, query]);
@@ -108,7 +109,7 @@ export default function TooldurSearchBox({ compact = false }: { compact?: boolea
               document.getElementById(`${resultsId}-${next}`)?.scrollIntoView({ block: 'nearest' });
             } else if (event.key === 'Enter') {
               event.preventDefault();
-              router.push(`/arac/${matches[Math.max(activeIndex, 0)].tool.slug}`);
+              router.push(matches[Math.max(activeIndex, 0)].tool.href);
             }
           }}
           placeholder={compact ? 'Konu veya araç ara…' : 'Ne hesaplamak istiyorsun? Örn: metrik diş, sac ağırlık, kablo kesiti...'}
@@ -135,7 +136,7 @@ export default function TooldurSearchBox({ compact = false }: { compact?: boolea
             matches.map(({ tool, category }, index) => (
               <Link
                 key={tool.id}
-                href={`/arac/${tool.slug}`}
+                href={tool.href}
                 id={`${resultsId}-${index}`}
                 className={`${classes.result}${activeIndex === index ? ' active' : ''}`}
                 onMouseEnter={() => setActiveIndex(index)}

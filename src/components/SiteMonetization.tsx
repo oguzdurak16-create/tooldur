@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { getLocaleFromPathname, getLocalizedPath } from '@/lib/siteLanguage';
 
-const PUBLISHER_ID = 'ca-pub-4491868887846507';
+import { ADSENSE_CLIENT, getAdConsent, isAdContentPath, subscribeAdConsent } from '@/lib/adPlacement';
 
 type AdWindow = Window & { adsbygoogle?: Array<Record<string, unknown>> };
 
@@ -16,22 +16,25 @@ export default function SiteMonetization() {
   const isWorkspace = pathname === '/dashboard' || pathname === '/proje-yonetimi';
   const slot = process.env.NEXT_PUBLIC_ADSENSE_CONTENT_SLOT?.trim();
 
+  const adsAllowed = useSyncExternalStore(subscribeAdConsent, getAdConsent, () => false);
+  const showAd = Boolean(slot && adsAllowed && isAdContentPath(pathname));
+
   useEffect(() => {
-    if (!slot || isWorkspace) return;
+    if (!showAd) return;
     try {
       const adWindow = window as AdWindow;
       (adWindow.adsbygoogle = adWindow.adsbygoogle || []).push({});
     } catch {
       // Ad blockers and delayed consent can prevent initialization safely.
     }
-  }, [slot, isWorkspace]);
+  }, [showAd, pathname]);
 
   if (pathname === '/insanlik-testi' || isWorkspace) return null;
 
   return (
     <section aria-label={en ? 'Tooldur support and advertising' : 'Tooldur destek ve reklam alanı'} style={{ padding: '22px 16px 34px' }}>
       <div style={{ maxWidth: 1180, margin: '0 auto', display: 'grid', gap: 14 }}>
-        {slot ? (
+        {showAd ? (
           <aside
             aria-label={en ? 'Advertisement' : 'Reklam'}
             style={{
@@ -45,9 +48,10 @@ export default function SiteMonetization() {
           >
             <span style={{ display: 'block', marginBottom: 8, fontSize: 10, letterSpacing: '.12em', opacity: 0.55 }}>{en ? 'ADVERTISEMENT' : 'REKLAM'}</span>
             <ins
+              key={pathname}
               className="adsbygoogle"
               style={{ display: 'block', minHeight: 90 }}
-              data-ad-client={PUBLISHER_ID}
+              data-ad-client={ADSENSE_CLIENT}
               data-ad-slot={slot}
               data-ad-format="auto"
               data-full-width-responsive="true"
