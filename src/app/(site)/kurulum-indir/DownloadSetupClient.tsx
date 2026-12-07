@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import TooldurCadGallery, { TooldurCadPreview } from '@/components/TooldurCadGallery';
 import { ArrowRight, Download, Lock, ShieldCheck, HeartHandshake, PanelRight, Ruler, Copy, ListChecks, CheckCircle2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
@@ -16,14 +16,6 @@ type SetupFile = {
   updatedAt: string;
 };
 
-type CadShot = {
-  src: string;
-  title: string;
-  desc: string;
-  width: number;
-  height: number;
-};
-
 const BUCKET = 'tooldur-cad';
 const FILES: SetupFile[] = [
   {
@@ -34,30 +26,6 @@ const FILES: SetupFile[] = [
     version: 'v1.0.37',
     size: '3,24 MB',
     updatedAt: '07.12.2026',
-  },
-];
-
-const SCREENSHOTS: CadShot[] = [
-  {
-    src: '/tooldurcad/solidworks-kama-panel.png',
-    title: 'SolidWorks içinde hızlı kama hesabı',
-    desc: 'Mil çapı girilir, kama genişliği/yüksekliği, önerilen geçmeler ve teknik çağrı aynı panelde alınır.',
-    width: 359,
-    height: 969,
-  },
-  {
-    src: '/tooldurcad/solidworks-arac-listesi.png',
-    title: 'Görev panelinden araç seçimi',
-    desc: 'Kama, segman, kılavuz/matkap, tolerans, rulman geçme, O-ring kanalı, yüzey pürüzlülüğü ve daha fazlası tek listede toplanır.',
-    width: 357,
-    height: 971,
-  },
-  {
-    src: '/tooldurcad/solidworks-ic-segman.png',
-    title: 'İç segman kanalı önerisi',
-    desc: 'Delik çapına göre kanal çapı, kanal genişliği, H7/H8 önerileri ve katalog doğrulama notu gösterilir.',
-    width: 363,
-    height: 978,
   },
 ];
 
@@ -160,17 +128,7 @@ export default function DownloadSetupClient() {
             </div>
           </div>
 
-          <div style={{ border: '1px solid rgba(255,255,255,.08)', borderRadius: 24, padding: 10, background: 'var(--bg-card)', boxShadow: '0 24px 70px rgba(0,0,0,.3)' }}>
-            <Image
-              src="/visuals/topics/tool-software.webp"
-              alt="CAD ekranı, kumpas, dişli ve rulman bulunan TooldurCAD mühendislik çalışma alanı"
-              width={1600}
-              height={900}
-              priority
-              sizes="(max-width: 900px) 100vw, 48vw"
-              style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 18, border: '1px solid rgba(255,255,255,.08)' }}
-            />
-          </div>
+          <TooldurCadPreview />
         </div>
 
         <section style={{ marginTop: 34, border: '1px solid rgba(255,255,255,.08)', borderRadius: 24, padding: 24, background: 'rgba(255,255,255,.03)' }}>
@@ -191,36 +149,7 @@ export default function DownloadSetupClient() {
           </div>
         </section>
 
-        <section id="ekranlar" style={{ marginTop: 34 }}>
-          <div style={{ marginBottom: 16 }}>
-            <div style={{ color: 'var(--amber)', fontWeight: 900, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 8 }}>Ekran görüntüleri</div>
-            <h2 style={{ margin: 0, color: 'var(--ink)', fontSize: 'clamp(26px, 4vw, 38px)', letterSpacing: '-.05em' }}>SOLIDWORKS görev bölmesi</h2>
-            <p style={{ margin: '9px 0 0', color: 'var(--ink-3)', lineHeight: 1.65, maxWidth: 760 }}>
-              Aşağıdaki görseller eklentinin SOLIDWORKS içindeki görev bölmesini gösterir.
-            </p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
-            {SCREENSHOTS.map((shot) => (
-              <article key={shot.src} style={{ border: '1px solid rgba(255,255,255,.08)', borderRadius: 22, padding: 10, background: 'linear-gradient(180deg, var(--bg-card), var(--bg-card))', boxShadow: '0 20px 46px rgba(0,0,0,.18)' }}>
-                <a href={shot.src} target="_blank" rel="noreferrer" style={{ display: 'block', textDecoration: 'none' }}>
-                  <Image
-                    src={shot.src}
-                    alt={shot.title}
-                    width={shot.width}
-                    height={shot.height}
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    style={{ width: '100%', height: 260, objectFit: 'contain', display: 'block', borderRadius: 15, background: 'var(--bg-muted)', border: '1px solid rgba(255,255,255,.08)' }}
-                  />
-                </a>
-                <div style={{ padding: '13px 4px 4px' }}>
-                  <h3 style={{ margin: '0 0 6px', color: 'var(--ink)', fontSize: 17, letterSpacing: '-.03em' }}>{shot.title}</h3>
-                  <p style={{ margin: 0, color: 'var(--ink-3)', fontSize: 13.5, lineHeight: 1.6 }}>{shot.desc}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <TooldurCadGallery />
 
         <section id="indir" style={{ marginTop: 38 }}>
           <div style={{ marginBottom: 16 }}>

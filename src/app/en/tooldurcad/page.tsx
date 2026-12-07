@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import TooldurCadGallery, { TooldurCadPreview } from '@/components/TooldurCadGallery';
 import type { Metadata } from 'next';
 import { Download, ShieldCheck } from 'lucide-react';
 
@@ -30,9 +30,7 @@ export default function EnglishTooldurCadPage() {
       <p style={{ color: 'var(--amber)', fontWeight: 900, letterSpacing: '.12em', textTransform: 'uppercase', fontSize: 12 }}>TooldurCAD</p>
       <h1 style={{ color: 'var(--ink)', fontSize: 'clamp(34px,5vw,58px)', letterSpacing: '-.05em', margin: '0 0 14px' }}>CAD helper for machine design workflows</h1>
       <p style={{ color: 'var(--ink-3)', lineHeight: 1.75, maxWidth: 780, fontSize: 17 }}>TooldurCAD brings keyway, internal/external retaining ring, tap drill and technical drawing helper functions into a compact engineering workflow.</p>
-      <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', maxHeight: 500, marginTop: 26, borderRadius: 24, overflow: 'hidden', border: '1px solid var(--border)', boxShadow: '0 24px 64px rgba(0,0,0,.28)' }}>
-        <Image src="/visuals/topics/tool-software.webp" alt="TooldurCAD engineering workspace with CAD screen and mechanical parts" fill priority sizes="(max-width: 1120px) 100vw, 1120px" style={{ objectFit: 'cover' }} />
-      </div>
+      <div style={{ maxWidth: 680, marginTop: 26 }}><TooldurCadPreview locale="en" /></div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14, marginTop: 30 }}>
         <Link href="/kurulum-indir" style={{ textDecoration: 'none', border: '1px solid rgba(255,177,27,.24)', background: 'rgba(255,177,27,.08)', borderRadius: 22, padding: 22, display: 'grid', gap: 10, color: 'var(--ink)' }}>
           <Download color="var(--amber)" />
@@ -40,6 +38,7 @@ export default function EnglishTooldurCadPage() {
           <span style={{ color: 'var(--ink-4)' }}>TooldurCAD-SolidWorks-Setup-v1.0.37.exe</span>
         </Link>
       </div>
+      <TooldurCadGallery locale="en" />
       <div style={{ marginTop: 24, border: '1px solid var(--border)', borderRadius: 20, padding: 18, color: 'var(--ink-4)', lineHeight: 1.65, display: 'flex', gap: 12 }}>
         <ShieldCheck color="var(--amber)" /> TooldurCAD is an independent engineering helper. It is not an official, certified or endorsed product of Dassault Systèmes or SOLIDWORKS.
       </div>

@@ -1,0 +1,36 @@
+.preview,.art{background-color:#0a121f;background-image:radial-gradient(ellipse at 82% 6%,#382b1830 0,transparent 42%),url('/tooldurcad/screens/blueprint.webp');background-position:center;background-size:cover;color:#f4f7fc}
+.preview{border:1px solid #2d3c50;border-radius:24px;display:block;overflow:hidden;text-decoration:none;box-shadow:0 22px 55px #01040b56;max-width:100%}
+.previewMeta,.previewFooter{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 17px;background:#0b1425e8;color:#dce6f5;font-weight:650;font-size:12px}
+.previewMeta{border-bottom:1px solid #26364b}
+.previewMeta span{display:flex;align-items:center;gap:8px}
+.previewMeta i{width:7px;height:7px;border-radius:50%;background:#ffc153;box-shadow:0 0 0 4px #ffc15320}
+.previewFooter{border-top:1px solid #26364b}
+.previewFooter strong{color:#ffcc68}
+.heroStack{height:clamp(290px,36vw,475px);position:relative;overflow:hidden;isolation:isolate}
+.heroStack img{position:absolute;height:auto;border:1px solid #364459;border-radius:12px;box-shadow:0 16px 38px #000a}
+.primary{top:7%;left:9%;width:49%;z-index:2;transform:rotate(-3deg)}
+.secondary{top:17%;right:8%;width:46%;transform:rotate(6deg)}
+.preview:focus-visible,.imageLink:focus-visible,.open:focus-visible,.option:focus-visible{outline:3px solid #f6b849;outline-offset:3px}
+.section{margin-top:38px;scroll-margin-top:90px;min-width:0}
+.eyebrow{color:var(--amber);font-weight:850;font-size:12px;letter-spacing:.11em;margin:0 0 7px}
+.section h2{color:var(--ink);font-size:clamp(26px,4vw,38px);letter-spacing:-.045em;margin:0}
+.lead{color:var(--ink-3);max-width:66ch;line-height:1.65;margin:8px 0 17px}
+.gallery{display:grid;grid-template-columns:minmax(190px,.42fr) minmax(0,1fr);border:1px solid #2a394b;border-radius:22px;overflow:hidden;background:#0e1727;color:#f0f5ff}
+.controls{min-width:0;padding:13px;border-right:1px solid #2a394b;display:flex;flex-direction:column;gap:6px}
+.option{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;min-height:48px;text-align:left;background:#101c2e;border:1px solid transparent;border-radius:12px;color:#c8d6e9;font:inherit;font-size:13px;font-weight:700;padding:9px;cursor:pointer}
+.option > svg,.optionNumber{color:#adc2dc}
+.option[aria-pressed="true"]{background:#29231a;border-color:#715629;color:#ffdb88}
+.option[aria-pressed="true"] > svg,.option[aria-pressed="true"] .optionNumber{color:#ffcb63}
+.option:hover:not([aria-pressed="true"]){background:#182a40}
+.optionNumber{font-size:10px;letter-spacing:.08em}
+.figure{margin:0;min-width:0}
+.art{min-height:390px;display:grid;place-items:center;padding:20px;isolation:isolate}
+.imageLink{display:block;max-width:100%;border-radius:12px;overflow:hidden;border:1px solid #3b4a60;box-shadow:0 18px 52px #0009}
+.screenshot{display:block;max-width:100%;width:auto;height:auto;max-height:610px;object-fit:contain;background:#0a1220}
+.caption{display:flex;gap:13px;align-items:center;justify-content:space-between;padding:15px 18px;background:#0c1728;border-top:1px solid #29384e}
+.caption h3{margin:0 0 4px;color:#f0f5ff;font-size:17px;letter-spacing:-.02em}
+.caption p{margin:0;color:#bdcde1;line-height:1.55;font-size:13px;max-width:62ch}
+.open{color:#ffd477;display:inline-flex;gap:5px;align-items:center;flex-shrink:0;font-size:13px;font-weight:800;min-height:40px;padding:0 5px;text-decoration:none}
+.open:hover{text-decoration:underline}
+@media(max-width:710px){.gallery{grid-template-columns:minmax(0,1fr)}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-right:0;border-bottom:1px solid #2a394b}.art{min-height:0;padding:16px}.screenshot{max-height:540px}.heroStack{height:clamp(280px,70vw,455px)}}
+@media(max-width:405px){.option{grid-template-columns:16px minmax(0,1fr);font-size:12px;gap:6px}.optionNumber{display:none}.controls{padding:9px}.caption{align-items:flex-start;flex-direction:column;gap:3px}.open{padding-left:0}}
