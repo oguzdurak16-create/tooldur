@@ -56,6 +56,11 @@ export default function MgPage() {
               <a href="#konular" className={styles.primaryButton}>Konuları incele <ArrowRight size={17} /></a>
               <Link href="/araclar" className={styles.secondaryButton}><Wrench size={17} /> Hesaplama araçları</Link>
             </div>
+            <nav className={styles.heroActions} aria-label="Mühendis Gözüyle sosyal medya">
+              <a href="https://www.youtube.com/@muhendisgozuylex" className={styles.secondaryButton}>YouTube</a>
+              <a href="https://www.facebook.com/profile.php?id=61592280254693" className={styles.secondaryButton}>Facebook</a>
+              <a href="https://www.instagram.com/muhendisgozuylex/" className={styles.secondaryButton}>Instagram</a>
+            </nav>
             <div className={styles.sourceNote}>Buradaki teknik yazılar MG paylaşımlarından genişletilmiştir. Görseller, Mühendis Gözüyle sayfasında yayımlanan özgün gönderi görselleridir.</div>
           </div>
           <Link className={styles.featured} href={'/muhendis-gozuyle/' + featured.slug} aria-label={featured.title + ' yazısına git'}>
