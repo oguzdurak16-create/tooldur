@@ -94,11 +94,11 @@ function RingSketch({ outside }: { outside: boolean }) {
   );
 }
 
-function Segman({ maxDiameter = 300 }: { maxDiameter?: number }) {
+function Segman() {
   const [side, setSide] = useState<'external' | 'internal'>('external');
   const [diameter, setDiameter] = useState('25');
   const outside = side === 'external';
-  const rows = (outside ? externalRings : internalRings).filter(([size]) => size <= maxDiameter);
+  const rows = outside ? externalRings : internalRings;
   const row = rows.find(([size]) => number(diameter) === size);
   const standard = outside ? 'DIN 471' : 'DIN 472';
   const fmt = formatter.format;
@@ -152,7 +152,7 @@ function Segman({ maxDiameter = 300 }: { maxDiameter?: number }) {
           <p className={styles.note}>Teknik resim çağrısı (seçip kopyalayın): <strong>{callout}</strong></p>
           {special === 1 && <p className={styles.error}>Bu çap üretici kataloğunda yıldızlıdır. DIN kapsamını ve tedarik durumunu üreticiden doğrulayın.</p>}
         </>;
-      })() : <p className={styles.error} role="status">Bu nominal çap desteklenen katalog aralığında bulunmuyor. Listeden bir ölçü seçin; en yakın çapa otomatik yuvarlama yapılmaz.</p>}
+      })() : <p className={styles.error} role="status">Bu nominal çap katalogda bulunmuyor. Listeden bir ölçü seçin; en yakın çapa otomatik yuvarlama yapılmaz.</p>}
       <p className={styles.note}>Beneri normal seri katalog verileri. Derinlik sınırları nominal d₁ kabulüyle hesaplanır; gerçek mil/delik toleransı, eksenel yük ve omuz geometrisi ayrıca kontrol edilmelidir.</p>
       <details className={styles.details}>
         <summary>Seçili segman tipinin tüm ölçüleri ({rows.length})</summary>
@@ -272,9 +272,4 @@ const calculators = {
 export function ReferenceTool({ slug }: { slug: ReferenceSlug }) {
   const Calculator = calculators[slug];
   return <section className={styles.calculator} aria-label="Ölçü ve sonuç"><Calculator /></section>;
-}
-
-// The CAD Support workspace intentionally limits the displayed series to Ø100 mm.
-export function CadSupportRingTool() {
-  return <section className={styles.calculator} aria-label="DIN 471 ve DIN 472 segman ölçüleri"><Segman maxDiameter={100} /></section>;
 }
