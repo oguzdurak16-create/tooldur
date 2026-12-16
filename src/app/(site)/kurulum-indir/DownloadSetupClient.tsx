@@ -149,6 +149,14 @@ export default function DownloadSetupClient() {
           </div>
         </section>
 
+        <section style={{ marginTop: 24, padding: 20, border: '1px solid var(--border)', borderRadius: 16, background: 'var(--bg-card)' }}>
+          <h2 style={{ margin: '0 0 8px', fontSize: 21, color: 'var(--ink)' }}>Segman ve kanal ölçüleri</h2>
+          <p style={{ margin: '0 0 14px', color: 'var(--ink-3)', lineHeight: 1.6 }}>DIN 471 mil ve DIN 472 delik segmanları için toleranslı kanal çapı, H13 genişlik limitleri, minimum omuz mesafesi ve teknik resim çağrısını web aracında kontrol edin.</p>
+          <Link href="/teknik-tablolar/segman-kanal-olculeri" style={{ display: 'inline-flex', gap: 8, alignItems: 'center', fontWeight: 750, color: 'var(--accent-strong)' }}>
+            Segman hesaplayıcısını aç <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </section>
+
         <TooldurCadGallery />
 
         <section id="indir" style={{ marginTop: 38 }}>
