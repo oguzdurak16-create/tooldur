@@ -65,41 +65,98 @@ function Table({ headers, rows }: { headers: string[]; rows: ReadonlyArray<Reado
   );
 }
 
+// ISO 286 IT13, nominal groove width in mm; the catalogue uses H13 (zero lower deviation).
+function grooveWidthTolerance(m: number) {
+  return m <= 3 ? 0.14 : m <= 6 ? 0.18 : 0.22;
+}
+
+function RingSketch({ outside }: { outside: boolean }) {
+  const grooveY = outside ? 112 : 68;
+  return (
+    <svg viewBox="0 0 340 190" role="img" aria-label={outside ? 'DIN 471 mil kanalı yarım kesiti' : 'DIN 472 delik kanalı yarım kesiti'} style={{width: '100%', maxWidth: 480, display: 'block', margin: '1rem auto', color: 'var(--ink)'}}>
+      <path d={outside ? 'M35 90 H130 V112 H166 V90 H235 V150 H35 Z' : 'M35 90 H130 V68 H166 V90 H235 V35 H35 Z'} fill="var(--bg-muted)" stroke="currentColor" strokeWidth="1.8"/>
+      <path d="M25 150 H300" stroke="currentColor" strokeDasharray="10 4 2 4" opacity=".65"/>
+      <rect x="134" y={outside ? 75 : 72} width="28" height={outside ? 37 : 34} fill="var(--accent-strong)" opacity=".85"/>
+      <g stroke="currentColor" fill="none" strokeWidth="1">
+        <path d="M130 55 V90 M166 55 V90 M235 55 V90 M130 52 H166 M166 52 H235"/>
+        <path d="M130 52 l6 -3 m-6 3 l6 3 M166 52 l-6 -3 m6 3 l-6 3 M166 52 l6 -3 m-6 3 l6 3 M235 52 l-6 -3 m6 3 l-6 3"/>
+        <path d={'M235 90 H267 M166 '+grooveY+' H315 M267 90 V150 M315 '+grooveY+' V150'}/>
+        <path d="M267 90 l-3 6 m3 -6 l3 6 M267 150 l-3 -6 m3 6 l3 -6"/>
+        <path d={'M315 '+grooveY+' l-3 6 m3 -6 l3 6 M315 150 l-3 -6 m3 6 l3 -6'}/>
+      </g>
+      <g fill="currentColor" fontSize="12" textAnchor="middle">
+        <text x="148" y="45">m</text><text x="200" y="45">n min</text>
+        <text x="280" y="125" transform="rotate(-90 280 125)">d₁ / 2</text>
+        <text x="328" y="125" transform="rotate(-90 328 125)">d₂ / 2</text>
+        <text x="170" y="178">Şematik yarım kesit · ölçekli değildir</text>
+      </g>
+    </svg>
+  );
+}
+
 function Segman() {
   const [side, setSide] = useState<'external' | 'internal'>('external');
   const [diameter, setDiameter] = useState('25');
-  const rows = side === 'external' ? externalRings : internalRings;
-  // Only one size differs by type. Keep a valid reference size when switching types.
-  const row = rows.find(([size]) => Number(diameter) === size) || rows[0];
-  const [size, groove, width, thickness] = row;
   const outside = side === 'external';
+  const rows = outside ? externalRings : internalRings;
+  const row = rows.find(([size]) => number(diameter) === size);
+  const standard = outside ? 'DIN 471' : 'DIN 472';
+  const fmt = formatter.format;
+  const signed = (v: number) => v > 0 ? '+' + fmt(v) : fmt(v);
+  const range = (lo: number, hi: number) => fmt(lo) + ' – ' + fmt(hi) + ' mm';
+  const mm = (v: number) => fmt(v) + ' mm';
 
   return (
     <>
       <div className={styles.fields}>
-        <Select label="Segman nerede?" value={side} change={(value) => {
-          const next = value === 'internal' ? 'internal' : 'external';
-          const nextRows = next === 'internal' ? internalRings : externalRings;
-          if (!nextRows.some(([size]) => String(size) === diameter)) setDiameter('25');
-          setSide(next);
-        }}>
-          <option value="external">Mil üzerinde · DIN 471</option>
-          <option value="internal">Delik içinde · DIN 472</option>
+        <Select label="Segman tipi" value={side} change={(value) => setSide(value === 'internal' ? 'internal' : 'external')}>
+          <option value="external">Dış (mil) segmanı · DIN 471</option>
+          <option value="internal">İç (delik) segmanı · DIN 472</option>
         </Select>
-        <Select label={outside ? 'Mil dış çapı (d₁)' : 'Delik iç çapı (d₁)'} value={String(size)} change={setDiameter}>
+        <Input label={outside ? 'Mil çapı (d₁)' : 'Delik çapı (d₁)'} value={diameter} unit="mm" change={setDiameter}/>
+        <Select label="Katalog ölçüsü seç" value={row ? String(row[0]) : ''} change={setDiameter}>
+          <option value="">Ölçü seçin</option>
           {rows.map(([d]) => <option key={d} value={d}>Ø{d} mm</option>)}
         </Select>
       </div>
-      <Results rows={[
-        ['Kanal dibi çapı (d₂)', `Ø${formatter.format(groove)} mm`],
-        ['Kanal genişliği (m)', `${formatter.format(width)} mm`],
-        ['Radyal kanal derinliği', `${formatter.format(Math.abs(size - groove) / 2)} mm`],
-        ['Segman kalınlığı (s)', `${formatter.format(thickness)} mm`],
-      ]} />
-      <p className={styles.note}>Standart seri için seçili nominal ölçüler. İşlemeden önce katalogdan kanal toleransını, omuz mesafesini ve eksenel yükü doğrulayın.</p>
+      <RingSketch outside={outside}/>
+      {row ? (() => {
+        const [size, groove, width, thickness, hi, lo, n, d3, a, b, d5, sHi, sLo, d3Hi, d3Lo, special] = row;
+        const wt = grooveWidthTolerance(width);
+        const depth = Math.abs(size - groove) / 2;
+        const depthMax = outside ? (size - groove - lo) / 2 : (groove + hi - size) / 2;
+        const callout = standard + ' – Ø' + fmt(size) + ' × ' + fmt(thickness) + ' | Kanal Ø' + fmt(groove) + ' (' + signed(hi) + '/' + signed(lo) + ') | m ' + fmt(width) + ' H13 | n ≥ ' + mm(n);
+        return <>
+          <h2>Kanal ve imalat ölçüleri</h2>
+          <Results rows={[
+            ['Kanal dibi çapı (d₂)', 'Ø' + mm(groove)],
+            ['Kanal çapı toleransı', signed(hi) + ' / ' + signed(lo) + ' mm'],
+            ['Kanal çapı limitleri', range(groove + lo, groove + hi)],
+            ['Kanal genişliği (m)', mm(width) + ' H13'],
+            ['Genişlik limitleri', range(width, width + wt)],
+            ['Radyal kanal derinliği (t)', mm(depth)],
+            ['Derinlik limitleri (nominal d₁)', range(depth, depthMax)],
+            ['Uca minimum mesafe (n)', mm(n)],
+          ]}/>
+          <h2>Segman ölçüleri</h2>
+          <Results rows={[
+            ['Segman standardı', standard + ' – ' + fmt(size)],
+            ['Kalınlık (s)', mm(thickness)],
+            ['Kalınlık toleransı', signed(sHi) + ' / ' + signed(sLo) + ' mm'],
+            ['Serbest çap (d₃)', 'Ø' + mm(d3)],
+            ['Serbest çap toleransı', signed(d3Hi) + ' / ' + signed(d3Lo) + ' mm'],
+            ['Kulak yüksekliği (a max)', mm(a)],
+            ['Gövde genişliği (b yaklaşık)', mm(b)],
+            ['Pense deliği (d₅ min)', 'Ø' + mm(d5)],
+          ]}/>
+          <p className={styles.note}>Teknik resim çağrısı (seçip kopyalayın): <strong>{callout}</strong></p>
+          {special === 1 && <p className={styles.error}>Bu çap üretici kataloğunda yıldızlıdır. DIN kapsamını ve tedarik durumunu üreticiden doğrulayın.</p>}
+        </>;
+      })() : <p className={styles.error} role="status">Bu nominal çap katalogda bulunmuyor. Listeden bir ölçü seçin; en yakın çapa otomatik yuvarlama yapılmaz.</p>}
+      <p className={styles.note}>Beneri normal seri katalog verileri. Derinlik sınırları nominal d₁ kabulüyle hesaplanır; gerçek mil/delik toleransı, eksenel yük ve omuz geometrisi ayrıca kontrol edilmelidir.</p>
       <details className={styles.details}>
-        <summary>Seçili segman tipinin tüm ölçüleri</summary>
-        <Table headers={['Nominal Ø (mm)', 'Kanal Ø (mm)', 'Genişlik (mm)', 'Kalınlık (mm)']} rows={rows} />
+        <summary>Seçili segman tipinin tüm ölçüleri ({rows.length})</summary>
+        <Table headers={['Nominal Ø', 'Kanal Ø', 'm H13', 's', 'd₂ üst sapma', 'd₂ alt sapma', 'n min', 'd₃', 'a max', 'b yaklaşık', 'd₅ min']} rows={rows.map(r => r.slice(0, 11))}/>
       </details>
     </>
   );
