@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Gauge, Info, Wrench } from 'lucide-react';
-import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import { parseLocalizedNumber, parseGroupedNumber, formatSmartNumber } from '@/lib/calculator-utils';
 import type { Locale } from '@/lib/siteLanguage';
 
 const CLASSES: Record<string, { yieldStrength: number; ratio: number; note: string }> = {
@@ -42,7 +42,7 @@ export default function CivataTorkCalculator({ locale = 'tr' }: { locale?: Local
     if (!t || !g || !Number.isFinite(nut) || nut <= 0) return null;
 
     const autoPreload = t.area * g.yieldStrength * g.ratio;
-    const manual = parseLocalizedNumber(customPreload);
+    const manual = parseGroupedNumber(customPreload, numberLocale);
     const manualUsed = customPreload.trim() !== '';
     if (manualUsed && (!Number.isFinite(manual) || manual <= 0)) return null;
     const preload = manualUsed ? manual : autoPreload;
@@ -51,7 +51,7 @@ export default function CivataTorkCalculator({ locale = 'tr' }: { locale?: Local
     const high = torque * 1.15;
 
     return { t, g, preload, torque, low, high, autoPreload, manualUsed };
-  }, [thread, grade, k, customPreload]);
+  }, [thread, grade, k, customPreload, numberLocale]);
 
   return (
     <div className="space-y-6">

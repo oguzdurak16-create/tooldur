@@ -12,7 +12,7 @@ import {
   TicketPercent,
   Megaphone,
 } from 'lucide-react';
-import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import { parseLocalizedNumber, parseGroupedNumber, formatSmartNumber } from '@/lib/calculator-utils';
 
 const PAZARYERLERI = [
   { key: 'trendyol', ad: 'Trendyol' },
@@ -115,10 +115,10 @@ export default function PazaryeriFiyatHesaplamaCalculator() {
   const [ucretsizKargoAcik, setUcretsizKargoAcik] = useState(false);
 
   const hesap = useMemo(() => {
-    const alis = parseLocalizedNumber(alisFiyati) || 0;
-    const kargo = parseLocalizedNumber(kargoGideri) || 0;
-    const paket = parseLocalizedNumber(paketlemeGideri) || 0;
-    const diger = parseLocalizedNumber(digerGider) || 0;
+    const alis = parseGroupedNumber(alisFiyati) || 0;
+    const kargo = parseGroupedNumber(kargoGideri) || 0;
+    const paket = parseGroupedNumber(paketlemeGideri) || 0;
+    const diger = parseGroupedNumber(digerGider) || 0;
 
     const komisyon = (parseLocalizedNumber(komisyonOrani) || 0) / 100;
     const ekKesinti = (parseLocalizedNumber(ekKesintiOrani) || 0) / 100;
@@ -127,7 +127,7 @@ export default function PazaryeriFiyatHesaplamaCalculator() {
     const kupon = (parseLocalizedNumber(kuponOrani) || 0) / 100;
 
     const kargoBedeliNormal = kargo;
-    const esik = parseLocalizedNumber(ucretsizKargoEsigi) || 0;
+    const esik = parseGroupedNumber(ucretsizKargoEsigi) || 0;
 
     const toplamMaliyetNormal = alis + kargoBedeliNormal + paket + diger;
     if (toplamMaliyetNormal <= 0) return null;
@@ -136,7 +136,7 @@ export default function PazaryeriFiyatHesaplamaCalculator() {
     if (karModu === 'oran') {
       hedefKar = toplamMaliyetNormal * ((parseLocalizedNumber(hedefKarOrani) || 0) / 100);
     } else {
-      hedefKar = parseLocalizedNumber(hedefKarTutari) || 0;
+      hedefKar = parseGroupedNumber(hedefKarTutari) || 0;
     }
 
     const minimum = fiyatHesapla(

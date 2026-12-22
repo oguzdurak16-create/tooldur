@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Home, Sparkles, Info } from 'lucide-react';
-import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import { parseGroupedNumber, formatSmartNumber } from '@/lib/calculator-utils';
 
 // Kullanıcı tarafından sağlanan TÜFE oranları
 const TUFE: Record<string, number> = {
@@ -52,7 +52,7 @@ export default function KiraArtisHesaplamaCalculator() {
   const [yil, setYil] = useState(DEFAULT_YIL);
 
   const hesap = useMemo(() => {
-    const k = parseLocalizedNumber(kira) || 0;
+    const k = parseGroupedNumber(kira) || 0;
     if (k <= 0) return null;
 
     const ayKey = `${yil}-${String(ay).padStart(2, '0')}`;

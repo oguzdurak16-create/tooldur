@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { CreditCard, Sparkles, Info } from 'lucide-react';
-import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import { parseLocalizedNumber, parseGroupedNumber, formatSmartNumber } from '@/lib/calculator-utils';
 
 type PlanRow = {
   ay: number;
@@ -18,7 +18,7 @@ export default function KrediHesaplamaCalculator() {
   const [faiz, setFaiz] = useState('3.5');
 
   const hesap = useMemo(() => {
-    const t = parseLocalizedNumber(tutar) || 0;
+    const t = parseGroupedNumber(tutar) || 0;
     const v = parseInt(vade, 10) || 12;
     const f = parseLocalizedNumber(faiz) || 0;
     const aylikFaiz = f / 100;

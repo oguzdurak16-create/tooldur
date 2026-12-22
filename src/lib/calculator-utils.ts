@@ -1,7 +1,28 @@
+/**
+ * Türkçe (1.234,5) ve İngilizce (1,234.5) sayıları okur. Yalnız kesin olan binlik
+ * ayırıcılar kaldırılır; tek ayırıcılı "1.125" gibi değerler ondalık sayılır.
+ */
 export function parseLocalizedNumber(value: string): number {
-    const normalized = String(value ?? '').replace(',', '.').trim();
-    return normalized === '' ? Number.NaN : Number(normalized);
+  const text = String(value ?? '').trim();
+  if (text === '') return Number.NaN;
+  if (/^[+-]?[1-9]\d{0,2}(?:(?:\.\d{3})+,\d+|(?:\.\d{3}){2,})$/.test(text)) {
+    return Number(text.replace(/\./g, '').replace(',', '.'));
   }
+  if (/^[+-]?[1-9]\d{0,2}(?:(?:,\d{3})+\.\d+|(?:,\d{3}){2,})$/.test(text)) {
+    return Number(text.replace(/,/g, ''));
+  }
+  return Number(text.replace(',', '.'));
+}
+
+/**
+ * Tutar ve kuvvet (N) gibi üç ondalık hane beklenmeyen alanlar içindir:
+ * Türkçede "27.840", İngilizcede "27,840" yirmi yedi bin sekiz yüz kırk okunur.
+ */
+export function parseGroupedNumber(value: string, locale = 'tr-TR'): number {
+  const text = String(value ?? '').trim();
+  const grouped = locale.startsWith('en') ? /^[1-9]\d{0,2}(?:,\d{3})+$/ : /^[1-9]\d{0,2}(?:\.\d{3})+$/;
+  return grouped.test(text) ? Number(text.replace(/[.,]/g, '')) : parseLocalizedNumber(text);
+}
 
   export function formatSmartNumber(
     value: number,

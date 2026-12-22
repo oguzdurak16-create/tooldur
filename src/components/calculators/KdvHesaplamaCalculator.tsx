@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Receipt, Sparkles, Megaphone } from 'lucide-react';
-import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import { parseGroupedNumber, formatSmartNumber } from '@/lib/calculator-utils';
 
 const ORANLAR = [1, 10, 20] as const;
 
@@ -12,7 +12,7 @@ export default function KdvHesaplamaCalculator() {
   const [oran, setOran] = useState(20);
 
   const hesap = useMemo(() => {
-    const t = parseLocalizedNumber(tutar) || 0;
+    const t = parseGroupedNumber(tutar) || 0;
     if (t <= 0) return null;
 
     const kdvHaric = mod === 'hariç' ? t : t / (1 + oran / 100);

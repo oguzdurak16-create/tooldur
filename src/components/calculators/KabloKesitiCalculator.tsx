@@ -35,6 +35,7 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
 
   const [sonuc, setSonuc] = useState<Sonuc | null>(null);
   const [svgContent, setSvgContent] = useState<string>('');
+  const [asilanKesit, setAsilanKesit] = useState<number | null>(null);
 
   const kabloBilgileri = [
     { kesit: 1.5, cap: 1.38 },
@@ -79,9 +80,15 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
     const hesaplananKesit =
       (fazKatsayisi * akim * mesafe * 100) / (gamma * gerilim * maxDusum);
 
-    const uygunKablo =
-      kabloBilgileri.find((k) => k.kesit >= hesaplananKesit) ||
-      kabloBilgileri[kabloBilgileri.length - 1];
+    const uygunKablo = kabloBilgileri.find((k) => k.kesit >= hesaplananKesit);
+    if (!uygunKablo) {
+      // En büyük standart kesit yetmiyor: öneri verilmez, eski sonuç da kaldırılır.
+      setAsilanKesit(hesaplananKesit);
+      setSonuc(null);
+      setSvgContent('');
+      return;
+    }
+    setAsilanKesit(null);
 
     const gercekDusum =
       (fazKatsayisi * akim * mesafe * 100) /
@@ -245,6 +252,17 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
           </span>
         </button>
       </div>
+
+      {asilanKesit !== null && (
+        <div role="alert" className="p-4 rounded-xl flex items-start gap-3 calc-warn">
+          <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+          <p className="text-sm">
+            {isEnglish
+              ? `The voltage-drop limit requires at least ${formatSmartNumber(asilanKesit, numberLocale, 1)} mm², above the largest size in this tool (300 mm²). No single cable can be recommended. Have parallel cables, a shorter run or a higher supply voltage evaluated by a qualified electrical professional.`
+              : `Gerilim düşümü sınırı için en az ${formatSmartNumber(asilanKesit, numberLocale, 1)} mm² gerekiyor; bu, araçtaki en büyük kesiti (300 mm²) aşıyor. Tek kablo önerilemez. Paralel kablo, daha kısa hat veya daha yüksek besleme gerilimi seçeneklerini yetkili elektrik uzmanıyla değerlendirin.`}
+          </p>
+        </div>
+      )}
 
       {sonuc && (
         <div className="calc-box">

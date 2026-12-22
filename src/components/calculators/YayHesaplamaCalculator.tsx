@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Activity, Info } from 'lucide-react';
-import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import { parseLocalizedNumber, parseGroupedNumber, formatSmartNumber } from '@/lib/calculator-utils';
 
 type Result = { k: number; delta: number; ratio: number; wahl: number; stress: number; solidLength: number };
 
@@ -18,7 +18,7 @@ export default function YayHesaplamaCalculator() {
     const mean = parseLocalizedNumber(D);
     const turns = parseLocalizedNumber(n);
     const shearModulus = parseLocalizedNumber(G);
-    const force = parseLocalizedNumber(F);
+    const force = parseGroupedNumber(F);
     if ([wire, mean, turns, shearModulus, force].some((value) => Number.isNaN(value) || value <= 0) || mean <= wire) return null;
 
     const ratio = mean / wire;
