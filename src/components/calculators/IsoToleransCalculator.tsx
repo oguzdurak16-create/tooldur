@@ -5,24 +5,27 @@ import { Ruler, Info } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
 import type { Locale } from '@/lib/siteLanguage';
 
-type Row = { max: number; it6: number; it7: number; it8: number; g: number; f: number; k: number; m: number };
+type Row = { max: number; it6: number; it7: number; it8: number; g: number; f: number; k: number; m: number; p: number };
 
 const TABLE: Row[] = [
-  { max: 3, it6: 6, it7: 10, it8: 14, g: -2, f: -6, k: 0, m: 2 },
-  { max: 6, it6: 8, it7: 12, it8: 18, g: -4, f: -10, k: 1, m: 4 },
-  { max: 10, it6: 9, it7: 15, it8: 22, g: -5, f: -13, k: 1, m: 6 },
-  { max: 18, it6: 11, it7: 18, it8: 27, g: -6, f: -16, k: 1, m: 7 },
-  { max: 30, it6: 13, it7: 21, it8: 33, g: -7, f: -20, k: 2, m: 8 },
-  { max: 50, it6: 16, it7: 25, it8: 39, g: -9, f: -25, k: 2, m: 9 },
-  { max: 80, it6: 19, it7: 30, it8: 46, g: -10, f: -30, k: 2, m: 11 },
-  { max: 120, it6: 22, it7: 35, it8: 54, g: -12, f: -36, k: 3, m: 13 },
+  { max: 3, it6: 6, it7: 10, it8: 14, g: -2, f: -6, k: 0, m: 2, p: 6 },
+  { max: 6, it6: 8, it7: 12, it8: 18, g: -4, f: -10, k: 1, m: 4, p: 12 },
+  { max: 10, it6: 9, it7: 15, it8: 22, g: -5, f: -13, k: 1, m: 6, p: 15 },
+  { max: 18, it6: 11, it7: 18, it8: 27, g: -6, f: -16, k: 1, m: 7, p: 18 },
+  { max: 30, it6: 13, it7: 21, it8: 33, g: -7, f: -20, k: 2, m: 8, p: 22 },
+  { max: 50, it6: 16, it7: 25, it8: 39, g: -9, f: -25, k: 2, m: 9, p: 26 },
+  { max: 80, it6: 19, it7: 30, it8: 46, g: -10, f: -30, k: 2, m: 11, p: 32 },
+  { max: 120, it6: 22, it7: 35, it8: 54, g: -12, f: -36, k: 3, m: 13, p: 37 },
 ];
 
-const fits = ['H7/h6', 'H7/g6', 'H7/f7', 'H7/k6', 'H7/m6', 'H8/h7'] as const;
+const fits = ['H7/h6', 'H7/g6', 'H7/f7', 'H7/k6', 'H7/m6', 'H7/p6', 'H7/s6', 'H8/h7'] as const;
+
+// s6 alt sapması 50 mm üzerinde ara çap gruplarına ayrılır (ISO 286-2, µm).
+const S6_LOWER = [[3, 14], [6, 19], [10, 23], [18, 28], [30, 35], [50, 43], [65, 53], [80, 59], [100, 71], [120, 79]] as const;
 
 function getRange(d: number) { return TABLE.find((r) => d <= r.max) || TABLE[TABLE.length - 1]; }
 
-function shaftDeviation(fit: string, row: Row) {
+function shaftDeviation(fit: string, row: Row, d: number) {
   const shaft = fit.split('/')[1];
   if (shaft === 'h6') return { es: 0, ei: -row.it6, grade: row.it6 };
   if (shaft === 'h7') return { es: 0, ei: -row.it7, grade: row.it7 };
@@ -30,6 +33,11 @@ function shaftDeviation(fit: string, row: Row) {
   if (shaft === 'f7') return { es: row.f, ei: row.f - row.it7, grade: row.it7 };
   if (shaft === 'k6') return { es: row.k + row.it6, ei: row.k, grade: row.it6 };
   if (shaft === 'm6') return { es: row.m + row.it6, ei: row.m, grade: row.it6 };
+  if (shaft === 'p6') return { es: row.p + row.it6, ei: row.p, grade: row.it6 };
+  if (shaft === 's6') {
+    const lower = (S6_LOWER.find(([max]) => d <= max) ?? S6_LOWER[S6_LOWER.length - 1])[1];
+    return { es: lower + row.it6, ei: lower, grade: row.it6 };
+  }
   return { es: 0, ei: -row.it6, grade: row.it6 };
 }
 
@@ -45,7 +53,7 @@ export default function IsoToleransCalculator({ locale = 'tr' }: { locale?: Loca
     const row = getRange(d);
     const holeGrade = fit.startsWith('H8') ? row.it8 : row.it7;
     const hole = { es: holeGrade, ei: 0 };
-    const shaft = shaftDeviation(fit, row);
+    const shaft = shaftDeviation(fit, row, d);
     const holeMin = d + hole.ei / 1000;
     const holeMax = d + hole.es / 1000;
     const shaftMin = d + shaft.ei / 1000;
@@ -71,8 +79,8 @@ export default function IsoToleransCalculator({ locale = 'tr' }: { locale?: Loca
             </h2>
             <p className="calc-prose mt-1">
               {isEnglish
-                ? 'Perform a practical tolerance check for H7/h6, H7/g6, H7/f7, H7/k6, H7/m6 and H8/h7 fits.'
-                : 'H7/h6, H7/g6, H7/f7, H7/k6, H7/m6 ve H8/h7 için pratik tolerans ön kontrolü yapın.'}
+                ? 'Perform a practical tolerance check for H7/h6, H7/g6, H7/f7, H7/k6, H7/m6, H7/p6, H7/s6 and H8/h7 fits.'
+                : 'H7/h6, H7/g6, H7/f7, H7/k6, H7/m6, H7/p6, H7/s6 ve H8/h7 için pratik tolerans ön kontrolü yapın.'}
             </p>
           </div>
         </div>

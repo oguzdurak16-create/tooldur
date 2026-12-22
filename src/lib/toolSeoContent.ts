@@ -161,7 +161,7 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
   'iso-gecme-tolerans-hesaplama': {
     useCaseTitle: 'Mil delik toleransı ve geçme seçimi için pratik kullanım',
     intro: [
-      'Mil delik toleransı, parçaların montaj karakterini doğrudan belirler. Aynı nominal çapta bile H7, H8, h6, g6 veya JS9 gibi tolerans alanları farklı boşluk ve sıkılık davranışı oluşturur.',
+      'Mil delik toleransı, parçaların montaj karakterini doğrudan belirler. Aynı nominal çapta bile H7, H8, h6, g6 veya p6 gibi tolerans alanları farklı boşluk ve sıkılık davranışı oluşturur.',
       'Bu araç, geçme seçimi yaparken ölçü, tolerans sınıfı ve teknik resim çağrısını hızlı kontrol etmek isteyen tasarımcılar için hazırlanmıştır.',
     ],
     sections: [
@@ -173,6 +173,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         ],
         list: ['Fonksiyon: dönen, kayan, merkezleyen veya sabitleyen yüzey.', 'Montaj tipi: elle geçme, pres geçme, ısıtma/soğutma ile montaj.', 'Üretim maliyeti: dar tolerans genellikle daha yüksek işlem maliyeti oluşturur.'],
       },
+    ],
+    faq: [
+      { question: 'H7/h6 geçmede boşluk sıfır olabilir mi?', answer: 'Evet. h6 milin üst, H7 deliğin alt sınırı nominal ölçüdür. Ø30 için boşluk 0 ile 34 µm arasında değişir.' },
+      { question: 'H7/p6 ile H7/s6 arasındaki fark nedir?', answer: 'İkisi de sıkı geçmedir, s6 daha sıkıdır. Ø30 için H7/p6 sıkılığı 1–35 µm, H7/s6 sıkılığı 14–48 µm arasındadır.' },
+      { question: 'H7/k6 sıkı mı, boşluklu mu?', answer: 'Geçiş geçmesidir. Parçaların gerçek ölçüsüne göre az boşluk da az sıkılık da oluşabilir. Ø30 için aralık 19 µm boşluktan 15 µm sıkılığa kadardır.' },
     ],
   },
   'kama-kanali-hesaplama': {
@@ -190,6 +195,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         ],
         list: ['Mil çapını doğru girin.', 'Önerilen kama ölçüsünü standart tabloyla kontrol edin.', 'Kanal toleransını ve yüzey durumunu teknik çağrıya ekleyin.'],
       },
+    ],
+    faq: [
+      { question: 'Ø30 mil için kama ölçüsü nedir?', answer: 'DIN 6885-1’e göre 22 mm üzeri, 30 mm dahil millerde kama 8 × 7 mm’dir. Mil kanalı derinliği t1 4,0 mm, göbek kanalı derinliği t2 3,3 mm alınır.' },
+      { question: 'Kama boyunu mil çapı belirler mi?', answer: 'Hayır. Mil çapı kama kesitini belirler. Boy; aktarılacak tork, malzemelerin ezilme dayanımı ve göbek boyuna göre seçilir.' },
+      { question: 'Kama kanalı mili zayıflatır mı?', answer: 'Evet. Kanal hem kesiti azaltır hem gerilme yığılması oluşturur. Mil çapı kanal bölgesinde ayrıca kontrol edilmelidir.' },
     ],
   },
   'kilavuz-matkap-hesaplama': {
@@ -380,6 +390,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         ],
       },
     ],
+    faq: [
+      { question: 'M10 8.8 cıvata kaç Nm sıkılır?', answer: 'K = 0,20 ve akma dayanımının %75’i ön yük kabulüyle yaklaşık 55,7 Nm. K = 0,15 alınırsa yaklaşık 41,8 Nm olur. Kesin değer için üretici tablosunu esas alın.' },
+      { question: 'Yağlı cıvatada tork neden düşürülür?', answer: 'Yağ sürtünmeyi azaltır, aynı tork daha yüksek ön yük oluşturur. Kuru montaj torkunu yağlı cıvataya uygulamak cıvatayı akmaya zorlayabilir.' },
+      { question: 'Cıvatadaki 8.8 ne anlama gelir?', answer: 'İlk sayı 800 MPa nominal çekme dayanımını, ikinci sayı akmanın buna oranını (0,8) gösterir. Nominal akma dayanımı 640 MPa olur.' },
+    ],
   },
   'sac-bukum-acinim-hesaplama': {
     useCaseTitle: 'Sac büküm açınımı, büküm payı ve K faktörü',
@@ -404,11 +419,16 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         ],
       },
     ],
+    faq: [
+      { question: 'K faktörü kaç alınır?', answer: 'Hava bükümünde çoğunlukla 0,33–0,50 arasındadır. Malzeme, iç radius/kalınlık oranı ve kalıp değeri değiştirir; en güvenilir değer deneme bükümünden çıkar.' },
+      { question: 'Büküm payı ile büküm düşümü aynı şey mi?', answer: 'Hayır. Büküm payı, bükülen bölgenin nötr eksen boyudur ve düz kenarlara eklenir. Büküm düşümü ise dış ölçülerin toplamından çıkarılır.' },
+      { question: '2 mm sacda 90° bükümün payı ne kadardır?', answer: 'İç radius 2 mm ve K = 0,42 için π/2 × (2 + 0,42 × 2) = yaklaşık 4,46 mm.' },
+    ],
   },
   'mil-mukavemet-hesaplama': {
-    useCaseTitle: 'Mil çapı, eğilme ve burulma dayanımı ön kontrolü',
+    useCaseTitle: 'Torka göre mil çapı ve burulma dayanımı ön kontrolü',
     intro: [
-      'Mil mukavemet hesabı; tork, eğilme momenti, malzeme dayanımı ve emniyet katsayısına göre gerekli çapın ön seçimini destekler. Kama kanalı, omuz, segman kanalı ve çap değişimleri gerilme yığılması oluşturduğu için yalnız nominal çap yeterli değildir.',
+      'Bu araç; tork, malzeme dayanımı ve emniyet katsayısına göre burulma etkisindeki dolu mil için gerekli çapı bulur. Eğilme momenti hesaba katılmaz, ayrıca kontrol edilmelidir. Kama kanalı, omuz, segman kanalı ve çap değişimleri gerilme yığılması oluşturduğu için yalnız nominal çap yeterli değildir.',
       'Bu araç, ilk boyutlandırma aşamasında yük bileşenlerini karşılaştırmak ve kritik kesitleri belirlemek için kullanılabilir.',
     ],
     sections: [
@@ -418,7 +438,7 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
           'Dönen millerde burulma torkuna ek olarak kasnak, dişli, zincir ve rulman reaksiyonlarından kaynaklanan eğilme momentleri oluşabilir. Değişken yük altında yorulma etkisi statik dayanımdan daha kritik hale gelebilir.',
           'Kritik kesit genellikle omuz, kama kanalı veya yatak geçişi gibi geometrinin değiştiği bölgede oluşur.',
         ],
-        list: ['Tork ve eğilme momentini aynı çalışma durumuna göre girin.', 'Malzemenin akma ve yorulma davranışını ayırın.', 'Kama kanalı ve çentik etkisi için uygun düzeltme kullanın.'],
+        list: ['Eğilme momentini aynı çalışma durumu için ayrıca hesaplayın.', 'Malzemenin akma ve yorulma davranışını ayırın.', 'Kama kanalı ve çentik etkisi için uygun düzeltme kullanın.'],
       },
       {
         heading: 'Hesaplanan çap nasıl doğrulanır?',
@@ -427,6 +447,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
           'Darbeli veya tersinir yüklerde servis katsayısı ve yorulma hesabı olmadan yalnız statik sonuçla nihai tasarım yapılmamalıdır.',
         ],
       },
+    ],
+    faq: [
+      { question: 'Bu araç eğilme momentini hesaba katıyor mu?', answer: 'Hayır. Hesap yalnız burulma içindir. Kasnak, dişli veya zincir yükü olan millerde eğilme ayrıca hesaplanmalıdır.' },
+      { question: 'Tork iki katına çıkarsa mil çapı da iki katına çıkar mı?', answer: 'Hayır. Çap torkun küp köküyle artar. Tork iki katına çıktığında gerekli çap yaklaşık %26 büyür.' },
+      { question: 'Kama kanalı olan milde sonuç doğrudan kullanılır mı?', answer: 'Hayır. Hesap düz ve dolu mil içindir. Kanal ve omuzlardaki gerilme yığılması için ek pay veya yorulma hesabı gerekir.' },
     ],
   },
   'disli-carki-hesaplama': {
@@ -445,6 +470,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         list: ['Her iki dişlide aynı modül ve uyumlu basınç açısı kullanın.', 'Çok düşük diş sayısında alttan kesme riskini kontrol edin.', 'Dayanım hesabını yalnız geometrik sonuçtan ayrı değerlendirin.'],
       },
     ],
+    faq: [
+      { question: 'Dişli dış çapı nasıl bulunur?', answer: 'Standart düz dişlide dış çap da = m × (z + 2). Modül 2 ve 20 diş için taksimat çapı 40 mm, dış çap 44 mm olur.' },
+      { question: 'İki dişli arasındaki eksen mesafesi nasıl hesaplanır?', answer: 'Profil kaydırmasız düz dişlilerde a = m × (z1 + z2) / 2. Modül 2, 20 ve 40 diş için 60 mm.' },
+      { question: 'Farklı modüldeki dişliler birlikte çalışır mı?', answer: 'Hayır. Eş çalışan dişlilerin modülü ve kavrama açısı aynı olmalıdır.' },
+    ],
   },
   'rulman-omru-hesaplama': {
     useCaseTitle: 'Rulman L10 ömrü ve eşdeğer dinamik yük hesabı',
@@ -461,6 +491,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         ],
         list: ['Dinamik yük kapasitesini doğru rulman kodundan alın.', 'Radyal ve eksenel yüklerin eşdeğer yük hesabını kontrol edin.', 'Saat dönüşümünde gerçek çalışma devrini kullanın.'],
       },
+    ],
+    faq: [
+      { question: 'L10 ömrü ne demektir?', answer: 'Aynı koşullarda çalışan rulmanların %90’ının ulaşması beklenen ömürdür. Tek bir rulmanın garanti süresi değildir.' },
+      { question: 'Yük iki katına çıkarsa rulman ömrü ne olur?', answer: 'Bilyalı rulmanda ömür yaklaşık sekizde bire, makaralı rulmanda yaklaşık onda bire düşer.' },
+      { question: 'Gerçek ömür neden hesaptan farklı çıkar?', answer: 'Kirlilik, yetersiz yağlama, eksen kaçıklığı ve hatalı montaj ömrü kısaltır. Temel L10 hesabı bunları içermez.' },
     ],
   },
   'boru-eti-hesaplama': {
@@ -479,6 +514,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         list: ['Tasarım basıncı ve tasarım sıcaklığını kullanın.', 'Dış çap ile iç çap tanımını karıştırmayın.', 'Seçilen standart boru kalınlığını bir üst ticari ölçüye yuvarlayın.'],
       },
     ],
+    faq: [
+      { question: 'DN ölçüsü borunun dış çapı mı?', answer: 'Hayır, anma ölçüsüdür. Örneğin DN50 çelik borunun dış çapı 60,3 mm’dir. Barlow hesabında dış çap kullanılır.' },
+      { question: 'Hesaplanan et kalınlığı doğrudan sipariş edilir mi?', answer: 'Hayır. Korozyon payı, imalat toleransı ve varsa diş payı eklenip bir üst standart kalınlık seçilir.' },
+      { question: 'Basınç iki katına çıkarsa et kalınlığı nasıl değişir?', answer: 'Barlow formülünde kalınlık basınçla doğru orantılıdır. Çap ve izin verilen gerilme aynıysa kalınlık da iki katına çıkar.' },
+    ],
   },
   'o-ring-kanali-hesaplama': {
     useCaseTitle: 'O-ring kanal ölçüsü, sıkışma ve doluluk kontrolü',
@@ -495,6 +535,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         ],
         list: ['O-ring kesit çapını katalogdan doğrulayın.', 'Statik ve dinamik kullanım tipini ayırın.', 'Basınç yüksekse destek halkası gereksinimini değerlendirin.'],
       },
+    ],
+    faq: [
+      { question: 'Statik ve dinamik uygulamada sıkışma neden farklıdır?', answer: 'Hareketli yüzeyde fazla sıkışma sürtünmeyi, ısınmayı ve aşınmayı artırır. Bu yüzden dinamik kullanımda daha düşük sıkışma seçilir.' },
+      { question: 'O-ring kanalı neden tam dolmamalı?', answer: 'Kauçuk ısı ve akışkanla genleşir ama hacmi sıkışmaz. Boş hacim kalmazsa o-ring zarar görebilir veya kanala aşırı kuvvet uygular.' },
+      { question: 'Destek halkası ne zaman gerekir?', answer: 'Basınç yüksek, boşluk büyük veya malzeme yumuşaksa o-ring boşluğa akabilir. Sınır değer için üreticinin basınç–boşluk grafiğine bakın.' },
     ],
   },
   'kablo-kesiti-hesaplama': {
@@ -513,6 +558,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         list: ['Tek faz veya üç faz bağlantıyı doğru seçin.', 'Tek yön mesafe ile toplam iletken uzunluğunu karıştırmayın.', 'Koruma elemanı ve kısa devre dayanımını ayrıca kontrol edin.'],
       },
     ],
+    faq: [
+      { question: '16 A ve 25 metre için kaç mm² kablo gerekir?', answer: '230 V tek faz, bakır iletken ve %3 gerilim düşümünde hesap 2,07 mm² çıkar, bir üst standart kesit 2,5 mm²’dir. Döşeme şekli ve sigorta ayrıca kontrol edilmelidir.' },
+      { question: 'Kablo uzunluğu gidiş-dönüş mü girilir?', answer: 'Hayır, tek yön mesafe girilir. Tek fazda dönüş iletkeni formüldeki 2 katsayısıyla hesaba katılır.' },
+      { question: 'Bu araç akım taşıma kapasitesini de kontrol eder mi?', answer: 'Hayır. Sonuç yalnız gerilim düşümüne göredir. Kısa hatlarda belirleyici olan çoğunlukla akım taşıma kapasitesidir, ayrıca kontrol edin.' },
+    ],
   },
   'voltaj-dusumu-hesaplama': {
     useCaseTitle: 'Kablo hattında voltaj düşümü ve yüzde kayıp hesabı',
@@ -529,6 +579,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         ],
         list: ['İletken malzemesini doğru seçin.', 'Hat uzunluğunu gerçek güzergâha göre girin.', 'Yükün sürekli ve kalkış akımını ayrı kontrol edin.'],
       },
+    ],
+    faq: [
+      { question: 'Voltaj düşümü yüzdesi nasıl bulunur?', answer: 'Hatta kaybolan gerilim besleme gerilimine bölünüp 100 ile çarpılır. 230 V hatta 6,9 V kayıp %3 demektir.' },
+      { question: 'Kablo uzunluğu iki katına çıkarsa ne olur?', answer: 'Akım ve kesit aynı kalırsa voltaj düşümü de iki katına çıkar. Aynı düşümü korumak için kesiti iki katına çıkarmak gerekir.' },
+      { question: 'Üç fazda neden 2 yerine √3 kullanılır?', answer: 'Dengeli üç fazda dönüş akımı nötrden geçmez ve fazlar arası gerilim esas alınır. Bu nedenle katsayı √3 olur.' },
     ],
   },
   'kaynak-dikisi-hesaplama': {
@@ -547,6 +602,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         list: ['Etkin boğaz kalınlığı ile görünen ayak ölçüsünü ayırın.', 'Kesme, çekme ve moment yüklerini birlikte kontrol edin.', 'Uygulanacak kaynak standardı ve kalite seviyesini teknik resimde belirtin.'],
       },
     ],
+    faq: [
+      { question: 'Boğaz kalınlığı ile dikiş kenarı aynı şey mi?', answer: 'Hayır. Eşit kenarlı köşe kaynağında boğaz a, kenar z’nin yaklaşık 0,7 katıdır. 5 mm kenar yaklaşık 3,5 mm boğaz verir.' },
+      { question: 'Kaynak kapasitesi nasıl artırılır?', answer: 'Boğaz kalınlığını veya etkili dikiş boyunu artırarak. Gereğinden kalın dikiş ısı girdisini ve çarpılmayı da artırır.' },
+      { question: 'Sonuç yorulma yükü için yeterli mi?', answer: 'Hayır. Hesap statik ön kontroldür. Tekrarlı yükte kaynak detayı ve gerilme aralığına göre ayrı yorulma kontrolü gerekir.' },
+    ],
   },
   'yuzey-puruzlulugu-rehberi': {
     useCaseTitle: 'Teknik resimde Ra ve Rz yüzey pürüzlülüğü seçimi',
@@ -563,6 +623,11 @@ const specific: Record<string, Partial<ToolSeoContent>> = {
         ],
         list: ['Yataklama ve sızdırmazlık yüzeylerinde daha kontrollü pürüzlülük gerekir.', 'Genel dış yüzeylerde daha ekonomik değerler yeterli olabilir.', 'Kaplama öncesi yüzey hazırlığı ayrıca kontrol edilmelidir.'],
       },
+    ],
+    faq: [
+      { question: 'Ra 3,2 hangi N sınıfına karşılık gelir?', answer: 'Ra 3,2 µm N8’e karşılık gelir. Ra 1,6 N7, Ra 6,3 ise N9’dur.' },
+      { question: 'Ra değeri Rz’ye kesin olarak çevrilebilir mi?', answer: 'Hayır. Oran yüzeyin profiline ve işleme yöntemine göre değişir. Tablo değerleri yaklaşıktır, kritik yüzeyde Rz ayrıca ölçülmelidir.' },
+      { question: 'Daha düşük Ra her zaman daha mı iyidir?', answer: 'Hayır. Gereksiz düşük Ra işleme süresini ve maliyeti artırır. Değeri yüzeyin görevine göre seçin.' },
     ],
   },
   'basincli-kap-cidar-kalinligi': {

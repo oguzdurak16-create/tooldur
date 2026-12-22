@@ -284,7 +284,7 @@ export const tools: Tool[] = [
     name: "ISO Geçme ve Tolerans Hesaplama",
     shortName: "ISO Tolerans",
     description:
-      "H7/h6, H7/g6, H7/f7, H7/k6, H7/m6 ve H8/h7 için mil-delik tolerans aralığını hesaplayın.",
+      "H7/h6, H7/g6, H7/f7, H7/k6, H7/m6, H7/p6, H7/s6 ve H8/h7 için mil-delik tolerans aralığını hesaplayın.",
     category: "makine",
     icon: "Ruler",
     toleranceGuide: true,

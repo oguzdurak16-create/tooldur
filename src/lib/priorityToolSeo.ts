@@ -36,7 +36,7 @@ export const PRIORITY_TOOL_SLUGS = [
 const meta: Record<string, PriorityToolMeta> = {
   'iso-gecme-tolerans-hesaplama': {
     title: 'ISO Geçme Toleransı Hesaplama – H7, h6, g6 ve k6',
-    description: 'Nominal çapa göre H7, H8, h6, g6, k6 ve diğer ISO geçme toleranslarının alt-üst sapmalarını ve geçme tipini hesaplayın.',
+    description: 'Nominal çapa göre H7/h6, H7/g6, H7/k6, H7/p6 ve H7/s6 gibi ISO geçmelerin alt-üst sapmalarını ve geçme tipini hesaplayın.',
     keywords: ['ISO 286 tolerans', 'H7 h6 geçme', 'H7 g6 geçme', 'mil delik toleransı', 'geçme toleransı hesaplama'],
   },
   'kama-kanali-hesaplama': {
@@ -45,8 +45,8 @@ const meta: Record<string, PriorityToolMeta> = {
     keywords: ['kama kanalı ölçüsü', 'mil çapına göre kama', 'DIN 6885', 'kama ölçü tablosu', 'kama kanalı hesaplama'],
   },
   'kilavuz-matkap-hesaplama': {
-    title: 'Kılavuz Matkap Çapı Hesaplama – M2–M42 Metrik Diş Tablosu',
-    description: 'M6 için Ø5,0 mm, M8 için Ø6,8 mm, M10 için Ø8,5 mm. M2–M42 metrik diş tablosundan kaba ve ince hatveye göre kılavuz ön delik çapını bulun.',
+    title: 'Metrik Hatve Tablosu ve Kılavuz Matkap – M2–M42 Diş Ölçüleri',
+    description: 'Hatve tablosu ve kılavuz matkap çapları: M2–M42 metrik dişlerde kaba/ince hatveyi, ön delik çapını ve teorik diş ölçülerini; M6, M8, M10, M12, M16, M20 ve M30 dahil hızlıca bulun.',
     keywords: ['kılavuz matkap hesaplama', 'kılavuz matkap çapı', 'metrik diş tablosu', 'metrik kılavuz tablosu', 'kılavuz matkap çapları', 'diş hatveleri', 'M6 matkap çapı', 'M8 diş adımı', 'M8 matkap çapı', 'M10 matkap çapı', 'M12 matkap çapı', 'M16 kılavuz matkap çapı', 'M16 matkap çapı', 'M20 matkap çapı', 'M30 hatve', 'M36 kılavuz matkap çapı', 'metrik diş dibi hesaplama'],
   },
   'konik-hesaplama': {
@@ -85,8 +85,8 @@ const meta: Record<string, PriorityToolMeta> = {
     keywords: ['V kalıp seçimi', 'abkant tonaj hesabı', 'sac büküm hesabı', 'giyotin bıçak boşluğu', 'minimum flanş'],
   },
   'mil-mukavemet-hesaplama': {
-    title: 'Mil Çapı ve Mukavemet Hesaplama – Eğilme ve Burulma',
-    description: 'Tork, eğilme momenti, malzeme dayanımı ve emniyet katsayısına göre gerekli mil çapını ve gerilmeleri ön hesaplayın.',
+    title: 'Mil Çapı ve Mukavemet Hesaplama – Torka Göre Burulma',
+    description: 'Tork, malzeme akma dayanımı ve emniyet katsayısına göre dolu mil çapını, taşınabilecek torku ve burulma gerilmesini ön hesaplayın.',
     keywords: ['mil çapı hesaplama', 'mil mukavemet hesabı', 'burulma gerilmesi', 'eğilme momenti', 'şaft çapı'],
   },
   'disli-carki-hesaplama': {

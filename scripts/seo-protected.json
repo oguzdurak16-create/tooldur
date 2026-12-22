@@ -1,0 +1,85 @@
+{
+  "not": "Search Console 21 Eylül – 20 Aralık 2026 verisine göre korunan sayfalar. URL, başlık ve açıklama değişirse derleme durur.",
+  "pages": {
+    "/arac/konik-hesaplama": {
+      "title": "Torna Derece Hesaplama – Konik Açı, Yarım Açı ve 1:N Koniklik",
+      "description": "Torna derece hesaplama için büyük çap, küçük çap ve boydan konik açıyı ve torna üst kızak yarım açısını bulun; 1:N koniklik oranını tek ekranda hesaplayın."
+    },
+    "/arac/kilavuz-matkap-hesaplama": {
+      "title": "Metrik Hatve Tablosu ve Kılavuz Matkap – M2–M42 Diş Ölçüleri",
+      "description": "Hatve tablosu ve kılavuz matkap çapları: M2–M42 metrik dişlerde kaba/ince hatveyi, ön delik çapını ve teorik diş ölçülerini; M6, M8, M10, M12, M16, M20 ve M30 dahil hızlıca bulun."
+    },
+    "/arac/sac-bukum-kesim-hesaplayici": {
+      "title": "Sac Büküm ve Kesim Hesaplama – V Kalıp, Tonaj, Açınım",
+      "description": "Sac kalınlığı ve malzemeye göre V kalıp açıklığı, iç radius, minimum flanş, tonaj, bıçak boşluğu ve açınım değerlerini hesaplayın."
+    },
+    "/blog/m30-hatve-kilavuz-matkap-capi": {
+      "title": "M30 Hatve Kaç mm? M30 Kılavuz Matkap Çapı ve İnce Diş",
+      "description": "M30 kaba diş hatvesi, M30 × 3,5 kılavuz matkap çapı ve M30 × 2 ince diş ön delik değerlerini görün."
+    },
+    "/blog/kose-kaynagi-bogaz-kalinligi-nasil-hesaplanir": {
+      "title": "Köşe Kaynağı Boğaz Kalınlığı Nasıl Hesaplanır?",
+      "description": "Köşe kaynaklarında a ölçüsü, kaynak boyu, dikiş sayısı, yük yönü, izin verilen gerilme ve etkin kaynak alanı ilişkisi."
+    },
+    "/blog/o-ring-kanal-olcusu-ve-sikistirma-orani-nasil-secilir": {
+      "title": "O-Ring Kanal Ölçüsü ve Sıkıştırma Oranı Nasıl Seçilir?",
+      "description": "Statik ve dinamik O-ring uygulamalarında kanal derinliği, genişliği, sıkıştırma, doluluk, boşluk ve yüzey kalitesi seçimi."
+    },
+    "/blog/metrik-dis-tablosu-m3-m36-kilavuz-matkap-caplari": {
+      "title": "Metrik Diş Tablosu: M3–M36 Hatve ve Kılavuz Matkap Çapları",
+      "description": "M3–M36 metrik kaba ve ince dişlerde standart hatve, kılavuz matkap çapı ve cıvata boşluk deliği ölçülerini karşılaştırın."
+    },
+    "/blog/konik-hesaplama-buyuk-cap-kucuk-cap-boy-aci": {
+      "title": "Torna Derece Hesaplama: Konik Açı, Yarım Açı ve 1:N Koniklik",
+      "description": "Torna derece hesabında büyük çap, küçük çap ve boydan konik açı ile üst kızak yarım açısı nasıl bulunur? 1:N koniklik formülleriyle birlikte."
+    },
+    "/blog/m12-kilavuz-matkap-capi-kac-mm": {
+      "title": "M12 Kılavuz Matkap Çapı Kaç mm? M12 Hatve ve Ön Delik",
+      "description": "M12 × 1,75 kaba diş ve M12 ince dişlerde hatveye göre kılavuz matkap çaplarını karşılaştırın."
+    },
+    "/blog/m8-kilavuz-matkap-capi-kac-mm": {
+      "title": "M8 Kılavuz Matkap Çapı Kaç mm? Pratik Delik Hazırlama Rehberi",
+      "description": "M8 kılavuz çekmeden önce hangi matkap çapı seçilir, kör delikte nelere dikkat edilir ve teknik resimde nasıl belirtilir?"
+    },
+    "/blog/m10-kilavuz-matkap-capi-kac-mm": {
+      "title": "M10 Kılavuz Matkap Çapı Kaç mm? Metrik Diş Ön Delik Rehberi",
+      "description": "M10 kılavuz için matkap çapı nasıl seçilir, kaba ve ince diş farkı nedir, teknik çizimde hangi notlar verilmelidir?"
+    },
+    "/blog/m16-kilavuz-matkap-capi-kac-mm": {
+      "title": "M16 Kılavuz Matkap Çapı Kaç mm? M16 × 2 ve M16 × 1,5",
+      "description": "M16 kaba ve ince dişlerde kılavuz matkap çapı, diş adımı ve bağlantı boşluk deliği değerlerini görün."
+    },
+    "/blog/baklavali-sac-agirlik-tablosu-ve-hesaplama": {
+      "title": "Baklavalı Sac Ağırlık Tablosu ve Plaka Hesaplama Yöntemi",
+      "description": "Baklavalı sacın m² ve plaka ağırlığı nasıl hesaplanır? Desen katsayısı, nominal kalınlık ve üretici kg/m² değerleri."
+    },
+    "/blog/ra-3-2-yuzey-puruzlulugu-ne-demek": {
+      "title": "Ra 3.2 Yüzey Pürüzlülüğü Ne Demek?",
+      "description": "Teknik resimde Ra 3.2, Ra 1.6 ve Ra 6.3 değerlerinin anlamı, kullanım yerleri ve imalat etkileri."
+    },
+    "/blog/kama-kanali-hesaplama-mil-capina-gore-kama-olcusu": {
+      "title": "Kama Kanalı Hesaplama: Mil Çapına Göre Kama Ölçüsü Nasıl Seçilir?",
+      "description": "Mil çapına göre kama kanalı genişliği, yüksekliği, tolerans çağrısı ve teknik resim notu nasıl belirlenir? Makine tasarımı için pratik kama kanalı rehberi."
+    },
+    "/blog/voltaj-dusumu-yuzde-hesabi-ve-kablo-uzunlugu": {
+      "title": "Voltaj Düşümü Yüzde Hesabı: Kablo Uzunluğu Sonucu Nasıl Etkiler?",
+      "description": "Kablo uzunluğu, akım, kesit, iletken malzemesi ve faz tipinin voltaj düşümü ile yüzde kayıp üzerindeki etkisi."
+    },
+    "/blog/sac-kalinligina-gore-v-kalip-nasil-secilir": {
+      "title": "Sac Kalınlığına Göre V Kalıp Nasıl Seçilir?",
+      "description": "Abkant bükümde V kalıp açıklığı, iç radius, minimum flanş, tonaj ve malzeme dayanımı arasındaki ilişkiyi pratik olarak öğrenin."
+    },
+    "/blog/h7-h6-gecme-nedir-bosluk-ve-montaj": {
+      "title": "H7/h6 Geçme Nedir? Boşluk, Montaj ve Hassas Merkezleme",
+      "description": "H7/h6 geçmenin sınır ölçüleri, sıfıra yaklaşan minimum boşluk, montaj davranışı ve makine tasarımındaki kullanım alanları."
+    },
+    "/blog/segman-kanali-olcusu-nasil-belirlenir": {
+      "title": "Segman Kanalı Ölçüsü Nasıl Belirlenir?",
+      "description": "İç ve dış segman kanalı tasarımında kanal genişliği, kanal çapı, boşluk ve teknik resim kontrol notları."
+    },
+    "/blog/kilavuz-matkap-capi-nasil-hesaplanir-metrik-dis-tablosu": {
+      "title": "Kılavuz Matkap Çapı Nasıl Hesaplanır? Metrik Diş İçin Pratik Rehber",
+      "description": "Metrik vida için kılavuz matkap çapı, hatve, ön delik ve diş toleransı nasıl seçilir? M6, M8, M10, M12 gibi ölçüler için pratik açıklama."
+    }
+  }
+}

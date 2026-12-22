@@ -102,10 +102,10 @@ function socialMetadata(locale: Locale, title: string, description: string, url:
 
 export async function localizedRouteMetadata({ params }: { params: Promise<PageParams> }): Promise<Metadata> {
   const resolvedParams = await params;
-  if (!isGeneratedLocale(resolvedParams.locale)) return {};
+  if (!isGeneratedLocale(resolvedParams.locale)) return { title: 'Sayfa Bulunamadı', robots: { index: false, follow: false } };
 
   const resolved = resolveSlug(resolvedParams.slug);
-  if (!resolved) return {};
+  if (!resolved) return { title: 'Page Not Found', robots: { index: false, follow: false } };
 
   const locale = resolvedParams.locale as Locale;
   const copy = getCopy(locale);

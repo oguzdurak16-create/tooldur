@@ -72,7 +72,7 @@ export function getToolVisual(categoryId?: string, slug = ''): SiteVisual {
     return {
       src: path,
       og: path,
-      alt: `${tool.name} için özel teknik illüstrasyon`,
+      alt: 'teknik illüstrasyon',
       caption: `${tool.shortName} hesaplama çalışma alanı`,
     };
   }

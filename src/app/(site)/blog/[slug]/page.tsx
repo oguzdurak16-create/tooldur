@@ -13,10 +13,6 @@ export const revalidate = false;
 
 const BASE = 'https://www.tooldur.com';
 const M12_GUIDE_SLUG = 'm12-kilavuz-matkap-capi-kac-mm';
-const m12GuideCopy = {
-  title: 'M12 Kılavuz Matkap Çapı Kaç mm? Ø10,2 mm',
-  description: 'M12 × 1,75 kaba diş için Ø10,2 mm matkap kullanılır. M12 × 1,5 için Ø10,5 mm, M12 × 1,25 için yaklaşık Ø10,8 mm. Hatveye göre ön delik çapını karşılaştırın.',
-};
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -29,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const post = getBlogPost(slug);
   if (!post) return {};
   const visual = getBlogVisual(post);
-  const { title, description } = slug === M12_GUIDE_SLUG ? m12GuideCopy : post;
+  const { title, description } = post;
 
   return {
     title,
@@ -65,7 +61,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
   if (!post) notFound();
 
   const isM12Guide = slug === M12_GUIDE_SLUG;
-  const { title, description } = isM12Guide ? m12GuideCopy : post;
+  const { title, description } = post;
   const m12Calculator = isM12Guide
     ? post.relatedTools.find(({ href }) => href.startsWith('/arac/kilavuz-matkap-hesaplama?'))
     : undefined;

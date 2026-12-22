@@ -103,6 +103,23 @@ try {
   if (indexableTools.length < 20) error(`Indexable tool count unexpectedly low: ${indexableTools.length}`)
   if (indexableCategories.length < 4) error(`Indexable category count unexpectedly low: ${indexableCategories.length}`)
 
+  // Search Console'da çalışan sayfalar: URL, başlık ve açıklama yanlışlıkla değişmesin.
+  compile('src/data/bushingGuides.ts', 'bushingGuides.js')
+  compile('src/data/seoBlogExpansion.ts', 'seoBlogExpansion.js')
+  const { blogPosts } = require(compile('src/data/blogPosts.ts', 'blogPosts.js'))
+  const { getPriorityToolMeta } = require(compile('src/lib/priorityToolSeo.ts', 'priorityToolSeo.js'))
+  const protectedPages = JSON.parse(fs.readFileSync(path.join(root, 'scripts/seo-protected.json'), 'utf8')).pages
+  for (const [url, expected] of Object.entries(protectedPages)) {
+    const [, section, slug] = url.split('/')
+    const actual = section === 'arac'
+      ? (toolSlugs.has(slug) ? getPriorityToolMeta(slug) : undefined)
+      : blogPosts.find((post) => post.slug === slug)
+    if (!actual) error(`Korunan sayfa bulunamadı: ${url}`)
+    else for (const field of ['title', 'description']) {
+      if (actual[field] !== expected[field]) error(`Korunan ${field} değişmiş: ${url} (bilerek değiştirdiysen scripts/seo-protected.json dosyasını güncelle)`)
+    }
+  }
+
   for (const message of warnings) console.warn(`[Tooldur SEO warning] ${message}`)
   if (errors.length) {
     for (const message of errors) console.error(`[Tooldur SEO error] ${message}`)
