@@ -139,7 +139,7 @@ export default function KamaKanaliCalculator() {
     : '';
 
   const drawingText = result
-    ? `Kama kanalı: d=${formatSmartNumber(shaftValue, 'tr-TR', 2)} mm, b=${result.b} mm, h=${result.h} mm, t1=${result.t1} mm, t2=${result.t2} mm. Ön kontrol: ${selectedTip.title}. Kanal kenarları çapaksız olacak, keskin köşe kırılacak, montaj sonrası boşluk/vuruntu kontrol edilecek. Kesin tolerans resmi standart, üretici katalog değeri veya mühendislik onayıyla netleştirilecek.`
+    ? `Kama kanalı: d=${formatSmartNumber(shaftValue, 'tr-TR', 2)} mm, b=${formatSmartNumber(result.b, 'tr-TR', 2)} mm, h=${formatSmartNumber(result.h, 'tr-TR', 2)} mm, t1=${formatSmartNumber(result.t1, 'tr-TR', 2)} mm, t2=${formatSmartNumber(result.t2, 'tr-TR', 2)} mm. Ön kontrol: ${selectedTip.title}. Kanal kenarları çapaksız olacak, keskin köşe kırılacak, montaj sonrası boşluk/vuruntu kontrol edilecek. Kesin tolerans resmi standart, üretici katalog değeri veya mühendislik onayıyla netleştirilecek.`
     : '';
 
   const copyDrawingText = async () => {

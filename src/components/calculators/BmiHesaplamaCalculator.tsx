@@ -133,7 +133,7 @@ export default function BmiHesaplamaCalculator() {
 
           <div className="text-center mb-2">
             <div className="text-4xl font-bold" style={{ color: hesap.kategori.renk }}>
-              {hesap.bmi.toFixed(1)}
+              {formatSmartNumber(hesap.bmi, 'tr-TR', 1)}
             </div>
             <div className="text-lg font-bold mt-1" style={{ color: hesap.kategori.renk }}>
               {hesap.kategori.emoji} {hesap.kategori.label}
@@ -158,7 +158,7 @@ export default function BmiHesaplamaCalculator() {
               <div className="flex justify-between gap-4 text-sm">
                 <span className="calc-muted">İdeal Kilo Aralığı</span>
                 <span className="font-bold text-[var(--foreground)]">
-                  {hesap.idealMin.toFixed(1)} – {hesap.idealMax.toFixed(1)} kg
+                  {formatSmartNumber(hesap.idealMin, 'tr-TR', 1)} – {formatSmartNumber(hesap.idealMax, 'tr-TR', 1)} kg
                 </span>
               </div>
             </div>
@@ -167,7 +167,7 @@ export default function BmiHesaplamaCalculator() {
               <div className="flex justify-between gap-4 text-sm">
                 <span className="calc-muted">BMI Formülü</span>
                 <span className="font-mono text-[var(--foreground)] text-right">
-                  BMI = {hesap.kiloKg} / ({hesap.boyMetre.toFixed(2)})²
+                  BMI = {formatSmartNumber(hesap.kiloKg, 'tr-TR', 1)} / ({formatSmartNumber(hesap.boyMetre, 'tr-TR', 2)})²
                 </span>
               </div>
             </div>
@@ -175,7 +175,7 @@ export default function BmiHesaplamaCalculator() {
 
           <div className="calc-soft rounded-xl p-4">
             <p className="text-sm calc-muted">
-              Hesaplanan detaylı sonuç: <strong className="text-[var(--foreground)]">{hesap.bmi.toFixed(2)}</strong>
+              Hesaplanan detaylı sonuç: <strong className="text-[var(--foreground)]">{formatSmartNumber(hesap.bmi, 'tr-TR', 2)}</strong>
               {hesap.yasNum ? ` • Yaş: ${hesap.yasNum}` : ''}
               {` • Cinsiyet: ${cinsiyet === 'erkek' ? 'Erkek' : 'Kadın'}`}
             </p>

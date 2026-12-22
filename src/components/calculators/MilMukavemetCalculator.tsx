@@ -66,16 +66,16 @@ export default function MilMukavemetCalculator() {
         if (Number.isNaN(T) || T <= 0) return;
         sonucDeger = Math.pow((16 * T * 1000) / (Math.PI * tauIzin), 1 / 3);
         birim = 'mm';
-        formul = `d = ∛(16T / πτ) = ∛(16 × ${T} × 1000 / π × ${tauIzin.toFixed(1)})`;
-        aciklama = `Min. mil çapı: ${sonucDeger.toFixed(2)} mm (Güvenlik: ${n})`;
+        formul = `d = ∛(16T / πτ) = ∛(16 × ${T} × 1000 / π × ${formatSmartNumber(tauIzin, 'tr-TR', 1)})`;
+        aciklama = `Min. mil çapı: ${formatSmartNumber(sonucDeger, 'tr-TR', 2)} mm (Güvenlik: ${n})`;
         break;
 
       case 'tork':
         if (Number.isNaN(d) || d <= 0) return;
         sonucDeger = (Math.PI * Math.pow(d, 3) * tauIzin) / (16 * 1000);
         birim = 'Nm';
-        formul = `T = (πd³τ) / 16 = (π × ${d}³ × ${tauIzin.toFixed(1)}) / 16000`;
-        aciklama = `Max. taşıyabileceği tork: ${sonucDeger.toFixed(2)} Nm`;
+        formul = `T = (πd³τ) / 16 = (π × ${d}³ × ${formatSmartNumber(tauIzin, 'tr-TR', 1)}) / 16000`;
+        aciklama = `Max. taşıyabileceği tork: ${formatSmartNumber(sonucDeger, 'tr-TR', 2)} Nm`;
         break;
 
       case 'gerilme':
@@ -83,7 +83,7 @@ export default function MilMukavemetCalculator() {
         sonucDeger = (16 * T * 1000) / (Math.PI * Math.pow(d, 3));
         birim = 'MPa';
         formul = `τ = 16T / (πd³) = 16 × ${T} × 1000 / (π × ${d}³)`;
-        aciklama = `Kayma gerilmesi: ${sonucDeger.toFixed(2)} MPa`;
+        aciklama = `Kayma gerilmesi: ${formatSmartNumber(sonucDeger, 'tr-TR', 2)} MPa`;
         break;
 
       default:

@@ -17,6 +17,9 @@ type Sonuc = {
   gercekGerilimDusumu: number;
 };
 
+// Gerilim faz tipinden gelir; uyumsuz gerilim/faz seçimi yapılamaz.
+const SEBEKE_GERILIMI = { tek: 230, uc: 400 };
+
 export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Locale }) {
   const { saveCalculation } = useCalculationHistory();
   const isEnglish = locale === 'en';
@@ -25,7 +28,6 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
   const [formData, setFormData] = useState({
     akim: '',
     mesafe: '',
-    gerilim: '220',
     faz: 'tek',
     iletkenTipi: 'bakir',
     maxGerilimDusumu: '3',
@@ -59,22 +61,20 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    setFormData((current) => ({ ...current, [name]: value }));
   };
 
   const hesapla = () => {
     const akim = parseLocalizedNumber(formData.akim);
     const mesafe = parseLocalizedNumber(formData.mesafe);
-    const gerilim = parseLocalizedNumber(formData.gerilim);
+    const gerilim = formData.faz === 'uc' ? SEBEKE_GERILIMI.uc : SEBEKE_GERILIMI.tek;
     const maxDusum = parseLocalizedNumber(formData.maxGerilimDusumu);
     const gamma = iletkenlik[formData.iletkenTipi as keyof typeof iletkenlik];
 
     if (Number.isNaN(akim) || Number.isNaN(mesafe) || akim <= 0 || mesafe <= 0) return;
 
-    const fazKatsayisi = formData.faz === 'tek' ? 2 : Math.sqrt(3);
+    const fazKatsayisi = formData.faz === 'uc' ? Math.sqrt(3) : 2;
 
     const hesaplananKesit =
       (fazKatsayisi * akim * mesafe * 100) / (gamma * gerilim * maxDusum);
@@ -118,7 +118,7 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
       inputs: {
         [isEnglish ? 'Current (A)' : 'Akım (A)']: formData.akim,
         [isEnglish ? 'Distance (m)' : 'Mesafe (m)']: formData.mesafe,
-        [isEnglish ? 'Voltage (V)' : 'Gerilim (V)']: formData.gerilim,
+        [isEnglish ? 'Voltage (V)' : 'Gerilim (V)']: gerilim,
         [isEnglish ? 'Phase' : 'Faz']: phaseName,
         [isEnglish ? 'Conductor' : 'İletken']: conductorName,
         [isEnglish ? 'Maximum drop (%)' : 'Max Düşüm (%)']: formData.maxGerilimDusumu,
@@ -169,7 +169,7 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
           </div>
 
           <div>
-            <label className="calc-title">{isEnglish ? 'Cable length (m)' : 'Kablo Uzunluğu (metre)'}</label>
+            <label className="calc-title">{isEnglish ? 'One-way cable length (m)' : 'Tek Yön Kablo Uzunluğu (metre)'}</label>
             <input
               type="text"
               inputMode="decimal"
@@ -182,28 +182,15 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
           </div>
 
           <div>
-            <label className="calc-title">{isEnglish ? 'Line voltage' : 'Şebeke Gerilimi'}</label>
-            <select
-              name="gerilim"
-              value={formData.gerilim}
-              onChange={handleChange}
-              className="w-full mt-2 px-4 h-12 rounded-xl calc-panel outline-none focus:ring-2 focus:ring-sky-500/30"
-            >
-              <option value="220">{isEnglish ? '220 V (Residential — Single Phase)' : '220V (Ev tipi - Tek Faz)'}</option>
-              <option value="380">{isEnglish ? '380 V (Three Phase)' : '380V (Üç Faz)'}</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="calc-title">{isEnglish ? 'Phase type' : 'Faz Tipi'}</label>
+            <label className="calc-title">{isEnglish ? 'Supply' : 'Şebeke Tipi'}</label>
             <select
               name="faz"
               value={formData.faz}
               onChange={handleChange}
               className="w-full mt-2 px-4 h-12 rounded-xl calc-panel outline-none focus:ring-2 focus:ring-sky-500/30"
             >
-              <option value="tek">{isEnglish ? 'Single Phase (Residential)' : 'Tek Faz (Evler)'}</option>
-              <option value="uc">{isEnglish ? 'Three Phase (Industrial)' : 'Üç Faz (Sanayi)'}</option>
+              <option value="tek">{isEnglish ? '230 V — Single Phase (Residential)' : '230 V — Tek Faz (Ev)'}</option>
+              <option value="uc">{isEnglish ? '400 V — Three Phase (Industrial)' : '400 V — Üç Faz (Sanayi)'}</option>
             </select>
           </div>
 
@@ -269,7 +256,7 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <ResultCard
               title={isEnglish ? 'Cable cross-section' : 'Kablo Kesiti'}
-              value={`${sonuc.standartKesit} mm²`}
+              value={`${formatSmartNumber(sonuc.standartKesit, numberLocale, 1)} mm²`}
               accent
             />
 
@@ -311,8 +298,8 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
         <div className="grid grid-cols-4 md:grid-cols-8 gap-2 text-sm">
           {kabloBilgileri.slice(0, 8).map((k) => (
             <div key={k.kesit} className="calc-soft rounded-lg p-2 text-center">
-              <div className="font-bold text-[var(--foreground)]">{k.kesit} mm²</div>
-              <div className="calc-muted">Ø{k.cap} mm</div>
+              <div className="font-bold text-[var(--foreground)]">{formatSmartNumber(k.kesit, numberLocale, 1)} mm²</div>
+              <div className="calc-muted">Ø{formatSmartNumber(k.cap, numberLocale, 2)} mm</div>
             </div>
           ))}
         </div>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, Copy, Check, Thermometer, Sparkles, Info } from 'lucide-react';
-import { parseLocalizedNumber } from '@/lib/calculator-utils';
+import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
 
 type BirimKey = 'C' | 'F' | 'K';
 
@@ -200,7 +200,7 @@ export default function SicaklikCeviriciCalculator() {
                 }`}
               >
                 <span className="text-2xl font-bold text-[var(--foreground)]">
-                  {item.deger.toFixed(2)}
+                  {formatSmartNumber(item.deger, 'tr-TR', 2)}
                 </span>
                 <span className="block text-sm calc-muted mt-1">{item.etiket}</span>
               </div>
@@ -227,10 +227,10 @@ export default function SicaklikCeviriciCalculator() {
                   <td className="py-2 text-[var(--foreground)]">{ref.ad}</td>
                   <td className="text-center py-2 calc-muted">{ref.C}</td>
                   <td className="text-center py-2 calc-muted">
-                    {celsiusdanCevir(ref.C, 'F').toFixed(1)}
+                    {formatSmartNumber(celsiusdanCevir(ref.C, 'F'), 'tr-TR', 1)}
                   </td>
                   <td className="text-center py-2 calc-muted">
-                    {celsiusdanCevir(ref.C, 'K').toFixed(2)}
+                    {formatSmartNumber(celsiusdanCevir(ref.C, 'K'), 'tr-TR', 2)}
                   </td>
                 </tr>
               ))}

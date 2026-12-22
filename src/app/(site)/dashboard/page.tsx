@@ -182,6 +182,7 @@ export default function DashboardPage() {
   useEffect(() => {
     let active = true;
     const load = async () => {
+      let redirecting = false;
       setLoading(true);
       setError("");
       try {
@@ -191,6 +192,7 @@ export default function DashboardPage() {
         } = await supabase.auth.getSession();
         if (authError) throw authError;
         if (!session) {
+          redirecting = true;
           router.replace("/giris?redirect=%2Fdashboard");
           return;
         }
@@ -238,7 +240,8 @@ export default function DashboardPage() {
         if (active)
           setError("Çalışma alanı yüklenemedi. Yeniden deneyebilirsin.");
       } finally {
-        if (active) setLoading(false);
+        // Oturum yoksa giriş sayfası açılana kadar panel gösterilmez.
+        if (active && !redirecting) setLoading(false);
       }
     };
     void load();
@@ -287,6 +290,16 @@ export default function DashboardPage() {
       setBusyInvite("");
     }
   };
+
+  if (!user && loading) {
+    return (
+      <div className={styles.root} data-dashboard>
+        <div className={styles.loading} role="status">
+          Çalışma alanın yükleniyor…
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.root} data-dashboard>

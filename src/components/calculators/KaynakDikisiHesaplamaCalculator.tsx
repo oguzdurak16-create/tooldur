@@ -54,7 +54,7 @@ export default function KaynakDikisiHesaplamaCalculator() {
       tau = 0;
       const f_vw = mal.fu / gamma;
       kapasite = (A_w * f_vw) / 1000;
-      oranText = `σ = F/A = ${F}×1000 / ${A_w.toFixed(0)} = ${sigma.toFixed(1)} MPa`;
+      oranText = `σ = F/A = ${F}×1000 / ${formatSmartNumber(A_w, 'tr-TR', 0)} = ${formatSmartNumber(sigma, 'tr-TR', 1)} MPa`;
     } else {
       const beta_w =
         mal.fy <= 235 ? 0.8 : mal.fy <= 275 ? 0.85 : mal.fy <= 355 ? 0.9 : 1.0;
@@ -64,7 +64,7 @@ export default function KaynakDikisiHesaplamaCalculator() {
       sigma = A_w > 0 ? (F * 1000) / A_w : 0;
       tau = sigma / Math.sqrt(2);
       kapasite = (f_vw_d * A_w) / 1000;
-      oranText = `τ = F/(a·L·√3) → f_vw,d = ${elek.fu_w}/(√3×${beta_w}×${gamma}) = ${f_vw_d.toFixed(1)} MPa`;
+      oranText = `τ = F/(a·L·√3) → f_vw,d = ${elek.fu_w}/(√3×${beta_w}×${gamma}) = ${formatSmartNumber(f_vw_d, 'tr-TR', 1)} MPa`;
     }
 
     const kullanimOrani = kapasite > 0 ? (F / kapasite) * 100 : 0;

@@ -51,7 +51,7 @@ export default function PisagorCalculator() {
 
       sonucDeger = Math.hypot(a, b);
       formul = `c = √(a² + b²) = √(${a}² + ${b}²) = √(${a * a} + ${b * b}) = √${a * a + b * b}`;
-      aciklama = `Hipotenüs (c) = ${sonucDeger.toFixed(4)}`;
+      aciklama = `Hipotenüs (c) = ${formatSmartNumber(sonucDeger, 'tr-TR', 4)}`;
     } else {
       if (![c, b].every(Number.isFinite) || c <= 0 || b <= 0) { setUyari('Kenar uzunlukları pozitif ve geçerli sayılar olmalıdır.'); return; }
 
@@ -64,7 +64,7 @@ export default function PisagorCalculator() {
 
       sonucDeger = Math.sqrt(c * c - b * b);
       formul = `a = √(c² - b²) = √(${c}² - ${b}²) = √(${c * c} - ${b * b}) = √${c * c - b * b}`;
-      aciklama = `Dik Kenar (a) = ${sonucDeger.toFixed(4)}`;
+      aciklama = `Dik Kenar (a) = ${formatSmartNumber(sonucDeger, 'tr-TR', 4)}`;
     }
 
     if (!Number.isFinite(sonucDeger)) { setUyari('Bu büyüklüklerle sonlu bir sonuç hesaplanamadı.'); return; }

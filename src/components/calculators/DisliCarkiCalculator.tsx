@@ -175,7 +175,7 @@ export default function DisliCarkiCalculator() {
               <ResultCard label="Taksimat Çapı (d₁)" value={formatSmartNumber(sonuc.d1, 'tr-TR', 2)} unit="mm" />
               <ResultCard label="Taksimat Çapı (d₂)" value={formatSmartNumber(sonuc.d2, 'tr-TR', 2)} unit="mm" />
               <ResultCard label="Eksen Mesafesi (a)" value={formatSmartNumber(sonuc.a, 'tr-TR', 2)} unit="mm" highlight />
-              <ResultCard label="Çevrim Oranı (i)" value={sonuc.i.toFixed(3)} unit="oran" />
+              <ResultCard label="Çevrim Oranı (i)" value={formatSmartNumber(sonuc.i, 'tr-TR', 3)} unit="oran" />
               <ResultCard label="Çıkış Devri (n₂)" value={formatSmartNumber(sonuc.n2, 'tr-TR', 1)} unit="RPM" />
               <ResultCard label="Çevre Hızı (v)" value={formatSmartNumber(sonuc.v, 'tr-TR', 2)} unit="m/s" />
             </div>

@@ -117,7 +117,7 @@ export default function CivataTorkCalculator({ locale = 'tr' }: { locale?: Local
             <Result label={isEnglish ? 'Illustrative ±15% sensitivity' : 'Örnek ±%15 duyarlılık'} value={`${formatSmartNumber(result.low, numberLocale, 1)} - ${formatSmartNumber(result.high, numberLocale, 1)} Nm`} />
             <Result label={isEnglish ? 'Preload' : 'Ön yük'} value={`${formatSmartNumber(result.preload, numberLocale, 0)} N`} />
             <Result label={isEnglish ? 'Tensile stress area' : 'Diş çekme alanı'} value={`${formatSmartNumber(result.t.area, numberLocale, 2)} mm²`} />
-            <Result label={isEnglish ? 'Pitch' : 'Hatve'} value={`${result.t.pitch} mm`} />
+            <Result label={isEnglish ? 'Pitch' : 'Hatve'} value={`${formatSmartNumber(result.t.pitch, numberLocale, 2)} mm`} />
             <Result label={isEnglish ? 'Nominal yield benchmark' : 'Nominal akma dayanımı varsayımı'} value={`${result.g.yieldStrength} MPa`} />
             <Result label={isEnglish ? 'Automatic preload fraction' : 'Otomatik ön yük oranı'} value={`%${formatSmartNumber(result.g.ratio * 100, numberLocale, 0)}`} />
             <Result label={isEnglish ? 'Preload source' : 'Kaynak'} value={result.manualUsed ? (isEnglish ? 'Manual Fv' : 'Manuel Fv') : (isEnglish ? 'Automatic preload' : 'Otomatik ön yük')} />

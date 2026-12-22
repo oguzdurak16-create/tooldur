@@ -247,7 +247,7 @@ export default function HizHesaplamaCalculator() {
 
           <div className="calc-result rounded-2xl p-6 text-center">
             <span className="text-4xl font-bold text-cyan-600 dark:text-cyan-400">
-              {sonuc.deger.toFixed(4).replace(/\.?0+$/, '')}
+              {formatSmartNumber(sonuc.deger, 'tr-TR', 4)}
             </span>
             <span className="text-xl calc-muted ml-2">{sonuc.birim}</span>
             <p className="calc-muted mt-2 text-sm">{sonuc.formul}</p>
@@ -255,18 +255,18 @@ export default function HizHesaplamaCalculator() {
 
           {hesaplamaTipi === 'hiz' && (
             <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2">
-              <MiniCard label="km/h" value={(sonuc.deger * 3.6).toFixed(2)} />
-              <MiniCard label="mph" value={(sonuc.deger * 2.237).toFixed(2)} />
-              <MiniCard label="knot" value={(sonuc.deger * 1.944).toFixed(2)} />
-              <MiniCard label="ft/s" value={(sonuc.deger * 3.281).toFixed(2)} />
+              <MiniCard label="km/h" value={formatSmartNumber(sonuc.deger * 3.6, 'tr-TR', 2)} />
+              <MiniCard label="mph" value={formatSmartNumber(sonuc.deger * 2.237, 'tr-TR', 2)} />
+              <MiniCard label="knot" value={formatSmartNumber(sonuc.deger * 1.944, 'tr-TR', 2)} />
+              <MiniCard label="ft/s" value={formatSmartNumber(sonuc.deger * 3.281, 'tr-TR', 2)} />
             </div>
           )}
 
           {hesaplamaTipi === 'zaman' && (
             <div className="mt-4 grid grid-cols-3 gap-2">
-              <MiniCard label="saniye" value={sonuc.deger.toFixed(1)} />
-              <MiniCard label="dakika" value={(sonuc.deger / 60).toFixed(2)} />
-              <MiniCard label="saat" value={(sonuc.deger / 3600).toFixed(3)} />
+              <MiniCard label="saniye" value={formatSmartNumber(sonuc.deger, 'tr-TR', 1)} />
+              <MiniCard label="dakika" value={formatSmartNumber(sonuc.deger / 60, 'tr-TR', 2)} />
+              <MiniCard label="saat" value={formatSmartNumber(sonuc.deger / 3600, 'tr-TR', 3)} />
             </div>
           )}
         </div>

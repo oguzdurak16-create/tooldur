@@ -328,7 +328,7 @@ export default function HacimHesaplamaCalculator() {
 
           <div className="calc-result rounded-2xl p-6 text-center">
             <span className="text-4xl font-bold text-indigo-600 dark:text-indigo-400">
-              {sonuc.hacim.toFixed(4).replace(/\.?0+$/, '')}
+              {formatSmartNumber(sonuc.hacim, 'tr-TR', 4)}
             </span>
             <span className="text-xl calc-muted ml-2">birim³</span>
             <p className="calc-muted mt-3 text-sm font-mono break-words">{sonuc.formul}</p>

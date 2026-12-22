@@ -266,7 +266,7 @@ export default function TorkHesaplamaCalculator() {
 
           <div className="calc-result rounded-xl p-6 text-center">
             <span className="text-4xl font-bold text-cyan-600 dark:text-cyan-400">
-              {sonuc.deger.toFixed(4).replace(/\.?0+$/, '')}
+              {formatSmartNumber(sonuc.deger, 'tr-TR', 4)}
             </span>
             <span className="text-xl calc-muted ml-2">{sonuc.birim}</span>
             <p className="calc-muted mt-2 text-sm">{sonuc.formul}</p>
@@ -277,19 +277,19 @@ export default function TorkHesaplamaCalculator() {
               <div className="calc-soft rounded-lg p-3 text-center text-sm">
                 <span className="calc-muted">kgf·m:</span>
                 <span className="font-medium ml-1 text-[var(--foreground)]">
-                  {(sonuc.deger / 9.80665).toFixed(3)}
+                  {formatSmartNumber(sonuc.deger / 9.80665, 'tr-TR', 3)}
                 </span>
               </div>
               <div className="calc-soft rounded-lg p-3 text-center text-sm">
                 <span className="calc-muted">lbf·ft:</span>
                 <span className="font-medium ml-1 text-[var(--foreground)]">
-                  {(sonuc.deger / 1.35582).toFixed(3)}
+                  {formatSmartNumber(sonuc.deger / 1.35582, 'tr-TR', 3)}
                 </span>
               </div>
               <div className="calc-soft rounded-lg p-3 text-center text-sm">
                 <span className="calc-muted">kgf·cm:</span>
                 <span className="font-medium ml-1 text-[var(--foreground)]">
-                  {(sonuc.deger / 0.0980665).toFixed(1)}
+                  {formatSmartNumber(sonuc.deger / 0.0980665, 'tr-TR', 1)}
                 </span>
               </div>
             </div>
