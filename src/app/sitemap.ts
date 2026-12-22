@@ -25,6 +25,27 @@ const TOOL_RELEASE_DATES: Record<string, Date> = {
   'kilavuz-matkap-hesaplama': new Date('2026-10-05T00:00:00+03:00'),
   'konik-hesaplama': new Date('2026-09-29T00:00:00+03:00'),
 };
+// 22 Aralık 2026’da içeriği değişen sayfalar, dile göre.
+const DECEMBER_UPDATE = new Date('2026-12-22T00:00:00+03:00');
+const DECEMBER_PATHS = new Set([
+  '/arac/kilavuz-matkap-hesaplama',
+  '/arac/iso-gecme-tolerans-hesaplama',
+  '/arac/kama-kanali-hesaplama',
+  '/arac/civata-sikma-torku-hesaplama',
+  '/arac/sac-bukum-acinim-hesaplama',
+  '/arac/mil-mukavemet-hesaplama',
+  '/arac/disli-carki-hesaplama',
+  '/arac/rulman-omru-hesaplama',
+  '/arac/boru-eti-hesaplama',
+  '/arac/o-ring-kanali-hesaplama',
+  '/arac/kablo-kesiti-hesaplama',
+  '/arac/voltaj-dusumu-hesaplama',
+  '/arac/kaynak-dikisi-hesaplama',
+  '/arac/yuzey-puruzlulugu-rehberi',
+  '/blog/m12-kilavuz-matkap-capi-kac-mm',
+  '/en/tool/iso-gecme-tolerans-hesaplama',
+  '/en/tool/kablo-kesiti-hesaplama',
+]);
 const POLICY_RELEASE_DATE = new Date('2026-05-21T00:00:00+03:00');
 
 function roundPriority(value: number) {
@@ -98,7 +119,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const toolPages: MetadataRoute.Sitemap = indexableTools.flatMap((tool) =>
     INDEXABLE_LOCALES.map((locale) => ({
       url: `${BASE}${getLocalizedPath(locale, 'tool', tool.slug)}`,
-      lastModified: TOOL_RELEASE_DATES[tool.slug] || CONTENT_RELEASE_DATE,
+      lastModified: DECEMBER_PATHS.has(getLocalizedPath(locale, 'tool', tool.slug)) ? DECEMBER_UPDATE : TOOL_RELEASE_DATES[tool.slug] || CONTENT_RELEASE_DATE,
       changeFrequency: tool.new ? ('weekly' as const) : ('monthly' as const),
       priority: roundPriority(locale === 'tr' ? priorityForTool(tool) : Math.max(priorityForTool(tool) - 0.08, 0.45)),
       alternates: languageAlternates('tool', tool.slug),
@@ -109,7 +130,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const locales: Locale[] = getEnglishGuide(post.slug) ? INDEXABLE_LOCALES : ['tr'];
     return locales.map(locale => ({
       url: `${BASE}${getLocalizedPath(locale, 'blog-post', post.slug)}`,
-      lastModified: new Date(post.date),
+      lastModified: DECEMBER_PATHS.has(getLocalizedPath(locale, 'blog-post', post.slug)) ? DECEMBER_UPDATE : new Date(post.date),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
       ...(locales.length > 1 ? { alternates: languageAlternates('blog-post', post.slug) } : {}),
