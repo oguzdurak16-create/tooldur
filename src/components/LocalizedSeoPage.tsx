@@ -1,3 +1,4 @@
+import { TOOLDUR_CAD } from '@/data/tooldurCad';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Download, FolderKanban, Grid2X2, Hammer, Wrench } from 'lucide-react';
 import { blogPosts } from '@/data/blogPosts';
@@ -382,8 +383,7 @@ function TooldurCadPage({ locale }: { locale: Locale }) {
   const copy = getCopy(locale);
   const page = copy.pages.tooldurcad;
   const downloads = [
-    { title: 'TooldurCAD-SolidWorks-Setup-v1.0.3.exe', size: '2.46 MB' },
-    { title: 'TooldurCAD-Universal-Lite-Setup-v1.0.3.exe', size: '2.05 MB' },
+    { title: TOOLDUR_CAD.fileName, size: TOOLDUR_CAD.sizeEn },
   ];
   return (
     <Shell locale={locale}>
@@ -407,7 +407,7 @@ function TooldurCadPage({ locale }: { locale: Locale }) {
           {downloads.map((item) => (
             <div className="i18n-tool" key={item.title}>
               <strong>{item.title}</strong>
-              <span>{copy.labels.version} v1.0.3 · {item.size}</span>
+              <span>{copy.labels.version} v{TOOLDUR_CAD.version} · {item.size}</span>
             </div>
           ))}
         </div>

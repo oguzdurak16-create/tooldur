@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import TooldurCadGallery, { TooldurCadPreview } from '@/components/TooldurCadGallery';
 import { ArrowRight, Download, Lock, ShieldCheck, HeartHandshake, PanelRight, Ruler, Copy, ListChecks, CheckCircle2 } from 'lucide-react';
+import TooldurCadGuide from '@/components/TooldurCadGuide';
+import { TOOLDUR_CAD } from '@/data/tooldurCad';
 import { supabase } from '@/lib/supabase';
 
 type SetupFile = {
@@ -22,18 +24,18 @@ const FILES: SetupFile[] = [
     key: 'solidworks',
     title: 'TooldurCAD SolidWorks Setup',
     desc: 'Lisanslı SOLIDWORKS kullanıcıları için görev bölmesi paneli ve CAD destek araçları kurulum paketi.',
-    fileName: 'TooldurCAD-SolidWorks-Setup-v1.0.37.exe',
-    version: 'v1.0.37',
-    size: '3,24 MB',
-    updatedAt: '07.12.2026',
+    fileName: TOOLDUR_CAD.fileName,
+    version: `v${TOOLDUR_CAD.version}`,
+    size: TOOLDUR_CAD.size,
+    updatedAt: TOOLDUR_CAD.updatedAt,
   },
 ];
 
 const FEATURE_LIST = [
-  'SolidWorks içinde yan panel olarak kullanılabilir.',
-  'Hesap sonucunu teknik çağrı formatında kopyalamaya uygundur.',
-  'Tolerans, yüzey ve işleme notlarını tasarımcıya hızlı verir.',
-  'Mekanik tasarımda sık kullanılan ölçü tablolarını tek ekranda toplar.',
+  'Seçtiğiniz mil veya deliğin çapını modelden okur.',
+  'Açık montajın parça kodlarını ve adetlerini Excel listenizle karşılaştırır.',
+  'Açık parçadan teknik resim taslağı çıkarır.',
+  'Hesaplar internet bağlantısı olmadan, bilgisayarınızda çalışır.',
 ];
 
 export default function DownloadSetupClient() {
@@ -84,23 +86,23 @@ export default function DownloadSetupClient() {
     <main style={{ minHeight: '80vh', padding: '56px 16px 80px', background: 'var(--bg)' }}>
       <section className="td-container" style={{ maxWidth: 1180 }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 13px', borderRadius: 999, background: 'rgba(255,177,27,.1)', border: '1px solid rgba(255,177,27,.22)', color: 'var(--amber)', fontWeight: 900, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase' }}>
-          TooldurCAD · Güncel sürüm v1.0.37
+          TooldurCAD · Güncel sürüm v{TOOLDUR_CAD.version}
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.05fr) minmax(300px, .95fr)', gap: 26, alignItems: 'center', marginTop: 18 }} className="tdcad-hero-grid">
           <div>
             <h1 style={{ margin: '0 0 12px', color: 'var(--ink)', fontSize: 'clamp(34px, 5vw, 58px)', lineHeight: 1.02, letterSpacing: '-.05em' }}>
-              TooldurCAD v1.0.37 SOLIDWORKS eklentisi
+              TooldurCAD v{TOOLDUR_CAD.version} SOLIDWORKS eklentisi
             </h1>
 
             <p style={{ maxWidth: 790, color: 'var(--ink-3)', fontSize: 17, lineHeight: 1.75, marginBottom: 22 }}>
-              TooldurCAD, mekanik tasarım sırasında sık kullanılan hesapları SOLIDWORKS görev bölmesinde hızlıca çalıştırmak için geliştirilen bir eklentidir. Kama, segman, kılavuz/matkap, tolerans, rulman geçme, O-ring kanalı, yüzey pürüzlülüğü ve benzeri araçları tek yerde toplar.
+              TooldurCAD, SOLIDWORKS görev bölmesinde çalışan ücretsiz bir eklentidir. Seçtiğiniz mil ya da deliğin çapını okur; segman, O-ring ve kama kanalını, imbus baş yuvasını ve havşayı tablo ölçüsüyle modele açar. Kılavuz, tolerans, tork ve sac büküm dahil 38 hesap da aynı paneldedir.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12, marginBottom: 24 }}>
               {[
-                { icon: PanelRight, title: 'SolidWorks Paneli', text: 'Yan görev bölmesinden hızlı kullanım' },
-                { icon: Copy, title: 'Teknik Çağrı', text: 'Sonucu kopyalanabilir çağrıya dönüştürür' },
+                { icon: PanelRight, title: 'Modele aç', text: 'Kanalı seçtiğiniz yüze keser' },
+                { icon: Copy, title: 'Teknik not', text: 'Sonucu resme yazılacak nota çevirir' },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
@@ -122,8 +124,8 @@ export default function DownloadSetupClient() {
               <a href="#indir" style={{ minHeight: 46, padding: '0 18px', borderRadius: 14, display: 'inline-flex', alignItems: 'center', gap: 9, border: '1px solid rgba(255,177,27,.24)', color: 'var(--amber)', textDecoration: 'none', fontWeight: 900 }}>
                 <Download size={17} /> Kurulum Dosyaları
               </a>
-              <a href="#ekranlar" style={{ minHeight: 46, padding: '0 18px', borderRadius: 14, display: 'inline-flex', alignItems: 'center', gap: 9, border: '1px solid rgba(255,255,255,.1)', color: 'var(--ink-2)', textDecoration: 'none', fontWeight: 800 }}>
-                <Ruler size={17} /> Ekran Görüntüleri
+              <a href="#nasil-kullanilir" style={{ minHeight: 46, padding: '0 18px', borderRadius: 14, display: 'inline-flex', alignItems: 'center', gap: 9, border: '1px solid rgba(255,255,255,.1)', color: 'var(--ink-2)', textDecoration: 'none', fontWeight: 800 }}>
+                <Ruler size={17} /> Nasıl kullanılır?
               </a>
             </div>
           </div>
@@ -131,13 +133,15 @@ export default function DownloadSetupClient() {
           <TooldurCadPreview />
         </div>
 
+        <TooldurCadGuide />
+
         <section style={{ marginTop: 34, border: '1px solid rgba(255,255,255,.08)', borderRadius: 24, padding: 24, background: 'rgba(255,255,255,.03)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
             <ListChecks size={22} color="var(--amber)" />
             <h2 style={{ margin: 0, color: 'var(--ink)', fontSize: 26, letterSpacing: '-.04em' }}>Program ne işe yarar?</h2>
           </div>
           <p style={{ color: 'var(--ink-3)', lineHeight: 1.7, margin: '0 0 16px', maxWidth: 900 }}>
-            Programın amacı, tasarımcıların sık baktığı mekanik hesap ve tolerans bilgilerini çizim sırasında daha hızlı erişilebilir hale getirmektir. Ölçüyü girersin; sistem ilgili ölçü aralığını, önerilen standartları, tolerans/yüzey notlarını ve teknik resme yazılabilecek kısa çağrıyı üretir.
+            Programın amacı, tasarımcıların sık baktığı mekanik hesap ve tolerans bilgilerini çizim sırasında daha hızlı erişilebilir hale getirmektir. Ölçüyü girersiniz ya da modelden okutursunuz; panel önerilen ölçüyü, tolerans ve yüzey notlarını ve teknik resme yazılabilecek kısa çağrıyı verir.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 10 }}>
             {FEATURE_LIST.map((item) => (
@@ -194,14 +198,14 @@ export default function DownloadSetupClient() {
             <p style={{ margin: '0 0 10px' }}>Gerekenler: 64 bit Windows, kurulu SOLIDWORKS ve .NET Framework 4.8. Derleyici veya SDK gerekmez; dosyayı indirdikten sonra eklenti kurulumu internet bağlantısı istemez.</p>
             <ol style={{ paddingInlineStart: 24, margin: '0 0 12px', listStyle: 'decimal' }}>
               <li>Setup dosyasını indirin ve açıksa SOLIDWORKS’ü kapatın.</li>
-              <li>Setup dosyasına sağ tıklayın, <strong>Yönetici olarak çalıştır</strong> seçeneğini seçin ve Windows izin ekranını onaylayın.</li>
+              <li>Setup dosyasını çalıştırın ve Windows yönetici izni ekranını onaylayın. Eski sürüm kuruluysa kaldırmanız gerekmez.</li>
               <li>Kurulum başarı mesajı verince SOLIDWORKS’ü açın. <strong>Araçlar → Eklentiler</strong> (Tools → Add-Ins) bölümünden <strong>Tooldur CAD Yardımcısı</strong> kutusunu işaretleyin. Her açılışta yüklenmesi için başlangıç kutusunu da işaretleyebilirsiniz.</li>
             </ol>
-            <p style={{ margin: 0 }}>Kurulum hata verirse günlük dosyası: <code style={{ overflowWrap: 'anywhere' }}>%TEMP%\TooldurCAD_1.0.37_offline_install.log</code></p>
+            <p style={{ margin: 0 }}>Kurulum hata verirse günlük dosyası: <code style={{ overflowWrap: 'anywhere' }}>%TEMP%\TooldurCAD_{TOOLDUR_CAD.version}_offline_install.log</code></p>
             <details style={{ marginTop: 10 }}>
               <summary>İndirme doğrulaması (SHA-256)</summary>
               <p style={{ margin: '6px 0' }}>Kurulum dosyası dijital olarak imzalanmamıştır. Dosyayı yalnızca bu resmi Tooldur sayfasından indirin.</p>
-              <code style={{ overflowWrap: 'anywhere' }}>70b2907433d4f97b077eaa5e3f61cb2b0dc2a9d9d83e72cf48b9cc52bb714ea3</code>
+              <code style={{ overflowWrap: 'anywhere' }}>{TOOLDUR_CAD.sha256}</code>
             </details>
           </section>
         </section>

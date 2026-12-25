@@ -9,6 +9,12 @@ export const metadata: Metadata = {
 
 const versions = [
   {
+    version: 'v1.0.42',
+    title: 'TooldurCAD modele kanal açıyor, panel yenilendi',
+    date: 'Aralık 2026',
+    items: ['Segman, O-ring ve kama kanalı seçili mil veya delik yüzünden doğrudan modele açılıyor.', 'Cıvata deliklerine imbus baş yuvası ve 90° havşa açılıyor; aynı çaptaki delikler birlikte işleniyor.', 'Mil veya delik yüzü seçilince çap panelde kendiliğinden görünüyor.', '38 hesap kutulu forma geçti. “kama 25” gibi hızlı arama ve değere tıklayıp kopyalama eklendi.', 'Montaj karşılaştırmasına adet kontrolü eklendi.', 'Segman kanalı tablosu ve havşa çapları düzeltildi. v1.0.37 veya eskisinden aldığınız bu ölçüleri yeniden kontrol edin.'],
+  },
+  {
     version: 'v1.0.3',
     title: 'TooldurCAD v1.0.3 kurulum dosyaları güncellemesi',
     date: 'Haziran 2026',

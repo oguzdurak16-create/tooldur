@@ -46,6 +46,8 @@ const DECEMBER_PATHS = new Set([
   '/en/tool/iso-gecme-tolerans-hesaplama',
   '/en/tool/kablo-kesiti-hesaplama',
 ]);
+// TooldurCAD v1.0.42 sayfaları.
+const CAD_RELEASE_DATE = new Date('2026-12-25T00:00:00+03:00');
 const POLICY_RELEASE_DATE = new Date('2026-05-21T00:00:00+03:00');
 
 function roundPriority(value: number) {
@@ -90,7 +92,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const localizedStatic: MetadataRoute.Sitemap = INDEXABLE_LOCALES.flatMap((locale) =>
     localizedStaticRoutes.map((item) => ({
       url: `${BASE}${getLocalizedPath(locale, item.route)}`,
-      lastModified: item.route === 'home' ? HOME_RELEASE_DATE : CONTENT_RELEASE_DATE,
+      lastModified: item.route === 'home' ? HOME_RELEASE_DATE : item.route === 'tooldurcad' || item.route === 'release-notes' ? CAD_RELEASE_DATE : CONTENT_RELEASE_DATE,
       changeFrequency: item.frequency,
       priority: roundPriority(locale === 'tr' ? item.priority : Math.max(item.priority - 0.08, 0.45)),
       alternates: languageAlternates(item.route),

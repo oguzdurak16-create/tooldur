@@ -1,0 +1,23 @@
+.section{margin-top:38px;scroll-margin-top:90px;min-width:0}
+.section h2{color:var(--ink);font-size:clamp(26px,4vw,38px);letter-spacing:-.045em;line-height:1.1;margin:0}
+.section h3{color:var(--ink);font-size:16px;line-height:1.35;margin:0}
+.lead{color:var(--ink-3);max-width:68ch;line-height:1.65;margin:10px 0 18px}
+.cuts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 26px;border-top:1px solid var(--border)}
+.cuts li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.cuts svg{width:112px;height:auto;background:#0a1424;border-radius:8px}
+.cuts p{margin:4px 0 0;color:var(--ink-3);line-height:1.55;font-size:14px}
+.solid{fill:#3a5270;stroke:#7f9cbd;stroke-width:1}
+.axis{stroke:#7f9cbd;stroke-width:.8;stroke-dasharray:8 3 2 3;fill:none}
+.cut{stroke:#ffb11b;stroke-width:2.4;fill:none}
+.slot{fill:#0a1424;stroke:#ffb11b;stroke-width:2.4}
+.ring{fill:#0a1424;stroke:#e6eefb;stroke-width:1.4}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.steps img{display:block;width:100%;height:auto;border:1px solid #33465f;border-radius:10px;margin-bottom:14px}
+.steps p{margin:6px 0 0;color:var(--ink-3);line-height:1.6;font-size:15px}
+.notes{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:28px;padding-top:22px;border-top:1px solid var(--border)}
+.notes ul{margin:8px 0 0;padding-left:20px;list-style:disc;color:var(--ink-3);line-height:1.6;font-size:15px}
+.notes li{margin:4px 0}
+.fix{align-self:start;padding:16px 18px;border-radius:12px;background:rgba(255,177,27,.1)}
+.fix p{margin:8px 0 0;color:var(--ink-2);line-height:1.6;font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:30px}.steps img{max-width:360px}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.cuts{grid-template-columns:minmax(0,1fr)}.cuts li{grid-template-columns:92px minmax(0,1fr);gap:12px}.cuts svg{width:92px}}
