@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.UI_TEST_URL || 'http://localhost:3000';
 const { PI, sqrt, atan, asin, ceil } = Math;
 
-/** inputs: formdaki alan sırası → değer. expected: bağımsız hesaplanan sayı ve ondalık basamak sayısı. */
+/** button: önce basılacak seçenek düğmesinin sırası. inputs: formdaki alan sırası → değer. expected: bağımsız hesaplanan sayı ve ondalık basamak sayısı. */
 const cases = [
   { slug: 'levha-agirlik-hesaplama', inputs: { 1: '2000', 2: '1000', 3: '5' }, expected: [[2 * 1 * 0.005 * 7850, 1]] },
   { slug: 'demir-agirligi-hesaplama', inputs: { 1: '120' }, expected: [[120 * (PI / 4) * 0.012 ** 2 * 7850, 1, 0.2]] },
@@ -22,6 +22,9 @@ const cases = [
   { slug: 'rulman-omru-hesaplama', inputs: {}, expected: [[6 ** 3, 0], [(6 ** 3 * 1e6) / (60 * 1450), 0]] },
   { slug: 'disli-carki-hesaplama', inputs: {}, expected: [[(2 * 20 + 2 * 40) / 2, 0], [1450 / 2, 0]] },
   { slug: 'konik-hesaplama', inputs: {}, expected: [[(atan(10 / 200) * 180) / PI, 5]] },
+  { slug: 'konik-hesaplama', inputs: { 0: '40', 1: '30', 2: '100' }, expected: [[(atan(5 / 100) * 180) / PI, 4], [100 / (40 - 30), 0]] },
+  { slug: 'mil-mukavemet-hesaplama', button: 2, inputs: { 1: '100', 2: '20' }, expected: [[(16 * 100 * 1000) / (PI * 20 ** 3), 2]] },
+  { slug: 'mil-mukavemet-hesaplama', button: 2, inputs: { 1: '100', 2: '25' }, expected: [[(16 * 100 * 1000) / (PI * 25 ** 3), 2]] },
   { slug: 'kaynak-dikisi-hesaplama', inputs: {}, expected: [[(10 * 200 * 235) / 1000, 0], [100000 / 2000, 0]] },
   { slug: 'kayis-kasnak-hesaplama', inputs: {}, expected: [[1450 / 2.5, 0], [180 - (2 * asin(150 / 1000) * 180) / PI, 1]] },
   { slug: 'reynolds-sayisi-hesaplama', inputs: {}, expected: [[6 / 3600 / ((PI / 4) * 0.05 ** 2), 3]] },
@@ -33,11 +36,12 @@ const cases = [
 
 const format = (value, digits, locale) => value.toLocaleString(locale === 'tr' ? 'tr-TR' : 'en-US', { minimumFractionDigits: 0, maximumFractionDigits: digits });
 
-async function check(page, locale, { slug, inputs, expected }) {
+async function check(page, locale, { slug, inputs, expected, button }) {
   await page.goto(`${base}${locale === 'tr' ? '/arac/' : '/en/tool/'}${slug}`, { waitUntil: 'load' });
   const form = page.locator('[data-engineering-localization]');
   await form.locator('input, select').first().waitFor();
   await page.waitForTimeout(400);
+  if (button !== undefined) await form.locator('button').nth(button).click();
   const fields = form.locator('input, select');
   for (const [index, value] of Object.entries(inputs)) await fields.nth(Number(index)).fill(value);
   const buttons = form.locator('button').filter({ hasText: /^\s*(.*hesapla|calculate.*|.*calculate)\s*$/i });

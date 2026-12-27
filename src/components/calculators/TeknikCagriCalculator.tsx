@@ -115,7 +115,7 @@ export default function TeknikCagriCalculator({ tool }: { tool?: Tool }) {
         </div>
         <div className="calc-box">
           <h3 className="calc-section-title flex items-center gap-2"><Wrench className="w-4 h-4" /> Kullanım notu</h3>
-          <p className="calc-prose mt-2">Bu araç teknik resim notunu standartlaştırmak için yardımcıdır. Nihai not; firma standardı, müşteri şartnamesi, malzeme ve üretim yöntemi dikkate alınarak mühendislik onayıyla kullanılmalıdır.</p>
+          <p className="calc-prose mt-2">Notu resme koymadan önce ölçü, tolerans ve standart numarasını kendi parçanıza göre değiştirin. Firma standardınız ya da müşteri şartnamesi farklı bir ifade istiyorsa onu kullanın.</p>
           <p className="calc-muted text-sm mt-3">Seçili tip: {noteTypes[type].hint}</p>
         </div>
       </section>

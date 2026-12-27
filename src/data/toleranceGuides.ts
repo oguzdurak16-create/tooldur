@@ -44,12 +44,12 @@ export const toleranceGuides: Record<string, ToleranceGuide> = {
     ],
     fitCards: [
       { label: "Genel V açıklığı", value: "6t–12t", use: "Air bending başlangıç aralığı." },
-      { label: "Minimum flanş", value: "≈ 0,7V", use: "Sacın kalıp omuzlarında güvenli oturması için ön kontrol." },
+      { label: "Minimum flanş", value: "≈ 0,7V", use: "Daha kısa kenar büküm sırasında kalıbın içine düşer." },
       { label: "Doğal iç radius", value: "≈ kᵣ × V", use: "Malzeme türüne göre yaklaşık air-bending radiusu." },
-      { label: "Takım yükü", value: "ton/m", use: "Makine toplam tonajından ayrı kontrol edilmelidir." },
+      { label: "Takım yükü", value: "ton/m", use: "Kalıbın üstünde yazan sınırdır; makine tonajından farklıdır." },
     ],
     rows: [
-      { item: "V kalıp açıklığı", tolerance: "Mevcut standart V", note: "Hedef radius, flanş ve makine tonajı birlikte değerlendirilir." },
+      { item: "V kalıp açıklığı", tolerance: "Mevcut standart V", note: "Dar V küçük radius verir ama daha çok kuvvet ister." },
       { item: "Punch uç radiusu", tolerance: "Katalog aralığı", note: "Air bending doğal radiusundan büyük punch ucu sonucu değiştirebilir." },
       { item: "Alt kalıp omuz radiusu", tolerance: "Takım üreticisi değeri", note: "İz, sürtünme ve küçük flanş davranışını etkiler." },
       { item: "Kalıp gövde kesiti", tolerance: "Gerilme / FEA", note: "Yalnız sac kalınlığından türetilmemelidir." },
@@ -169,7 +169,7 @@ export const toleranceGuides: Record<string, ToleranceGuide> = {
 
   "boru-eti-hesaplama": {
     title: "Boru toleransları",
-    intro: "Et hesabından sonra dış çap, et kalınlığı ve ovalite kontrol edilmelidir.",
+    intro: "Boru teslim alınırken dış çap, et kalınlığı ve ovallik ölçülür.",
     standards: commonSources,
     fitCards: [
       { label: "Et kalınlığı", value: "Min. et", use: "Nominal değil, alt sınır dikkate alınır." },
@@ -201,7 +201,7 @@ export const toleranceGuides: Record<string, ToleranceGuide> = {
     rows: [
       { item: "Köşe kaynak boğazı", tolerance: "a min.", note: "Eksik boğaz kapasiteyi doğrudan düşürür." },
       { item: "Bacak ölçüsü", tolerance: "z ölçüsü", note: "Saha ölçümünde daha pratik olabilir." },
-      { item: "Dikiş uzunluğu", tolerance: "L özel", note: "Başlangıç ve bitiş bölgeleri ayrıca değerlendirilir." },
+      { item: "Dikiş uzunluğu", tolerance: "L özel", note: "Her uçtan boğaz kadar boy hesaba katılmaz." },
       { item: "Kusur kabulü", tolerance: "B / C / D", note: "Statik ve yorulmalı bağlantı aynı kabulü gerektirmez." },
       { item: "Kaynak ağzı", tolerance: "Açı + kök", note: "Nüfuziyet için resimde yazılmalıdır." },
       { item: "Çarpılma", tolerance: "Özel ver", note: "İnce sac ve uzun dikişte ölçüyü bozar." },
@@ -254,7 +254,7 @@ export const toleranceGuides: Record<string, ToleranceGuide> = {
 
   "baklavali-sac-agirlik-hesaplama": {
     title: "Baklavalı sac toleransları",
-    intro: "Baklavalı sacda taban kalınlığı, desen yüksekliği ve kesim ölçüsü ayrıca kontrol edilir.",
+    intro: "Baklavalı sacda kalınlık desenin tepesinden değil, düz tabandan ölçülür.",
     standards: commonSources,
     fitCards: [
       { label: "Taban kalınlığı", value: "Tedarikçi tol.", use: "Ağırlığı belirleyen ana ölçü." },
@@ -275,7 +275,7 @@ export const toleranceGuides: Record<string, ToleranceGuide> = {
 
   "tork-hesaplama": {
     title: "Tork bağlantı toleransları",
-    intro: "Tork sonucundan sonra bağlantının boşluk, geçme ve yüzey basıncı kontrol edilmelidir.",
+    intro: "Tork bulunduktan sonra göbeğin mile nasıl oturacağı seçilir.",
     standards: commonSources,
     fitCards: [
       { label: "Kayar bağlantı", value: "H7/g6", use: "Düşük tork, kolay sökme." },
@@ -306,7 +306,7 @@ export const toleranceGuides: Record<string, ToleranceGuide> = {
     ],
     rows: [
       { item: "Conta oturma yüzeyi", tolerance: "Ra + düzlük", note: "Kaçak riskini doğrudan etkiler." },
-      { item: "Flanş cıvata deliği", tolerance: "H13 / H14", note: "Geçiş deliği, konumla birlikte değerlendirilir." },
+      { item: "Flanş cıvata deliği", tolerance: "H13 / H14", note: "Delik büyüdükçe konum hatasına daha çok yer kalır." },
       { item: "Merkezleme çapı", tolerance: "H7 / h6", note: "Erkek-dişi merkezleme varsa." },
       { item: "Basınç yüzeyi", tolerance: "Özel ölçü", note: "Gerçek temas alanı nominalden farklı olabilir." },
       { item: "Paralellik", tolerance: "Özel ver", note: "Conta ezilmesini dengeler." },

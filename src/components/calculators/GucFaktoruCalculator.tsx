@@ -153,7 +153,7 @@ export default function GucFaktoruCalculator({ locale = 'tr' }: { locale?: Local
 
       <div className="calc-box">
         <h4 className="font-medium text-[var(--foreground)] mb-2 flex items-center gap-2"><Info className="w-4 h-4 text-emerald-500" />Tasarım notu</h4>
-        <p className="calc-prose">Sonuç ön seçim içindir. Nihai kademe sayısı, anahtarlama elemanları, kondansatör toleransı, harmonikler, detuned reaktör ve işletme profili pano tasarımında doğrulanmalıdır.</p>
+        <p className="calc-prose">Bulunan kVAr, panonun toplam kondansatör gücüdür. Kademelere bölerken en küçük adımı gece ya da hafta sonu yüküne göre seçin. Sürücü ve doğrultucu yoğun tesislerde harmonik ölçmeden reaktörsüz kondansatör bağlamayın.</p>
       </div>
 
       <TeknikCizimPanel svgContent={svgContent} filename="guc-faktoru" title="Güç Üçgeni Diyagramı" />

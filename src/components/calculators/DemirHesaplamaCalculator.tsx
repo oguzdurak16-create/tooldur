@@ -220,7 +220,7 @@ export default function DemirHesaplamaCalculator({ locale = 'tr' }: { locale?: L
           </p>
           <p className="calc-prose mt-2">
             Bu araç, standart donatı birim ağırlıklarını kullanarak toplam metraj ve ağırlık hesabı yapar.
-            Teklif, keşif, metraj ve saha planlamasında hızlı ön kontrol için uygundur.
+            Bindirme ve fire bu toplama dahil değildir.
           </p>
         </div>
 
@@ -303,7 +303,7 @@ export default function DemirHesaplamaCalculator({ locale = 'tr' }: { locale?: L
         </div>
 
         <p className="text-xs calc-muted mt-3">
-          Yaklaşık formül: birim ağırlık (kg/m) = çap² / 162 ≈ çap² × 0,00617. Sipariş ve saha hesabında standart, tolerans, fire ve gerçek kantar değeri ayrıca kontrol edilmelidir.
+          Yaklaşık formül: birim ağırlık (kg/m) = çap² / 162 ≈ çap² × 0,00617. Kantar değeri hadde toleransı yüzünden birkaç yüzde farklı çıkabilir.
         </p>
       </div>
 
@@ -337,8 +337,7 @@ export default function DemirHesaplamaCalculator({ locale = 'tr' }: { locale?: L
 
         <div className="calc-panel rounded-xl p-4">
           <p className="calc-prose">
-            Sonuçlar standart teorik ağırlıklara dayanır. Nihai sipariş, kesim listesi ve saha sarfiyatında
-            fire, bindirme payı ve uygulama detayları ayrıca değerlendirilmelidir.
+            Sonuçlar standart teorik ağırlıklara dayanır. Siparişe bindirme boylarını ve kesim artığını ekleyin.
           </p>
         </div>
       </section>

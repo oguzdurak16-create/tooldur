@@ -148,7 +148,7 @@ export default function MerdivenHesaplamaCalculator({ locale = 'tr' }: { locale?
             Merdiven hesabı Blondel formülü ve ergonomik ölçüler dikkate alınarak yapılır.
           </p>
           <p className="calc-prose mt-2">
-            Bu araç konut ve genel kullanım merdivenlerinde ön ölçülendirme için uygundur. Nihai projede yönetmelik ve mimari detaylar ayrıca kontrol edilmelidir.
+            Rıht ve basamak sınırlarını belediyenin istediği yönetmelikten kontrol edin; kaplama kalınlığı ilk ve son basamağı değiştirir.
           </p>
         </div>
 

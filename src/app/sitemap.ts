@@ -115,7 +115,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const locales: Locale[] = getEnglishGuide(post.slug) ? INDEXABLE_LOCALES : ['tr'];
     return locales.map(locale => ({
       url: `${BASE}${getLocalizedPath(locale, 'blog-post', post.slug)}`,
-      lastModified: getBlogDetails(post.slug, locale === 'en' ? 'en' : 'tr').length > 0 ? GUIDE_UPDATE : new Date(post.date),
+      lastModified: getBlogDetails(post.slug, locale === 'en' ? 'en' : 'tr').length > 0 ? GUIDE_UPDATE : new Date(post.updated ?? post.date),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
       ...(locales.length > 1 ? { alternates: languageAlternates('blog-post', post.slug) } : {}),

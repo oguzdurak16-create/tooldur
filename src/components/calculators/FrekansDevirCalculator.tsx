@@ -143,7 +143,7 @@ export default function FrekansDevirCalculator({ locale = 'tr' }: { locale?: Loc
                 Devir, frekans ve çevre hızı ilişkisi aynı anda değerlendirilir.
               </p>
               <p className="calc-prose mt-2">
-                Özellikle motor, redüktör, kasnak ve dönen ekipman hesaplarında hızlı ön kontrol sağlar.
+                Asenkron motorun gerçek devri kaymadan dolayı bu değerin biraz altındadır.
               </p>
             </div>
 

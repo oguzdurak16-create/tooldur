@@ -42,7 +42,7 @@ export default function SheetLayoutPage() {
         <p>Örneğin 1.500 × 3.500 mm plakaya, her kenarda 5 mm pay ve parçalar arasında 3 mm aralıkla 423,71 × 553,36 mm ölçüsünde <strong>18 parça</strong> yerleşir. Tüm parçalar 90° döndürülürse <strong>16 parça</strong> yerleşir.</p>
         <h2>Fire ve sipariş maliyeti</h2>
         <p>Plaka verimi, dolu plakadaki net parça alanının toplam plaka alanına oranıdır. Sipariş firesi son plaka eksik dolduğunda artabilir. Malzeme bedeli satın alınan tam plakalar üzerinden hesaplanır. Artan sacın yeniden kullanım değeri, kesim işçiliği ve KDV maliyete girmez.</p>
-        <p>Bu hesap eş ölçüdeki dikdörtgenleri tek yönde sıralar. Aynı plakada yönleri karıştıran yerleşimler, farklı geometriler, lif yönü ve makinenin kesim koşulları için ayrıca kontrol gerekir.</p>
+        <p>Bu hesap eş ölçüdeki dikdörtgenleri tek yönde sıralar. Parçaların bir kısmını çevirerek veya farklı parçaları karıştırarak daha çok parça sığabilir. Büküm yapılacaksa hadde yönü çevirmeyi engeller.</p>
         <nav className={styles.links} aria-label="İlgili sac hesapları">
           <Link href="/cad-viewer">DWG ve STEP çiziminden ölçü al</Link>
           <Link href="/arac/levha-agirlik-hesaplama">Sac ağırlık hesabı</Link>

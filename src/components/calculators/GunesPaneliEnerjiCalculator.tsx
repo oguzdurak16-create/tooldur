@@ -63,7 +63,7 @@ export default function GunesPaneliEnerjiCalculator({ locale = 'tr' }: { locale?
         <div className="flex items-start gap-3">
           <Info className="w-5 h-5 text-amber-500 mt-0.5 shrink-0" />
           <p className="calc-prose">
-            Sonuçlar güneşlenme süresi ve toplam kayıp varsayımıyla ön tahmindir. Gölge, yön, eğim, inverter ve bölgesel ışınım verileri nihai projede ayrıca değerlendirilmelidir.
+            Sonuçlar güneşlenme süresi ve toplam kayıp varsayımıyla ön tahmindir. Panele öğle saatinde gölge düşüyorsa üretim bu değerin belirgin altında kalır.
           </p>
         </div>
       </section>

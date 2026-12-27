@@ -9,8 +9,8 @@ export const electricalGuides: Record<string, ToolGuide> = {
         steps: ['Akım gidiş ve dönüş iletkeninden geçer; devre boyu 2 × 35 = 70 m olur.', 'S = 2 × ρ × L × I / ΔV = 2 × 0,0179 × 35 × 25 / 6,9 ≈ 4,53 mm²', 'Bir üst standart kesit 6 mm² seçilir.'],
         result: '6 mm² kabloda gerilim düşümü %2,26 olur.',
       },
-      check: 'Sonucu direnç üzerinden deneyin: 70 m, 6 mm² bakırın direnci yaklaşık 0,208 Ω. 25 A ile çarpınca 5,2 V, yani 230 V’un %2,26’sı çıkar.',
-      limits: 'Hesap yalnız gerilim düşümüne bakar. Kısa hatlarda kesiti çoğunlukla akım taşıma kapasitesi belirler; boru içi döşeme, yan yana kablolar ve yüksek ortam sıcaklığı bu kapasiteyi düşürür. Sigorta ile kablo uyumu ayrıca kontrol edilir.',
+      check: 'Sonucu direnç üzerinden deneyin: 70 m, 6 mm² bakırın direnci yaklaşık 0,208 Ω. 25 A ile çarpınca 5,2 V, yani 230 V’un %2,26’sı çıkar. Bu araç bakır için iletkenliği 56 m/(Ω·mm²) alır (ρ = 0,0179). Gerilim düşümü aracı ρ = 0,0175 kullandığı için aynı hatta yaklaşık %2 daha düşük değer verir.',
+      limits: 'Hesap yalnız gerilim düşümüne bakar. Kısa hatlarda kesiti çoğunlukla akım taşıma kapasitesi belirler; boru içi döşeme, yan yana kablolar ve yüksek ortam sıcaklığı bu kapasiteyi düşürür. Sigorta akımı kablonun taşıdığı akımdan büyük olamaz.',
       mistake: 'Tek fazda yalnız gidiş boyunu almak düşümü yarı yarıya küçük gösterir. Üç fazda ise 2 yerine √3 kullanılır.',
     },
     en: {
@@ -22,7 +22,7 @@ export const electricalGuides: Record<string, ToolGuide> = {
         steps: ['Current flows out and back, so the loop length is 70 m.', 'S = 2 × 0.0179 × 35 × 25 / 6.9 ≈ 4.53 mm²', 'The next standard size is 6 mm².'],
         result: 'With 6 mm² the voltage drop is 2.26%.',
       },
-      check: 'Check it through resistance: 70 m of 6 mm² copper is about 0.208 Ω. Multiplied by 25 A this gives 5.2 V, which is 2.26% of 230 V.',
+      check: 'Check it through resistance: 70 m of 6 mm² copper is about 0.208 Ω. Multiplied by 25 A this gives 5.2 V, which is 2.26% of 230 V. This tool takes copper conductivity as 56 m/(Ω·mm²), so ρ = 0.0179. The voltage drop tool uses ρ = 0.0175 and reads about 2% lower for the same line.',
       limits: 'Only voltage drop is considered. On short runs the current-carrying capacity usually governs, and conduit, grouped cables and high ambient temperature reduce it. Coordinate the size with the protective device.',
       mistake: 'Using only the outgoing length in a single-phase circuit halves the calculated drop.',
       faq: [

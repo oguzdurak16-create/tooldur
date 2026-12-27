@@ -299,7 +299,7 @@ export default function ElektrikFaturaCalculator({ locale = 'tr' }: { locale?: L
 
         <div className="calc-panel rounded-xl p-4">
           <p className="calc-prose">
-            Sonuçlar yaklaşık hesap verir. Nihai fatura tutarı; sözleşme tipi, vergi kalemleri, dönemsel tarife ve ek ücretlere göre değişebilir.
+            Faturadaki tutarla fark çıkarsa önce tarife dönemine, sözleşme tipine ve vergi satırlarına bakın; fark çoğunlukla bu üç kalemden gelir.
           </p>
         </div>
       </section>

@@ -655,7 +655,7 @@ export default function SacBukumKesimCalculator({ locale = 'tr' }: { locale?: Lo
 
               <Notice>
                 Açılı bıçakta aynı anda kesilen efektif boy azaldığı için anlık kuvvet düşer.
-                Bu hesap ön seçim içindir; bıçak boşluğu, sac tutucu, kesme kalitesi ve makine rijitliği ayrıca kontrol edilmelidir.
+                Bu hesap ön seçim içindir; körelmiş bıçak kuvveti belirgin artırır.
               </Notice>
             </div>
           )}
@@ -824,9 +824,7 @@ export default function SacBukumKesimCalculator({ locale = 'tr' }: { locale?: Lo
             <h3 className="font-black text-lg">Kullanım notu</h3>
             <p className="mt-2 text-sm text-[var(--muted-foreground)] leading-6">
               Bu araç sac büküm, kesim, kalıp ön tasarımı ve hidrolik sistemler için hızlı ön hesap verir.
-              Sonuçlar 90° air bending ve ön kesme hesabı içindir; bottoming/coining hesabı değildir. Gerçek üretimde
-              malzeme sertifikası, kalıp kataloğu, takımın izin verilen ton/metre yükü, punch radiusu, makine üretici tablosu,
-              sac yönü, geri yaylanma, bıçak boşluğu ve güvenlik katsayısı ayrıca kontrol edilmelidir.
+              Sonuçlar 90° air bending ve ön kesme hesabı içindir; bottoming/coining hesabı değildir. Bükmeden önce kalıbın üstünde yazan ton/metre sınırına bakın ve bir deneme parçası bükün.
             </p>
           </div>
         </div>

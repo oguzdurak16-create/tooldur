@@ -285,7 +285,7 @@ export default function BetonHesaplamaCalculator({ locale = 'tr' }: { locale?: L
                   <div className="w-5 h-5 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center shrink-0 text-[10px] font-bold text-[var(--foreground)]">
                     2
                   </div>
-                  Pompalı dökümlerde mikser içinde kalan yaklaşık 0.25 m³ pay ayrıca kontrol edilmelidir.
+                  Pompalı dökümlerde mikser içinde kalan yaklaşık 0.25 m³ betonu da siparişe ekleyin.
                 </li>
               </ul>
             </div>

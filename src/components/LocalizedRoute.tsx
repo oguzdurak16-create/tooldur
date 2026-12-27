@@ -59,7 +59,7 @@ const pageKeyByRoute: Partial<Record<RouteKey, LocalizedPageKey>> = {
 };
 
 // Yalnız kısa özet içeren İngilizce sayfalar: ziyaretçiye açık, arama dizinine kapalı.
-const SUMMARY_ROUTES: ReadonlySet<RouteKey> = new Set<RouteKey>(['privacy', 'terms', 'cookies', 'roadmap', 'support', 'technical-call-library', 'release-notes']);
+const SUMMARY_ROUTES: ReadonlySet<RouteKey> = new Set<RouteKey>(['roadmap', 'support', 'release-notes']);
 
 function resolveSlug(slug?: string[]): { route: RouteKey; itemSlug?: string } | null {
   const parts = slug || [];

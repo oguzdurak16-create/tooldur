@@ -14,6 +14,7 @@ import { getBlogVisual } from '@/lib/visualAssets';
 export const revalidate = false;
 
 const BASE = 'https://www.tooldur.com';
+const trDate = (iso: string) => iso.split('-').reverse().join('.');
 const M12_GUIDE_SLUG = 'm12-kilavuz-matkap-capi-kac-mm';
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `${BASE}/blog/${post.slug}`,
       type: 'article',
       publishedTime: post.date,
-      modifiedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: ['Tooldur'],
       siteName: 'Tooldur',
       images: [{ url: visual.og, width: 1200, height: 630, alt: `${title} – ${visual.alt}` }],
@@ -94,7 +95,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
         headline: title,
         description,
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: post.updated ?? post.date,
         inLanguage: 'tr-TR',
         image: `${BASE}${visual.og}`,
         author: { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'Tooldur', url: BASE },
@@ -145,7 +146,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
           box-shadow: 0 28px 70px rgba(0,0,0,.28);
         }
         .td-post-main { padding: clamp(24px, 4vw, 46px); }
-        .td-post-back { color: var(--amber); text-decoration: none; font-weight: 900; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; }
+        .td-post-back { color: var(--amber); text-decoration: none; font-weight: 900; display: flex; width: fit-content; align-items: center; gap: 8px; margin-bottom: 22px; }
         .td-post-badge { display: inline-flex; align-items: center; gap: 8px; color: var(--amber); font-family: var(--font-mono); font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px; }
         .td-post-main h1 { margin: 0; font-size: clamp(32px, 4.7vw, 58px); line-height: 1.02; letter-spacing: -.06em; max-width: 850px; }
         .td-post-desc { color: var(--ink-3); font-size: 17px; line-height: 1.75; margin: 20px 0 0; }
@@ -217,7 +218,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
           <h1>{title}</h1>
           <p className="td-post-desc">{description}</p>
           <div className="td-post-meta">
-            <span><CalendarDays size={15} /> {post.date}</span>
+            <span><CalendarDays size={15} /> {trDate(post.date)}</span>
+            {post.updated && <span>Son düzenleme: {trDate(post.updated)}</span>}
             <span><Clock size={15} /> {post.readTime}</span>
           </div>
 

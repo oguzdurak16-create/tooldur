@@ -66,7 +66,7 @@ export default function RulmanOmuruCalculator({ locale = 'tr' }: { locale?: Loca
       )}
 
       <section className="calc-box">
-        <div className="flex items-start gap-3"><Info className="w-5 h-5 text-amber-500 mt-0.5 shrink-0" /><p className="calc-prose"><strong>L10 = (C/P)^p</strong> {isEnglish ? 'is basic rating life at the standard reliability basis. The 20,000-hour value above is not an ISO requirement. Lubrication, contamination, temperature, alignment, duty cycle and shock loading require separate evaluation.' : 'standart güvenilirlik temelindeki temel ömürdür. Yukarıdaki 20.000 saat değeri ISO şartı değildir. Yağlama, kirlenme, sıcaklık, hizalama, çalışma çevrimi ve darbe yükleri ayrıca değerlendirilmelidir.'}</p></div>
+        <div className="flex items-start gap-3"><Info className="w-5 h-5 text-amber-500 mt-0.5 shrink-0" /><p className="calc-prose"><strong>L10 = (C/P)^p</strong> {isEnglish ? 'is basic rating life at the standard reliability basis. The 20,000-hour value above is not an ISO requirement. Lubrication, contamination, temperature, alignment, duty cycle and shock loading require separate evaluation.' : 'standart güvenilirlik temelindeki temel ömürdür. Yukarıdaki 20.000 saat değeri ISO şartı değildir. Kirli yağ veya kaçık mil, rulmanı bu süreden çok önce bozar.'}</p></div>
       </section>
     </div>
   );

@@ -105,6 +105,7 @@ try {
 
   // Search Console'da çalışan sayfalar: URL, başlık ve açıklama yanlışlıkla değişmesin.
   compile('src/data/bushingGuides.ts', 'bushingGuides.js')
+  compile('src/data/blogTexts.ts', 'blogTexts.js')
   compile('src/data/seoBlogExpansion.ts', 'seoBlogExpansion.js')
   const { blogPosts } = require(compile('src/data/blogPosts.ts', 'blogPosts.js'))
   const { getPriorityToolMeta } = require(compile('src/lib/priorityToolSeo.ts', 'priorityToolSeo.js'))

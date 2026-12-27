@@ -48,7 +48,7 @@ export default function YuzeyPuruzluluguCalculator({ tool, locale = 'tr' }: { to
   const rzApprox = raNumber * 4;
   const callout = locale === 'en'
     ? `Surface roughness: Ra ${fmt(raNumber)} µm (approx. ${row.n})\nApproximate Rz: ${fmt(rzApprox)} µm\nSuggested process: ${processEnglish[process]}\nNote: Deburr sharp edges. State dimensions and surface requirements separately on the drawing.`
-    : `Yüzey pürüzlülüğü: Ra ${fmt(raNumber)} µm (${row.n} yaklaşık)\nYaklaşık Rz: ${fmt(rzApprox)} µm\nİşlem önerisi: ${processTargets[process].label}\nNot: Keskin kenarlar çapaksız olacak, ölçü ve yüzey kalite şartı teknik resimde ayrıca kontrol edilecek.`;
+    : `Yüzey pürüzlülüğü: Ra ${fmt(raNumber)} µm (${row.n} yaklaşık)\nYaklaşık Rz: ${fmt(rzApprox)} µm\nİşlem önerisi: ${processTargets[process].label}\nNot: Keskin kenarlar çapaksız olacak, yüzey değeri kaplamadan önce geçerlidir.`;
 
   const copy = async () => {
     try {
@@ -104,8 +104,8 @@ export default function YuzeyPuruzluluguCalculator({ tool, locale = 'tr' }: { to
 
       <section className="grid md:grid-cols-3 gap-4">
         <div className="calc-box"><h3 className="calc-section-title flex items-center gap-2"><Sparkles className="w-4 h-4" /> Seçim mantığı</h3><p className="calc-prose mt-2">Gereksiz düşük Ra değeri maliyeti artırır. Sadece yataklama, sızdırmazlık, sürtünme veya görünür yüzey ihtiyacı varsa daha hassas yüzey seçilmelidir.</p></div>
-        <div className="calc-box"><h3 className="calc-section-title flex items-center gap-2"><Wrench className="w-4 h-4" /> İmalat uyarısı</h3><p className="calc-prose mt-2">Pürüzlülük değeri tek başına ölçü toleransı yerine geçmez. Geometrik tolerans, ölçü toleransı ve kaplama kalınlığı ayrıca değerlendirilir.</p></div>
-        <div className="calc-box"><h3 className="calc-section-title flex items-center gap-2"><Info className="w-4 h-4" /> Yaklaşım</h3><p className="calc-prose mt-2">Ra-Rz ilişkisi malzeme ve işleme izine göre değişir. Buradaki Rz değeri hızlı ön kontrol içindir.</p></div>
+        <div className="calc-box"><h3 className="calc-section-title flex items-center gap-2"><Wrench className="w-4 h-4" /> İmalat uyarısı</h3><p className="calc-prose mt-2">Pürüzlülük değeri tek başına ölçü toleransı yerine geçmez. Kaplama kalınlığı da ölçüyü değiştirir.</p></div>
+        <div className="calc-box"><h3 className="calc-section-title flex items-center gap-2"><Info className="w-4 h-4" /> Yaklaşım</h3><p className="calc-prose mt-2">Ra-Rz ilişkisi malzeme ve işleme izine göre değişir. Resimde Rz isteniyorsa ölçün, çevirmeyin.</p></div>
       </section>
     </div>
   );

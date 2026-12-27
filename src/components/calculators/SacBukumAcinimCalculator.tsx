@@ -34,7 +34,7 @@ export default function SacBukumAcinimCalculator({ locale = 'tr' }: { locale?: L
     const minInsideR = T;
     const risk = R < T
       ? (isEnglish ? 'The inside radius is smaller than the sheet thickness. Cracking and marking risk increases.' : 'İç radius sac kalınlığından küçük. Çatlama/iz riski artar.')
-      : (isEnglish ? 'The inside radius appears suitable for a preliminary manufacturing check.' : 'İç radius pratik ön kontrol için uygun görünüyor.');
+      : (isEnglish ? 'The inside radius appears suitable for a preliminary manufacturing check.' : 'İç radius sac kalınlığına göre uygun.');
 
     return { A, B, T, R, ANG, K, Q, bendAllowance, outsideSetback, bendDeduction, flatLength, totalLength: flatLength * Q, minInsideR, risk };
   }, [a, b, t, r, angle, k, qty, isEnglish]);

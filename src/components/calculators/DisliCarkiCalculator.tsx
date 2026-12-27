@@ -250,8 +250,7 @@ export default function DisliCarkiCalculator({ locale = 'tr' }: { locale?: Local
 
         <div className="calc-panel rounded-xl p-4">
           <p className="calc-prose">
-            Sonuçlar ön tasarım ve hızlı kontrol amacı taşır. Nihai dişli tasarımında profil düzeltmesi, malzeme seçimi,
-            yüzey sertliği, diş mukavemeti ve ilgili standartlar ayrıca değerlendirilmelidir.
+            Bu hesap yalnız ölçüleri verir. Dişlinin torku taşıyıp taşımadığı genişliğe, malzemeye ve sertliğe bağlıdır; bunu ISO 6336 ile hesaplayın.
           </p>
         </div>
       </section>

@@ -107,7 +107,7 @@ export default function IsilGenlesmeCalculator({ locale = 'tr' }: { locale?: Loc
         <div className="flex items-start gap-3">
           <Info className="w-5 h-5 text-amber-500 mt-0.5 shrink-0" />
           <p className="calc-prose">
-            Uzun kızaklar, şase bağlantıları, boru hatları ve alüminyum/çelik karma montajlarda sıcaklık aralığını gerçek çalışma koşullarına göre seçin. Sabitlenmiş parçalarda genleşme gerilmesi ayrıca kontrol edilmelidir.
+            Uzun kızaklar, şase bağlantıları, boru hatları ve alüminyum/çelik karma montajlarda sıcaklık aralığını gerçek çalışma koşullarına göre seçin. Parçanın iki ucu sabitse uzama yerine gerilme oluşur.
           </p>
         </div>
       </section>

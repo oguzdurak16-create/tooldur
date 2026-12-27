@@ -82,7 +82,7 @@ export const mgStories: MgStory[] = [
       },
       {
         "heading": "Hesaplama sınırı",
-        "body": "İnce cidarlı ideal kap yaklaşımları ilk fikir verir; gerçek imalat için çalışma basıncı, çap, malzeme, kaynak verimi, sıcaklık, korozyon payı ve ilgili tasarım standardı birlikte değerlendirilmelidir."
+        "body": "İnce cidarlı ideal kap yaklaşımları ilk fikir verir; imalatta sac, korozyon payı ve kaynak verimi yüzünden hesaptan daha kalın seçilir ve kap basınç testinden geçer."
       },
       {
         "heading": "Sayılarla karşılaştıralım",
@@ -181,11 +181,11 @@ export const mgStories: MgStory[] = [
       },
       {
         "heading": "Ortadaki ince gövde ne yapar?",
-        "body": "Gövde başlıkları belirli aralıkta tutar ve kesme kuvvetinin önemli bölümünü taşır. Ancak ince gövde yerel burkulma açısından, basınç altındaki başlık da yanal burulmalı burkulma açısından ayrıca kontrol gerektirebilir."
+        "body": "Gövde başlıkları belirli aralıkta tutar ve kesme kuvvetinin önemli bölümünü taşır. Ancak ince gövde yerel burkulma açısından, basınç altındaki başlık da yanal burulmalı burkulma açısından kapasitesini önce yitirebilir."
       },
       {
         "heading": "Yalnızca ağırlığa bakmak doğru mu?",
-        "body": "Aynı kütleye sahip iki profilin eğilme, burkulma ve burulma davranışı aynı olmak zorunda değildir. Yük doğrultusu, mesnet koşulu ve kesit geometrisi birlikte değerlendirilir."
+        "body": "Aynı kütleye sahip iki profilin eğilme, burkulma ve burulma davranışı aynı olmak zorunda değildir. Yan yatırılan bir I profil, dik duranın küçük bir bölümü kadar yük taşır."
       },
       {
         "heading": "Aynı çelik, iki farklı kesit",

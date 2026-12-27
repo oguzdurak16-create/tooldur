@@ -462,7 +462,7 @@ export default function PazaryeriFiyatHesaplamaCalculator() {
               </p>
               <p className="calc-prose">
                 {formatSmartNumber(hesap.esik, 'tr-TR', 2)} ₺ ve üzeri siparişte ücretsiz kargo vermek istiyorsan,
-                önerilen fiyatın bu eşik çevresinde kaldığında kargo yükünü yine sen taşıyacağın için kârlılığın ayrıca kontrol edilmelidir.
+                önerilen fiyatın bu eşik çevresinde kaldığında kargo yükünü yine sen taşıyacağın için kârını kargo düşülmüş hâliyle yeniden hesapla.
               </p>
               <p className="mt-2 text-sm calc-muted">
                 Kargo dahil hedefli önerilen fiyat: {formatSmartNumber(hesap.ucretsizKargoHedef.satisKdvDahil, 'tr-TR', 2)} ₺

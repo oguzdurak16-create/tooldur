@@ -1,4 +1,5 @@
 import { TOOLDUR_CAD } from '@/data/tooldurCad';
+import { englishDocuments } from '@/data/englishDocuments';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Download, FolderKanban, Grid2X2, Hammer, Wrench } from 'lucide-react';
 import { blogPosts } from '@/data/blogPosts';
@@ -479,6 +480,52 @@ function ProjectPage({ locale }: { locale: Locale }) {
   );
 }
 
+function isEnglishDocument(route: string): route is keyof typeof englishDocuments {
+  return route in englishDocuments;
+}
+
+function EnglishDocumentPage({ route }: { route: keyof typeof englishDocuments }) {
+  const page = getCopy('en').pages[route];
+  const document = englishDocuments[route];
+  return (
+    <Shell locale="en">
+      <section className="i18n-hero">
+        <div className="i18n-badge">{page.badge}</div>
+        <h1 className="i18n-title">{page.title}</h1>
+        <p className="i18n-lead">{page.description}</p>
+        <p className="i18n-note">
+          {document.updated ? `Last updated: ${document.updated}. ` : ''}
+          <Link href={document.turkishHref} hrefLang="tr">Turkish version</Link>
+        </p>
+      </section>
+      {document.sections.map((section) => (
+        <section className="i18n-section" key={section.title}>
+          <h2 className="i18n-section-title">{section.title}</h2>
+          {section.text?.map((text) => <p className="i18n-section-text" key={text}>{text}</p>)}
+          {section.list && (
+            <ul className="i18n-section-text list-disc pl-5">
+              {section.list.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          )}
+          {section.table && (
+            <div className="i18n-section-text overflow-x-auto" tabIndex={0} role="region" aria-label={section.title}>
+              <table className="w-full text-left text-sm">
+                <thead><tr>{section.table[0].map((cell) => <th className="p-2" key={cell}>{cell}</th>)}</tr></thead>
+                <tbody>
+                  {section.table.slice(1).map((row) => (
+                    <tr key={row[0]}>{row.map((cell) => <td className="p-2 align-top" key={cell}>{cell}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {section.after?.map((text) => <p className="i18n-section-text" key={text}>{text}</p>)}
+        </section>
+      ))}
+    </Shell>
+  );
+}
+
 export default function LocalizedSeoPage({ locale, route, slug }: Props) {
   if (route === 'tools') return <ToolsPage locale={locale} />;
   if (route === 'tool') return <ToolPage locale={locale} slug={slug} />;
@@ -488,6 +535,8 @@ export default function LocalizedSeoPage({ locale, route, slug }: Props) {
   if (route === 'tooldurcad') return <TooldurCadPage locale={locale} />;
   if (route === 'project-management') return <ProjectPage locale={locale} />;
   if (route === 'about' && locale === 'en') return <EnglishAboutPage />;
+
+  if (locale === 'en' && isEnglishDocument(route)) return <EnglishDocumentPage route={route} />;
 
   return <GenericPage locale={locale} pageKey={pageRouteMap[route] || 'home'} />;
 }

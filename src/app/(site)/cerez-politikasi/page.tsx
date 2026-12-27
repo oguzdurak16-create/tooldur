@@ -31,7 +31,7 @@ export default function CerezPolitikasiPage() {
         <div style={{ marginBottom: 44, paddingBottom: 24, borderBottom: '1px solid var(--border)' }}>
           <div className="section-label" style={{ marginBottom: 14 }}>Çerez Politikası</div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(26px, 4vw, 38px)', color: 'var(--ink)', marginBottom: 10 }}>Çerez Politikası</h1>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-4)', letterSpacing: '0.1em' }}>SON GÜNCELLEME: MAYIS 2026</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-4)', letterSpacing: '0.1em' }}>SON GÜNCELLEME: ARALIK 2026</p>
         </div>
 
         <div style={S.card}>
@@ -47,6 +47,7 @@ export default function CerezPolitikasiPage() {
             <li style={S.li}>Google AdSense / reklam çerezleri açık rıza vermeden yüklenmez.</li>
             <li style={S.li}>Çerez panelinde “Tümünü Kabul Et”, “Tümünü Reddet” ve “Tercihleri Yönet” seçenekleri aynı seviyede sunulur.</li>
             <li style={S.li}>Zorunlu olmayan çerezlere rıza vermek siteyi kullanmanın ön şartı değildir; tercihlerinizi footer alanındaki “Çerez Tercihlerimi Yönet” düğmesinden sonradan değiştirebilirsiniz.</li>
+            <li style={S.li}>Verdiğiniz izni geri aldığınızda Tooldur, tarayıcınızda kalan Google ölçüm ve reklam çerezlerini siler, sayfayı yeniler ve Google betiklerini bir daha yüklemez.</li>
           </ul>
         </div>
 

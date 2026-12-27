@@ -89,7 +89,7 @@ export default async function ToolPage({ params }: Props) {
   const relatedTools = getContextualRelatedTools(tool, tools, 4).filter(isIndexableTool);
   const colors = colorMap[(category as any)?.color || 'yellow'] || colorMap.yellow;
   const toleranceGuide = getToleranceGuide(slug);
-  const seoContent = getToolSeoContent(tool, category?.name);
+  const seoContent = getToolSeoContent(tool);
   const guide = getToolGuide(slug);
   const relatedPosts = getRelatedBlogPosts(tool, blogPosts, 3);
   const visual = getToolVisual(tool.category, tool.slug);
@@ -118,14 +118,14 @@ export default async function ToolPage({ params }: Props) {
           { '@type': 'ListItem', position: category ? 4 : 3, name: tool.name, item: `https://www.tooldur.com/arac/${tool.slug}` },
         ],
       },
-      {
+      ...(seoContent.faq.length ? [{
         '@type': 'FAQPage',
         mainEntity: seoContent.faq.map((item) => ({
           '@type': 'Question',
           name: item.question,
           acceptedAnswer: { '@type': 'Answer', text: item.answer },
         })),
-      },
+      }] : []),
     ],
   };
 
@@ -184,7 +184,7 @@ export default async function ToolPage({ params }: Props) {
       <section className={styles.contentSection}>
         <div className={`td-container ${styles.contentGrid}`}>
           <article className={styles.article}>
-            <h2>{seoContent.useCaseTitle}</h2>
+            <h2>{seoContent.title}</h2>
             {seoContent.intro.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             {seoContent.sections.map((section) => (
               <section key={section.heading}>
@@ -197,10 +197,12 @@ export default async function ToolPage({ params }: Props) {
           </article>
 
           <aside className={styles.side}>
-            <div className={styles.sideCard}>
-              <h2><CircleHelp size={17} color="var(--tool-color)" /> Sık sorulan sorular</h2>
-              {seoContent.faq.map((item) => <div className={styles.faq} key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
-            </div>
+            {seoContent.faq.length > 0 && (
+              <div className={styles.sideCard}>
+                <h2><CircleHelp size={17} color="var(--tool-color)" /> Sık sorulan sorular</h2>
+                {seoContent.faq.map((item) => <div className={styles.faq} key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
+              </div>
+            )}
 
             {relatedPosts.length > 0 && (
               <div className={styles.sideCard}>

@@ -168,7 +168,7 @@ export default function KaynakDikisiHesaplamaCalculator({ locale = 'tr' }: { loc
             {KAYNAK_TIPLERI[tip].ad} için kaynak kesit alanı ve taşıma kapasitesi hesaplanır.
           </p>
           <p className="calc-prose mt-2">
-            Bu araç ön kontrol içindir. Nihai değerlendirmede yük yönü, birleşim detayı, kaynak sınıfı ve standart kontroller ayrıca yapılmalıdır.
+            Hesap durağan yük içindir. Titreşen veya sürekli değişen yükte dikişi yorulmaya göre hesaplayın.
           </p>
         </div>
       </div>

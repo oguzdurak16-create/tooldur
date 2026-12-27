@@ -36,15 +36,15 @@ const DATA_DEPENDENT = new Set([
 const COPY = {
   tr: {
     basic: ['Temel formül doğrulandı', 'Sonuç, girilen değerler ve gösterilen varsayımlar için geçerlidir.'],
-    preliminary: ['Ön boyutlandırma', 'Nihai tasarımda yükler, toleranslar, çevre ve güvenlik koşulları ayrıca doğrulanmalıdır.'],
-    standard: ['Standart / katalog kontrolü gerekli', 'Son seçim üretici kataloğu veya güncel teknik standartla doğrulanmalıdır.'],
-    data: ['Güncel veri kontrolü gerekli', 'Tarife, katsayı veya mevzuat zamanla değişebilir; güncel resmi kaynağı kontrol edin.'],
+    preliminary: ['Ön boyutlandırma', 'Bu sonuçla ilk ölçüyü seçin. İmalata geçmeden önce hesabı projeden sorumlu mühendise kontrol ettirin.'],
+    standard: ['Standart veya katalogla karşılaştırın', 'Sipariş ya da imalattan önce değeri üretici kataloğundan veya sayfada adı geçen standarttan okuyun.'],
+    data: ['Oranlar değişebilir', 'Tarife ve oranlar yıl içinde güncellenir. Ödeme yapmadan önce resmî kaynaktaki son değere bakın.'],
   },
   en: {
     basic: ['Core formula verified', 'The result is valid for the entered values and stated assumptions.'],
-    preliminary: ['Preliminary sizing', 'Loads, tolerances, environment and safety conditions require final verification.'],
-    standard: ['Standard / catalog check required', 'Verify the final selection against the current standard or manufacturer catalog.'],
-    data: ['Current data check required', 'Tariffs, factors or regulations can change; verify the current official source.'],
+    preliminary: ['Preliminary sizing', 'Use this result to pick a first size. Have the responsible engineer check the calculation before manufacture.'],
+    standard: ['Compare with the standard or catalog', 'Before ordering or manufacture, read the value from the manufacturer catalog or the standard named on this page.'],
+    data: ['Rates can change', 'Tariffs and rates are updated during the year. Check the latest value at the official source before paying.'],
   },
 } as const;
 

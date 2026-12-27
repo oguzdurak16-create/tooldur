@@ -217,7 +217,7 @@ export default function PompaGucHesaplamaCalculator({ locale = 'tr' }: { locale?
           <Info className="w-5 h-5 text-amber-500 mt-0.5 shrink-0" />
           <div>
             <p className="font-bold text-[var(--foreground)] mb-1">Pompa eğrisi ve motor seçimi notu</p>
-            <p className="calc-prose">Elektrik giriş gücü, çalışma noktasındaki mil gücünün motor verimine bölünmesidir; seçilen motorun etiket gücü tüketim değildir. Kısmi yükte gerçek motor verimi değişir. Standart motor sonucu ön seçimdir. Nihai pompa modeli; üreticinin Q-H eğrisi, çalışma noktası, NPSH şartı, kuyu soğutması, kablo gerilim düşümü ve yol verme yöntemiyle doğrulanmalıdır.</p>
+            <p className="calc-prose">Elektrik giriş gücü, çalışma noktasındaki mil gücünün motor verimine bölünmesidir; seçilen motorun etiket gücü tüketim değildir. Kısmi yükte gerçek motor verimi değişir. Pompayı seçerken çalışma noktasını üreticinin Q-H eğrisine işaretleyin ve NPSH payına bakın. Dalgıç pompada motorun soğuması ile uzun kablodaki gerilim düşümünü de hesaba katın.</p>
             <p className="calc-prose mt-2"><a href="https://www.grundfos.com/solutions/learn/research-and-insights/induced-power" target="_blank" rel="noopener noreferrer">Kaynak: Grundfos — pompa mil gücü ve verim</a></p>
           </div>
         </div>

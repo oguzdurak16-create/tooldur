@@ -63,13 +63,13 @@ const toleranceTips: Record<UseCase, ToleranceTip> = {
     title: 'Hassas merkezleme gereken bağlantı',
     summary: 'Salgı, paralellik ve merkez kaçıklığı toleransı ölçü kadar önemlidir.',
     shaftHub: 'Mil-göbek oturması merkezlemeyi koruyacak, salgıyı artırmayacak karakterde seçilir.',
-    keySide: 'Kama kanalı simetrisi ve paralelliği ayrıca kontrol edilmelidir.',
+    keySide: 'Kanal mil ekseninden kaçıksa göbek çakılarak girer; simetriyi resimde yazın.',
     warning: 'Sadece b, h, t₁, t₂ ölçüsü hassas dönme için yeterli değildir.',
   },
   agir: {
     title: 'Yüksek tork / darbeli çalışma',
     summary: 'Boşluk, vuruntu ve kanal ezilmesi ana risktir; temas yüzeyleri daha kritik kontrol edilir.',
-    shaftHub: 'Gevşek karakterden kaçınılır; tork aktarımı mil-göbek-kama birlikte değerlendirilir.',
+    shaftHub: 'Kama boşluklu kalırsa her dur-kalkta kanal yanağına çarpar.',
     keySide: 'Yanak boşluğu minimum tutulmalı, kanal dibi keskin köşe bırakılmamalıdır.',
     warning: 'Darbeli yükte kama bağlantısı tek başına yeterli olmayabilir; kama boyu ve emniyet ayrıca hesaplanmalıdır.',
   },
@@ -137,7 +137,7 @@ export default function KamaKanaliCalculator({ locale = 'tr' }: { locale?: Local
     : [];
 
   const drawingNote = result
-    ? `Kama bağlantısında çizimdeki d mil çapını, b kama genişliğini, t₁ mil kanal derinliğini, t₂ göbek kanal derinliğini gösterir. Çizim ölçülerin nerede kullanılacağını anlatır; kesin tolerans karakteri aşağıdaki ön kontrol notuna göre ayrıca seçilmelidir.`
+    ? `Kama bağlantısında çizimdeki d mil çapını, b kama genişliğini, t₁ mil kanal derinliğini, t₂ göbek kanal derinliğini gösterir. Kanal toleransını aşağıdaki nottan seçin.`
     : '';
 
   const drawingText = result
@@ -320,7 +320,7 @@ export default function KamaKanaliCalculator({ locale = 'tr' }: { locale?: Local
 
         <div className="calc-panel rounded-xl p-4">
           <p className="calc-prose">
-            Buradaki toleranslar resmi standart tablosu değildir. Kullanıcıya yön veren ön kontrol bilgisidir. Kesin değer için güncel standart, üretici katalogları veya yetkili mühendis onayı esas alınmalıdır.
+            Buradaki öneriler standart tablosunun yerine geçmez. Resme yazacağınız değeri DIN 6885-1’den alın.
           </p>
         </div>
       </section>

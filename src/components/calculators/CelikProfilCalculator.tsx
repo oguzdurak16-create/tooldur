@@ -344,8 +344,7 @@ export default function CelikProfilCalculator({ locale = 'tr' }: { locale?: Loca
 
         <div className="calc-panel rounded-xl p-4">
           <p className="calc-prose">
-            Sonuçlar standart profil tablolarına göre yaklaşık ağırlık verir. Nihai satın alma ve üretim kararlarında
-            üretici katalogları ve proje kesit listeleri ayrıca kontrol edilmelidir.
+            Sonuçlar standart profil tablolarına göre yaklaşık ağırlık verir. Sipariş vermeden önce üretici kataloğundaki kg/m değerine bakın.
           </p>
         </div>
       </section>

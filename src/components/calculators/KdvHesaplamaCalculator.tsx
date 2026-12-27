@@ -106,7 +106,7 @@ export default function KdvHesaplamaCalculator({ locale = 'tr' }: { locale?: Loc
             Seçilen oran: %{oran}
           </p>
           <p className="calc-prose mt-2">
-            Bu araç teklif, fatura, e-ticaret satış fiyatı ve muhasebe ön kontrol işlemlerinde hızlı kullanım için uygundur.
+            Faturada satır satır yuvarlama yapılırsa toplam birkaç kuruş farklı çıkabilir.
           </p>
         </div>
       </div>

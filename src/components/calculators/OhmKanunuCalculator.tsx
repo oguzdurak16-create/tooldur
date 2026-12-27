@@ -240,7 +240,7 @@ export default function OhmKanunuCalculator({ locale = 'tr' }: { locale?: Locale
 
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
-              Bu model, sabit dirençli doğru akım devreleri içindir. Alternatif akımda empedans ve faz ilişkisi ayrıca değerlendirilir.
+              Bu model, sabit dirençli doğru akım devreleri içindir. Motor ve bobinde alternatif akım direnç yerine empedansla bulunur.
             </p>
           </div>
         </div>

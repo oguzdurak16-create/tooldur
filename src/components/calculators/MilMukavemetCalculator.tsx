@@ -203,7 +203,7 @@ export default function MilMukavemetCalculator({ locale = 'tr' }: { locale?: Loc
             İzin verilen kayma gerilmesi, yaklaşık olarak τ<sub>izin</sub> = 0.577 × σ<sub>y</sub> / n bağıntısıyla alınır.
           </p>
           <p className="calc-prose mt-2">
-            Bu araç dolu dairesel miller için torsiyon altında hızlı ön kontrol sağlar. Nihai tasarımda yorulma, çentik etkisi, kama kanalı ve birleşik yüklemeler ayrıca değerlendirilmelidir.
+            Hesap yalnız burulan, düz ve dolu mil içindir. Kasnak veya dişli mili eğiyorsa ya da kama kanalı varsa daha büyük çap gerekir.
           </p>
         </div>
 
