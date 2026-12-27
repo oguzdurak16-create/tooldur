@@ -655,7 +655,7 @@ export default function SacBukumKesimCalculator({ locale = 'tr' }: { locale?: Lo
 
               <Notice>
                 Açılı bıçakta aynı anda kesilen efektif boy azaldığı için anlık kuvvet düşer.
-                Bu hesap ön seçim içindir; bıçak boşluğu, sac tutucu, kesme kalitesi ve makine rijitliği ayrıca kontrol edilmelidir.
+                Bu hesap ön seçim içindir; körelmiş bıçak kuvveti belirgin artırır.
               </Notice>
             </div>
           )}
@@ -725,7 +725,7 @@ export default function SacBukumKesimCalculator({ locale = 'tr' }: { locale?: Lo
                 ['Malzeme Rm', `${material.rm} MPa`],
                 ['Malzeme notu', material.note],
               ]}
-              formula="Ri ≈ malzeme katsayısı × V · minimum flanş ≈ 0.7 × V"
+              formula={locale === 'en' ? 'Ri ≈ material factor × V · minimum flange ≈ 0.7 × V' : 'Ri ≈ malzeme katsayısı × V · minimum flanş ≈ 0.7 × V'}
               warning="Katalog değerleri, punch ucu, sac yönü ve gerçek geri yaylanma sonucu değiştirebilir."
             />
           )}
@@ -750,7 +750,7 @@ export default function SacBukumKesimCalculator({ locale = 'tr' }: { locale?: Lo
                 ['Kalıp yüksekliği', 'Makine standardına göre'],
                 ['Giyotin bıçak boşluğu', `${fmt(hesap.suggestedBladeClearance, 3)} mm / taraf`],
               ]}
-              formula="V ≈ 6t–12t · Ri ≈ kᵣ × V · min flanş ≈ 0.7V"
+              formula={locale === 'en' ? 'V ≈ 6t–12t · Ri ≈ kᵣ × V · min flange ≈ 0.7V' : 'V ≈ 6t–12t · Ri ≈ kᵣ × V · min flanş ≈ 0.7V'}
               warning="Bu değerler 90° air bending için başlangıç verir. Kalıp gövdesi, tabanı ve yüksekliği; gerçek takım kapasitesi, kesit gerilmesi, takım çeliği, ısıl işlem ve bağlama standardı doğrulanmadan imalata verilmemelidir."
             />
           )}
@@ -790,7 +790,7 @@ export default function SacBukumKesimCalculator({ locale = 'tr' }: { locale?: Lo
                 ['Makine kullanımı', percent(hesap.shearUse)],
                 ['Malzeme', material.name],
               ]}
-              formula="F = τ × t × L · açılı bıçakta Leff = min(L, t / tanθ)"
+              formula={locale === 'en' ? 'F = τ × t × L · angled blade: Leff = min(L, t / tanθ)' : 'F = τ × t × L · açılı bıçakta Leff = min(L, t / tanθ)'}
               warning="Bıçak boşluğu yanlışsa çapak, eğilme, kesme sesi ve bıçak aşınması artar."
             />
           )}
@@ -824,9 +824,7 @@ export default function SacBukumKesimCalculator({ locale = 'tr' }: { locale?: Lo
             <h3 className="font-black text-lg">Kullanım notu</h3>
             <p className="mt-2 text-sm text-[var(--muted-foreground)] leading-6">
               Bu araç sac büküm, kesim, kalıp ön tasarımı ve hidrolik sistemler için hızlı ön hesap verir.
-              Sonuçlar 90° air bending ve ön kesme hesabı içindir; bottoming/coining hesabı değildir. Gerçek üretimde
-              malzeme sertifikası, kalıp kataloğu, takımın izin verilen ton/metre yükü, punch radiusu, makine üretici tablosu,
-              sac yönü, geri yaylanma, bıçak boşluğu ve güvenlik katsayısı ayrıca kontrol edilmelidir.
+              Sonuçlar 90° air bending ve ön kesme hesabı içindir; bottoming/coining hesabı değildir. Bükmeden önce kalıbın üstünde yazan ton/metre sınırına bakın ve bir deneme parçası bükün.
             </p>
           </div>
         </div>

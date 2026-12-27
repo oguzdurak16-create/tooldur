@@ -2,6 +2,7 @@
 
 import { ReactNode, useEffect } from 'react';
 import { englishCalculatorCopy } from '@/lib/englishCalculatorCopy';
+import { englishPercent, lookupCalculatorEnglish, replaceWholePhrase } from '@/lib/calculatorText';
 import type { Locale } from '@/lib/siteLanguage';
 
 type Dict = Record<string, string>;
@@ -71,7 +72,7 @@ const PUMP: Dict = {
   'Motor verimi:': 'Motor efficiency:',
   'Debi dönüşümü': 'Flow conversion',
   'Pompa eğrisi ve motor seçimi notu': 'Pump curve and motor selection note',
-  'Standart motor sonucu ön seçimdir. Nihai pompa modeli; üreticinin Q-H eğrisi, çalışma noktası, NPSH şartı, kuyu soğutması, kablo gerilim düşümü ve yol verme yöntemiyle doğrulanmalıdır.': 'The standard motor result is preliminary. Verify the final pump model using the manufacturer Q-H curve, duty point, NPSH requirement, well cooling, cable voltage drop and starting method.',
+  'Pompayı seçerken çalışma noktasını üreticinin Q-H eğrisine işaretleyin ve NPSH payına bakın. Dalgıç pompada motorun soğuması ile uzun kablodaki gerilim düşümünü de hesaba katın.': 'When selecting the pump, mark the duty point on the manufacturer\'s Q-H curve and check the NPSH margin. For a submersible pump, allow for motor cooling and the voltage drop in a long cable.',
   'Dalgıç pompa hesabında gerekli bilgiler': 'Required data for pump calculation',
   'Debi:': 'Flow rate:',
   'İhtiyaç duyulan su miktarı.': 'Required fluid quantity.',
@@ -103,7 +104,7 @@ const WELD: Dict = {
   'Uygulanan Kuvvet F (kN)': 'Applied force F (kN)',
   'Güvenlik Katsayısı γM2': 'Safety factor γM2',
   'için kaynak kesit alanı ve taşıma kapasitesi hesaplanır.': 'weld area and load capacity are calculated.',
-  'Bu araç ön kontrol içindir. Nihai değerlendirmede yük yönü, birleşim detayı, kaynak sınıfı ve standart kontroller ayrıca yapılmalıdır.': 'This tool is for preliminary checks. Load direction, joint detail, weld class and code checks must be evaluated separately in the final design.',
+  'Hesap durağan yük içindir. Titreşen veya sürekli değişen yükte dikişi yorulmaya göre hesaplayın.': 'The calculation is for static load. Under vibrating or changing load, check the weld for fatigue.',
   'Kaynak Dikişi Kontrolü': 'Weld check',
   'GÜVENLİ': 'SAFE',
   'YETERSİZ': 'INSUFFICIENT',
@@ -113,7 +114,7 @@ const WELD: Dict = {
   'Dikiş Kapasitesi F_Rd': 'Weld capacity F_Rd',
   'Kullanım Oranı': 'Utilization ratio',
   'EN 1993-1-8 Notu': 'EN 1993-1-8 note',
-  'Köşe kaynaklarında boğaz kalınlığı a, dikiş kenar ölçüsünün yaklaşık 0.7 katı alınır. Çift taraflı dikişlerde toplam alan iki katına çıkar. Bu hesap basitleştirilmiş yöntemle yapılmıştır; detaylı yöntemde yönlü gerilme bileşenleri ayrıca kontrol edilir.': 'For fillet welds, throat thickness a is approximately 0.7 times the weld leg size. The total area doubles for double-sided welds. This calculation uses a simplified method; directional stress components must also be checked in the detailed method.',
+  'Köşe kaynaklarında boğaz kalınlığı a, dikiş kenar ölçüsünün yaklaşık 0.7 katı alınır. Çift taraflı dikişlerde toplam alan iki katına çıkar. Bu hesap basitleştirilmiş yöntemle yapılmıştır; yükün yönünü hesaba katmaz ve güvenli tarafta kalır.': 'For fillet welds, throat thickness a is approximately 0.7 times the weld leg size. The total area doubles for double-sided welds. This calculation uses a simplified method; it ignores the load direction and stays on the safe side.',
   'Kaynak dikişi hesabı hakkında': 'About weld calculation',
   'Bu araç alın ve köşe kaynaklarında etkin kaynak alanına göre yaklaşık taşıma kapasitesini ve kullanım oranını hesaplar.': 'This tool estimates capacity and utilization from the effective weld area for butt and fillet welds.',
   'Sık aramalar:': 'Common searches:',
@@ -135,7 +136,7 @@ const SHAFT: Dict = {
   'Darbe yükü': 'Impact load',
   'İzin verilen kayma gerilmesi, yaklaşık olarak': 'Allowable shear stress is approximated by',
   'bağıntısıyla alınır.': '.',
-  'Bu araç dolu dairesel miller için torsiyon altında hızlı ön kontrol sağlar. Nihai tasarımda yorulma, çentik etkisi, kama kanalı ve birleşik yüklemeler ayrıca değerlendirilmelidir.': 'This tool provides a quick torsional check for solid circular shafts. Fatigue, notch effects, keyways and combined loading must be considered in the final design.',
+  'Hesap yalnız burulan, düz ve dolu mil içindir. Kasnak veya dişli mili eğiyorsa ya da kama kanalı varsa daha büyük çap gerekir.': 'The calculation is for a plain solid shaft in pure torsion. If a pulley or gear bends the shaft, or it has a keyway, a larger diameter is needed.',
   'Min. mil çapı:': 'Minimum shaft diameter:',
   'Max. taşıyabileceği tork:': 'Maximum transmissible torque:',
   'Kayma gerilmesi:': 'Shear stress:',
@@ -164,7 +165,7 @@ const BELT: Dict = {
   'İletilen Güç (kW)': 'Transmitted power (kW)',
   'Kayış Tipi': 'Belt type',
   'Seçilen seri:': 'Selected series:',
-  'Bu araç V-kayış transmisyonlarında ön boyutlandırma ve hızlı kontrol için uygundur. Nihai seçimde üretici katalogları ve servis faktörleri ayrıca dikkate alınmalıdır.': 'This tool is suitable for preliminary sizing and quick checks of V-belt drives. Manufacturer catalogs and service factors must be considered for final selection.',
+  'Kayış sayısını üretici kataloğundan seçin; darbeli yükte servis katsayısı sayıyı artırır.': 'Choose the number of belts from the manufacturer catalog; shock load raises it through the service factor.',
   'Kayış-Kasnak Hesap Sonucu': 'Belt and pulley result',
   'Çevrim Oranı i': 'Transmission ratio i',
   'Çıkış Devri n₂': 'Output speed n₂',
@@ -187,7 +188,7 @@ const BELT: Dict = {
   'v kayışı boy hesabı': 'V-belt length calculation',
   'kasnak çevrim oranı': 'pulley transmission ratio',
   'kayış uzunluğu formülü': 'belt length formula',
-  'Sonuçlar yaklaşık ön seçim içindir. Nihai uygulamada servis faktörü, kayma etkisi, kayış üretici tabloları ve gerçek standart boylar ayrıca kontrol edilmelidir.': 'Results are for preliminary selection. Service factor, slip, manufacturer tables and actual standard belt lengths must be checked for the final application.',
+  'Hesaplanan boyu en yakın standart kayışa yuvarlayın ve eksen mesafesini buna göre ayarlayın.': 'Round the length to the nearest standard belt and adjust the center distance to match.',
 };
 
 const PIPE: Dict = {
@@ -256,35 +257,23 @@ function preserveSpacing(original: string, translated: string) {
   return `${leading}${translated}${trailing}`;
 }
 
-function normalizeEnglishNumbers(value: string) {
-  let next = value;
-  next = next.replace(/\b\d{1,3}(?:\.\d{3})+,\d+\b/g, (token) => {
-    const normalized = token.replace(/\./g, '').replace(',', '.');
-    const [integer, decimals] = normalized.split('.');
-    return `${Number(integer).toLocaleString('en-US')}.${decimals}`;
-  });
-  next = next.replace(/\b\d{1,3}(?:\.\d{3})+\b/g, (token) => token.replace(/\./g, ','));
-  next = next.replace(/(\d),(\d)/g, '$1.$2');
-  next = next.replace(/%(\d+(?:\.\d+)?)/g, '$1%');
-  return next;
-}
-
-function translateValue(value: string, dict: Dict, normalizeNumbers: boolean) {
+function translateValue(value: string, dict: Dict) {
   const trimmed = value.trim();
   if (!trimmed) return value;
 
   const normalized = trimmed.replace(/\s+/g, ' ');
+  const exact = dict[normalized] ? undefined : lookupCalculatorEnglish(normalized);
+  if (exact !== undefined) return preserveSpacing(value, exact);
   let translated = dict[normalized] || COMMON[normalized] || trimmed;
   const entries = Object.entries({ ...COMMON, ...dict }).sort((a, b) => b[0].length - a[0].length);
   for (const [source, target] of entries) {
-    if (source && translated.includes(source)) translated = translated.split(source).join(target);
+    if (source && translated.includes(source)) translated = replaceWholePhrase(translated, source, target);
   }
 
-  if (normalizeNumbers) translated = normalizeEnglishNumbers(translated);
-  return preserveSpacing(value, translated);
+  return preserveSpacing(value, englishPercent(translated));
 }
 
-function translateRoot(root: HTMLElement, dict: Dict, normalizeNumbers: boolean) {
+function translateRoot(root: HTMLElement, dict: Dict) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const parent = node.parentElement;
@@ -297,7 +286,7 @@ function translateRoot(root: HTMLElement, dict: Dict, normalizeNumbers: boolean)
   const textNodes: Text[] = [];
   while (walker.nextNode()) textNodes.push(walker.currentNode as Text);
   for (const node of textNodes) {
-    const translated = translateValue(node.nodeValue || '', dict, normalizeNumbers);
+    const translated = translateValue(node.nodeValue || '', dict);
     if (translated !== node.nodeValue) node.nodeValue = translated;
   }
 
@@ -305,24 +294,57 @@ function translateRoot(root: HTMLElement, dict: Dict, normalizeNumbers: boolean)
     for (const attribute of ['placeholder', 'aria-label', 'title']) {
       const value = element.getAttribute(attribute);
       if (!value) continue;
-      const translated = translateValue(value, dict, normalizeNumbers);
+      const translated = translateValue(value, dict);
       if (translated !== value) element.setAttribute(attribute, translated);
+    }
+  });
+}
+
+/** Yanında yazan etiketi alana bağlar; ekran okuyucu alanın adını okuyabilir. */
+function connectLabels(root: HTMLElement, slug: string) {
+  root.querySelectorAll<HTMLInputElement>('input:not([type="hidden"]), select, textarea').forEach((field, index) => {
+    if (field.labels?.length || field.hasAttribute('aria-label') || field.hasAttribute('aria-labelledby')) return;
+    let box = field.parentElement;
+    for (let depth = 0; box && box !== root && depth < 3; depth += 1, box = box.parentElement) {
+      const labels = box.querySelectorAll<HTMLLabelElement>('label:not([for])');
+      const fields = box.querySelectorAll('input:not([type="hidden"]), select, textarea');
+      if (labels.length > 1 || fields.length > 2) return;
+      if (labels.length === 1 && fields.length === 2) {
+        // Değer ve birim seçimi aynı etiketi paylaşır.
+        if (!labels[0].id) labels[0].id = `${slug}-label-${index}`;
+        fields.forEach((item) => item.setAttribute('aria-labelledby', labels[0].id));
+        return;
+      }
+      if (labels.length === 1) {
+        if (!field.id) field.id = `${slug}-field-${index}`;
+        labels[0].htmlFor = field.id;
+        return;
+      }
     }
   });
 }
 
 export default function EngineeringCalculatorLocalization({ slug, locale = 'tr', children }: Props) {
   useEffect(() => {
+    const root = document.querySelector<HTMLElement>(`[data-engineering-localization="${slug}"]`);
+    if (!root) return;
+    const run = () => connectLabels(root, slug);
+    run();
+    const observer = new MutationObserver(run);
+    observer.observe(root, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [slug]);
+
+  useEffect(() => {
     if (locale !== 'en') return;
     const root = document.querySelector<HTMLElement>(`[data-engineering-localization="${slug}"]`);
-    const nativeNumbers = englishCalculatorCopy[slug];
-    const dict = nativeNumbers ?? DICTS[slug];
+    const dict = englishCalculatorCopy[slug] ?? DICTS[slug];
     if (!root || !dict) return;
 
     let frame = 0;
     const run = () => {
       if (frame) window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => translateRoot(root, dict, !nativeNumbers));
+      frame = window.requestAnimationFrame(() => translateRoot(root, dict));
     };
 
     run();

@@ -7,6 +7,7 @@ import { generateDrawing } from '@/lib/drawingEngine';
 import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { Droplets, Sparkles, Info } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import { cstToSus } from '@/lib/viscosity';
 
 const OILS: Record<string, { nu40: number; nu100: number; name: string }> = {
   'ISO VG 32': { nu40: 32, nu100: 5.4, name: 'Hidrolik yağ' },
@@ -61,7 +62,7 @@ export default function ViskoziteCalculator({ locale = 'tr' }: { locale?: Locale
       else if (from === 'poise (P)') nu_cSt = ((v * 100) / r) * 1000;
 
       const mu_cP = (nu_cSt * r) / 1000;
-      const susApprox = nu_cSt > 7.4 ? nu_cSt * 4.635 + 30 : 0;
+      const susApprox = cstToSus(nu_cSt);
 
       const yeniSonuc: CeviriciSonuc = {
         'mm²/s (cSt)': +nu_cSt.toFixed(4),
@@ -313,19 +314,13 @@ export default function ViskoziteCalculator({ locale = 'tr' }: { locale?: Locale
           <h3 className="calc-section-title">Viskozite hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç viskozite birimleri arasında dönüşüm yapar ve belirli yağ sınıfları için sıcaklığa bağlı yaklaşık viskozite hesabı sunar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>viskozite çevirici</strong>, <strong>cst cp dönüşümü</strong>,
-              <strong> yağ viskozitesi sıcaklık hesabı</strong>, <strong>astm d341</strong>.
-            </p>
-          </div>
         </div>
       </section>
 

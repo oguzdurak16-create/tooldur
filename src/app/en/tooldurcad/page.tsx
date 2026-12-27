@@ -1,3 +1,4 @@
+import { languageAlternates } from '@/lib/siteLanguage';
 import Link from 'next/link';
 import TooldurCadGallery, { TooldurCadPreview } from '@/components/TooldurCadGallery';
 import TooldurCadGuide from '@/components/TooldurCadGuide';
@@ -8,7 +9,7 @@ import { Download, ShieldCheck } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'TooldurCAD Download | English',
   description: `Free SOLIDWORKS add-in v${TOOLDUR_CAD.version}: cut retaining ring, O-ring and keyway grooves, counterbores and countersinks from a selected face.`,
-  alternates: { canonical: 'https://www.tooldur.com/en/tooldurcad' },
+  alternates: { canonical: 'https://www.tooldur.com/en/tooldurcad', languages: languageAlternates('tooldurcad') },
   openGraph: {
     title: 'TooldurCAD Download | English',
     description: `Free SOLIDWORKS add-in v${TOOLDUR_CAD.version}: cut retaining ring, O-ring and keyway grooves, counterbores and countersinks from a selected face.`,

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeftRight, Copy, Check, Info, Calculator, Hash, Sparkles, Gauge } from 'lucide-react';
 import { copyTextSafe, formatCompactNumber, formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const birimler = {
   Pa: { ad: 'Pascal', carpan: 1, sembol: 'Pa' },
@@ -10,10 +11,10 @@ const birimler = {
   MPa: { ad: 'Megapascal', carpan: 1000000, sembol: 'MPa' },
   bar: { ad: 'Bar', carpan: 100000, sembol: 'bar' },
   mbar: { ad: 'Milibar', carpan: 100, sembol: 'mbar' },
-  psi: { ad: 'PSI', carpan: 6894.75729, sembol: 'psi' },
+  psi: { ad: 'PSI', carpan: 6894.757293, sembol: 'psi' },
   atm: { ad: 'Atmosfer', carpan: 101325, sembol: 'atm' },
-  mmHg: { ad: 'mmHg (Torr)', carpan: 133.322368, sembol: 'mmHg' },
-  inHg: { ad: 'inHg', carpan: 3386.388, sembol: 'inHg' },
+  mmHg: { ad: 'mmHg (Torr)', carpan: 133.322387, sembol: 'mmHg' },
+  inHg: { ad: 'inHg', carpan: 3386.389, sembol: 'inHg' },
   'kgf/cm2': { ad: 'kgf/cm²', carpan: 98066.5, sembol: 'kgf/cm²' },
 };
 
@@ -27,7 +28,8 @@ const populerDonusumler: Array<{ value: string; from: BirimKey; to: BirimKey; la
   { value: '760', from: 'mmHg', to: 'atm', label: '760 mmHg → atm' },
 ];
 
-export default function BasincCevirici() {
+export default function BasincCevirici({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [deger, setDeger] = useState<string>('1');
   const [kaynakBirim, setKaynakBirim] = useState<BirimKey>('bar');
   const [hedefBirim, setHedefBirim] = useState<BirimKey>('psi');
@@ -44,8 +46,8 @@ export default function BasincCevirici() {
     const pascala = temizDeger * birimler[kaynakBirim].carpan;
     const sonucDeger = pascala / birimler[hedefBirim].carpan;
 
-    return formatSmartNumber(sonucDeger, 'tr-TR', 6);
-  }, [temizDeger, kaynakBirim, hedefBirim]);
+    return formatSmartNumber(sonucDeger, numberLocale, 6);
+  }, [temizDeger, kaynakBirim, hedefBirim, numberLocale]);
 
   const tumSonuclar = useMemo(() => {
     const pascala = temizDeger * birimler[kaynakBirim].carpan;
@@ -56,11 +58,11 @@ export default function BasincCevirici() {
         key,
         ad: val.ad,
         sembol: val.sembol,
-        deger: formatCompactNumber(v, 'tr-TR', 3),
+        deger: formatCompactNumber(v, numberLocale, 3),
         aktif: key === hedefBirim,
       };
     });
-  }, [temizDeger, kaynakBirim, hedefBirim]);
+  }, [temizDeger, kaynakBirim, hedefBirim, numberLocale]);
 
   const birimleriDegistir = () => {
     setKaynakBirim(hedefBirim);
@@ -217,7 +219,9 @@ export default function BasincCevirici() {
           </div>
 
           <div aria-live="polite" className="sr-only">
-            {deger || '0'} {birimler[kaynakBirim].sembol}, {sonuc} {birimler[hedefBirim].sembol} eder.
+            {locale === 'en'
+              ? `${deger || '0'} ${birimler[kaynakBirim].sembol} = ${sonuc} ${birimler[hedefBirim].sembol}`
+              : `${deger || '0'} ${birimler[kaynakBirim].sembol}, ${sonuc} ${birimler[hedefBirim].sembol} eder.`}
           </div>
 
           <div className="calc-box-accent">
@@ -278,7 +282,7 @@ export default function BasincCevirici() {
           <h3 className="calc-section-title">Basınç dönüşümü hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Basınç değerini girip kaynak ve hedef birimi seçerek anında dönüşüm yapabilirsiniz. Virgül ya da nokta
@@ -286,12 +290,6 @@ export default function BasincCevirici() {
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>bar psi çevirici</strong>, <strong>kPa bar dönüşümü</strong>,
-              <strong> atm kaç bar</strong>, <strong>mmHg atm çevirme</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

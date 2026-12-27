@@ -190,24 +190,26 @@ export default function VoltajDusumuCalculator({ locale = 'tr' }: { locale?: Loc
       const pct = (vd / V) * 100;
       return {
         kesit: s,
-        volt: formatCompactNumber(vd),
-        yuzde: formatCompactNumber(pct),
+        volt: formatCompactNumber(vd, numberLocale),
+        yuzde: formatCompactNumber(pct, numberLocale),
       };
     });
-  }, [akim, gerilim, uzunluk, iletkenTipi, fazTipi]);
+  }, [akim, gerilim, uzunluk, iletkenTipi, fazTipi, numberLocale]);
 
   const svgContent = useMemo(() => {
     if (!hesap) return '';
 
     return generateDrawing({
-      type: 'tork_diyagram',
+      type: 'voltaj_hatti',
       result: hesap.voltajDusumu,
       result2: hesap.voltajDusumYuzde,
+      voltage: parseLocalizedNumber(gerilim) || 0,
+      length: parseLocalizedNumber(uzunluk) || 0,
       width: parseLocalizedNumber(kesit) || 0,
       load: parseLocalizedNumber(akim) || 0,
       label: `${isEnglish ? 'Voltage drop' : 'Voltaj düşümü'} • ${phaseName(fazTipi)} • ${conductorName(iletkenTipi)}`,
     });
-  }, [hesap, kesit, akim, fazTipi, iletkenTipi, isEnglish, phaseName, conductorName]);
+  }, [hesap, kesit, akim, gerilim, uzunluk, fazTipi, iletkenTipi, isEnglish, phaseName, conductorName]);
 
   const sifirla = () => {
     setAkim('');
@@ -231,10 +233,10 @@ export default function VoltajDusumuCalculator({ locale = 'tr' }: { locale?: Loc
           `Cross-section: ${kesit} mm²`,
           `Phase: ${phaseName(fazTipi)}`,
           `Conductor: ${conductorName(iletkenTipi)}`,
-          `Voltage drop: ${formatSmartNumber(hesap.voltajDusumu, numberLocale)} V`,
-          `Voltage drop percentage: ${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale)}%`,
-          `End-of-line voltage: ${formatSmartNumber(hesap.hedefVoltaj, numberLocale)} V`,
-          `Required minimum size: ${formatSmartNumber(hesap.gerekenKesit, numberLocale)} mm²`,
+          `Voltage drop: ${formatSmartNumber(hesap.voltajDusumu, numberLocale, 3)} V`,
+          `Voltage drop percentage: ${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale, 3)}%`,
+          `End-of-line voltage: ${formatSmartNumber(hesap.hedefVoltaj, numberLocale, 3)} V`,
+          `Required minimum size: ${formatSmartNumber(hesap.gerekenKesit, numberLocale, 3)} mm²`,
           `Recommended standard size: ${hesap.onerilenStandartKesit ? `${hesap.onerilenStandartKesit} mm²` : 'Above 300 mm²'}`,
         ].join('\n')
       : [
@@ -245,10 +247,10 @@ export default function VoltajDusumuCalculator({ locale = 'tr' }: { locale?: Loc
           `Kesit: ${kesit} mm²`,
           `Faz: ${phaseName(fazTipi)}`,
           `İletken: ${conductorName(iletkenTipi)}`,
-          `Voltaj düşümü: ${formatSmartNumber(hesap.voltajDusumu, numberLocale)} V`,
-          `Voltaj düşümü yüzde: ${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale)} %`,
-          `Hat sonu voltajı: ${formatSmartNumber(hesap.hedefVoltaj, numberLocale)} V`,
-          `Önerilen minimum kesit: ${formatSmartNumber(hesap.gerekenKesit, numberLocale)} mm²`,
+          `Voltaj düşümü: ${formatSmartNumber(hesap.voltajDusumu, numberLocale, 3)} V`,
+          `Voltaj düşümü yüzde: ${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale, 3)} %`,
+          `Hat sonu voltajı: ${formatSmartNumber(hesap.hedefVoltaj, numberLocale, 3)} V`,
+          `Önerilen minimum kesit: ${formatSmartNumber(hesap.gerekenKesit, numberLocale, 3)} mm²`,
           `Önerilen standart kesit: ${hesap.onerilenStandartKesit ? `${hesap.onerilenStandartKesit} mm²` : '300 mm² üzeri'}`,
         ].join('\n');
 
@@ -420,8 +422,8 @@ export default function VoltajDusumuCalculator({ locale = 'tr' }: { locale?: Loc
         <div aria-live="polite" className="sr-only">
           {hesap
             ? isEnglish
-              ? `Voltage drop is ${formatSmartNumber(hesap.voltajDusumu, numberLocale)} volts and ${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale)} percent.`
-              : `Voltaj düşümü ${formatSmartNumber(hesap.voltajDusumu, numberLocale)} volt ve yüzde ${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale)}.`
+              ? `Voltage drop is ${formatSmartNumber(hesap.voltajDusumu, numberLocale, 3)} volts and ${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale, 3)} percent.`
+              : `Voltaj düşümü ${formatSmartNumber(hesap.voltajDusumu, numberLocale, 3)} volt ve yüzde ${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale, 3)}.`
             : isEnglish ? 'No calculation result yet.' : 'Henüz hesap sonucu yok.'}
         </div>
 
@@ -431,7 +433,7 @@ export default function VoltajDusumuCalculator({ locale = 'tr' }: { locale?: Loc
               <div>
                 <div className="calc-muted text-xs uppercase tracking-wide">{isEnglish ? 'Voltage Drop' : 'Voltaj Düşümü'}</div>
                 <div className="text-3xl font-extrabold text-[var(--foreground)]">
-                  {hesap ? formatSmartNumber(hesap.voltajDusumu, numberLocale) : '—'} V
+                  {hesap ? formatSmartNumber(hesap.voltajDusumu, numberLocale, 3) : '—'} V
                 </div>
               </div>
 
@@ -458,28 +460,28 @@ export default function VoltajDusumuCalculator({ locale = 'tr' }: { locale?: Loc
               <div className="calc-soft rounded-xl p-3">
                 <div className="calc-muted text-xs mb-1">{isEnglish ? 'Drop (%)' : 'Düşüm (%)'}</div>
                 <div className="font-bold text-lg text-amber-500">
-                  {hesap ? formatSmartNumber(hesap.voltajDusumYuzde, numberLocale) : '—'} %
+                  {hesap ? formatSmartNumber(hesap.voltajDusumYuzde, numberLocale, 3) : '—'} %
                 </div>
               </div>
 
               <div className="calc-soft rounded-xl p-3">
                 <div className="calc-muted text-xs mb-1">{isEnglish ? 'End-of-Line Voltage' : 'Hat Sonu Voltajı'}</div>
                 <div className="font-bold text-lg text-sky-500">
-                  {hesap ? formatSmartNumber(hesap.hedefVoltaj, numberLocale) : '—'} V
+                  {hesap ? formatSmartNumber(hesap.hedefVoltaj, numberLocale, 3) : '—'} V
                 </div>
               </div>
 
               <div className="calc-soft rounded-xl p-3">
                 <div className="calc-muted text-xs mb-1">{isEnglish ? 'Required Minimum Size' : 'Gerekli Min. Kesit'}</div>
                 <div className="font-bold text-lg text-fuchsia-500">
-                  {hesap ? formatSmartNumber(hesap.gerekenKesit, numberLocale) : '—'} mm²
+                  {hesap ? formatSmartNumber(hesap.gerekenKesit, numberLocale, 3) : '—'} mm²
                 </div>
               </div>
 
               <div className="calc-soft rounded-xl p-3">
                 <div className="calc-muted text-xs mb-1">{isEnglish ? 'Recommended Standard Size' : 'Önerilen Standart Kesit'}</div>
                 <div className="font-bold text-lg text-emerald-500">
-                  {hesap?.onerilenStandartKesit ? formatSmartNumber(hesap.onerilenStandartKesit, numberLocale) : '300+'} mm²
+                  {hesap?.onerilenStandartKesit ? formatSmartNumber(hesap.onerilenStandartKesit, numberLocale, 3) : '300+'} mm²
                 </div>
               </div>
             </div>
@@ -496,8 +498,8 @@ export default function VoltajDusumuCalculator({ locale = 'tr' }: { locale?: Loc
             <p className="calc-prose">
               {hesap
                 ? isEnglish
-                  ? `For ${akim || '0'} A, a ${uzunluk || '0'} m line and a ${kesit || '0'} mm² ${conductorName(iletkenTipi)} cable, the approximate voltage drop is ${formatSmartNumber(hesap.voltajDusumu, numberLocale)} V, or ${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale)}%.`
-                  : `${akim || '0'} A akım, ${uzunluk || '0'} m hat uzunluğu ve ${kesit || '0'} mm² ${conductorName(iletkenTipi)} kablo için yaklaşık voltaj düşümü ${formatSmartNumber(hesap.voltajDusumu, numberLocale)} V yani %${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale)}.`
+                  ? `For ${akim || '0'} A, a ${uzunluk || '0'} m line and a ${kesit || '0'} mm² ${conductorName(iletkenTipi)} cable, the approximate voltage drop is ${formatSmartNumber(hesap.voltajDusumu, numberLocale, 3)} V, or ${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale, 3)}%.`
+                  : `${akim || '0'} A akım, ${uzunluk || '0'} m hat uzunluğu ve ${kesit || '0'} mm² ${conductorName(iletkenTipi)} kablo için yaklaşık voltaj düşümü ${formatSmartNumber(hesap.voltajDusumu, numberLocale, 3)} V yani %${formatSmartNumber(hesap.voltajDusumYuzde, numberLocale, 3)}.`
                 : isEnglish ? 'Enter the values to generate an automatic interpretation.' : 'Girdileri doldurduğunuzda burada otomatik yorum oluşur.'}
             </p>
 
@@ -505,14 +507,14 @@ export default function VoltajDusumuCalculator({ locale = 'tr' }: { locale?: Loc
               <div className="calc-soft rounded-xl p-3">
                 <div className="calc-muted text-xs mb-1">{isEnglish ? 'Approximate Line Resistance' : 'Yaklaşık Hat Direnci'}</div>
                 <div className="font-bold text-[var(--foreground)]">
-                  {hesap ? formatCompactNumber(hesap.hatDirenci) : '—'} Ω
+                  {hesap ? formatCompactNumber(hesap.hatDirenci, numberLocale) : '—'} Ω
                 </div>
               </div>
 
               <div className="calc-soft rounded-xl p-3">
                 <div className="calc-muted text-xs mb-1">{isEnglish ? 'Approximate Power Loss' : 'Yaklaşık Güç Kaybı'}</div>
                 <div className="font-bold text-[var(--foreground)]">
-                  {hesap ? formatCompactNumber(hesap.gucKaybi) : '—'} W
+                  {hesap ? formatCompactNumber(hesap.gucKaybi, numberLocale) : '—'} W
                 </div>
               </div>
             </div>
@@ -570,7 +572,7 @@ export default function VoltajDusumuCalculator({ locale = 'tr' }: { locale?: Loc
           </h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               {isEnglish ? (
@@ -581,15 +583,6 @@ export default function VoltajDusumuCalculator({ locale = 'tr' }: { locale?: Loc
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              {isEnglish ? (
-                <>Common searches: <strong>voltage drop calculator</strong>, <strong>cable voltage loss</strong>, <strong>three-phase voltage drop</strong>, <strong>voltage drop calculation</strong>.</>
-              ) : (
-                <>En sık aranan sorgular: <strong>voltaj düşümü hesaplama</strong>, <strong>kablo voltaj kaybı</strong>, <strong>üç faz voltaj düşümü</strong>, <strong>gerilim düşümü hesabı</strong>.</>
-              )}
-            </p>
-          </div>
         </div>
 
         <div className="calc-soft rounded-xl p-4">

@@ -4,7 +4,7 @@ import LocalizedCategoryPage from '@/components/LocalizedCategoryPage';
 import { categories } from '@/data/tools';
 import { isPublicLocale, languageAlternates, type PublicLocale } from '@/lib/siteLanguage';
 import { getLocalizedCategory } from '@/lib/toolLocalization';
-import { isIndexableCategory } from '@/lib/seoFocus';
+import { isSearchCategory } from '@/lib/seoFocus';
 // Content comes from this deployment; refresh it when the source is published.
 export const revalidate = false;
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const original = categories.find((c) => c.slug === resolvedParams.slug);
   if (!original) return { robots: { index: false, follow: false } };
   const category = getLocalizedCategory(original, locale);
-  const robots = locale === 'en' && isIndexableCategory(original) ? { index: true, follow: true } : { index: false, follow: true };
+  const robots = locale === 'en' && isSearchCategory(original) ? { index: true, follow: true } : { index: false, follow: true };
   return { robots, title: category.name, description: category.description, alternates: { canonical: `/${locale}/category/${category.slug}`, languages: languageAlternates('category', category.slug) } };
 }
 

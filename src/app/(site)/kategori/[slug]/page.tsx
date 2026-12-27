@@ -10,8 +10,10 @@ import ToolCard from '@/components/ToolCard';
 import CategoryCard from '@/components/CategoryCard';
 import { getIcon, Folder } from '@/lib/icons';
 import { getCategoryVisual } from '@/lib/visualAssets';
-import { isIndexableCategory, isIndexableTool } from '@/lib/seoFocus';
+import { isIndexableCategory, isIndexableTool, isSearchCategory } from '@/lib/seoFocus';
 import styles from '@/components/CategoryPage.module.css';
+import { languageAlternates } from '@/lib/siteLanguage';
+import { getCategoryGuide } from '@/data/categoryGuides';
 
 // Content comes from this deployment; refresh it when the source is published.
 export const revalidate = false;
@@ -44,13 +46,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) return { title: 'Kategori Bulunamadı' };
 
   const visual = getCategoryVisual(category.id);
-  const indexable = isIndexableCategory(category);
+  const indexable = isSearchCategory(category);
 
   return {
     title: `${category.name} Hesaplama Araçları`,
     description: `${category.name} için ücretsiz online hesaplama araçları. ${category.description}`,
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
-    alternates: { canonical: `/kategori/${category.slug}` },
+    alternates: { canonical: `/kategori/${category.slug}`, languages: indexable ? languageAlternates('category', category.slug) : undefined },
     openGraph: {
       title: `${category.name} Hesaplama Araçları | Tooldur`,
       description: category.description,
@@ -86,6 +88,7 @@ export default async function CategoryPage({ params }: Props) {
   const IconComponent = getIcon(category.icon, Folder);
   const colors = colorMap[category.color] || colorMap.blue;
   const visual = getCategoryVisual(category.id);
+  const guide = getCategoryGuide(category.id, 'tr');
   const pageStyle = { '--category-hue': colors.accent } as CSSProperties;
 
   return (
@@ -143,6 +146,17 @@ export default async function CategoryPage({ params }: Props) {
           <div className={styles.empty}>Bu kategoride henüz araç yok.</div>
         )}
       </section>
+
+      {guide && (
+        <section className={`td-container ${styles.section}`}>
+          <div className={styles.sectionHead}>
+            <div>
+              <h2>{guide.title}</h2>
+              {guide.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </div>
+        </section>
+      )}
 
       {relatedPosts.length > 0 && (
         <section className={`td-container ${styles.section}`}>

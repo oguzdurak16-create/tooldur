@@ -162,9 +162,8 @@ export default function LevhaAgirlikCalculator({ locale = 'tr' }: { locale?: Loc
 
       <section className="calc-box space-y-4">
         <div className="flex items-center gap-2"><Sparkles className="w-4 h-4 text-amber-500" /><h3 className="calc-section-title">{isEnglish ? 'About plate weight calculation' : 'Levha ağırlığı hesabı hakkında'}</h3></div>
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4"><p className="calc-prose">{isEnglish ? 'This tool calculates single-piece and total weight using plate dimensions and material density.' : 'Bu araç, levha ölçülerini ve malzeme yoğunluğunu kullanarak tek parça ve toplam ağırlığı hesaplar.'}</p></div>
-          <div className="calc-soft rounded-xl p-4"><p className="calc-prose">{isEnglish ? <><strong>Common searches:</strong> plate weight calculator, sheet metal weight, stainless plate weight and aluminum plate weight.</> : <>Sık aramalar: <strong>levha ağırlık hesaplama</strong>, <strong>sac ağırlığı hesaplama</strong>, <strong> paslanmaz levha ağırlığı</strong>, <strong>alüminyum plaka kg hesabı</strong>.</>}</p></div>
         </div>
       </section>
 

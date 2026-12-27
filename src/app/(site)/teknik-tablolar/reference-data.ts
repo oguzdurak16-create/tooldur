@@ -11,6 +11,36 @@ export const references = [
 
 export type ReferenceSlug = typeof references[number]['slug'];
 
+// Yalnız tablo içermeyen iki hesap sayfası için çözümlü örnek ve sınırlar.
+export const referenceNotes: Partial<Record<ReferenceSlug, readonly { heading: string; body: readonly string[] }[]>> = {
+  'pnomatik-silindir-kuvveti': [
+    { heading: 'Çözümlü örnek: Ø63 silindir, 6 bar', body: [
+      '6 bar = 0,6 N/mm². Piston alanı π × 63² / 4 = 3.117 mm², ileri kuvvet 0,6 × 3.117 = 1.870 N olur. Yaklaşık 190 kg’lık bir yükün ağırlığına denktir.',
+      'Geri yönde Ø20 mil, alanın 314 mm²’sini kapatır. Kalan 2.803 mm² ile kuvvet 1.682 N’a düşer; bu, %10 kayıptır. Çekme işi yapan silindirde hesabı bu değerle yapın.',
+    ] },
+    { heading: 'Seçerken pay bırakın', body: [
+      'Teorik kuvvet silindir dururken geçerlidir. Hareket sırasında keçe sürtünmesi ve egzoz tarafındaki karşı basınç kuvveti düşürür. Yavaş itmede teorik kuvvetin yaklaşık %70’ini, hızlı harekette %50’sini aşmamak yaygın bir başlangıç kabulüdür; kesin sınır için üreticinin yük oranı tablosuna bakın.',
+      'Basıncı kompresörde değil, silindire giden hatta hareket sırasında ölçün. 6 bar ayarlı hatta silindire 5 bar ulaşıyorsa ileri kuvvet 1.559 N’dur.',
+    ] },
+    { heading: 'Sık yapılan hata', body: [
+      'Uzun stroklu silindirde yalnız itme kuvvetine bakmak. Ø20 mil uzun strokta burkulabilir. Strok birkaç yüz milimetreyi aşıyorsa üreticinin burkulma diyagramını da kontrol edin.',
+    ] },
+  ],
+  'kremayer-pinyon-ataleti': [
+    { heading: 'Çözümlü örnek: 100 kg araba, Ø80 pinyon', body: [
+      'Doğrusal kütle, pinyon yarıçapında dönen bir kütle gibi davranır: J = m × r² = 100 × 0,040² = 0,16 kg·m².',
+      '3:1 redüktör varsa motorun gördüğü atalet oranın karesine bölünür: 0,16 / 9 = 0,0178 kg·m². Oran 5:1 olsaydı 0,0064 kg·m²’ye inerdi.',
+    ] },
+    { heading: 'Bu değer ne işe yarar?', body: [
+      'Servo motor seçiminde yük ataleti motorun kendi ataletiyle karşılaştırılır. Oran çok büyükse motor yükü hassas durduramaz ve sistem salınır. İzin verilen oran motor serisine göre değişir; üretici kataloğunda yazar.',
+      'İvmelenme torku da buradan çıkar: T = J × α. Pinyonda 0,16 kg·m² için 20 rad/s² ivme 3,2 N·m ister. Buna sürtünme ve varsa eğim yükü eklenir.',
+    ] },
+    { heading: 'Sık yapılan hata', body: [
+      'Yarıçap yerine çap girmek atalet sonucunu dört katına çıkarır. Bu araçta alana pinyonun bölüm dairesi çapını yazın; yarıya bölmeyi araç yapar. Redüktörün ve kaplinin kendi ataletini de motor tarafına ayrıca ekleyin.',
+    ] },
+  ],
+};
+
 export const sources: Record<ReferenceSlug, readonly { name: string; url: string }[]> = {
   'segman-kanal-olculeri': [
     { name: 'Beneri · DIN 471 dış segman kataloğu', url: 'https://www.beneri.com/en/prodotto/din-471' },

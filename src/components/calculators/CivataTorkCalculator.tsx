@@ -9,7 +9,7 @@ const CLASSES: Record<string, { yieldStrength: number; ratio: number; note: stri
   '8.8': { yieldStrength: 640, ratio: 0.75, note: 'Genel makine imalatında yaygın ön sıkma seviyesi' },
   '10.9': { yieldStrength: 900, ratio: 0.75, note: 'Yüksek dayanımlı bağlantılar için' },
   '12.9': { yieldStrength: 1080, ratio: 0.70, note: 'Yüksek dayanım, dikkatli montaj gerektirir' },
-  'A2-70': { yieldStrength: 450, ratio: 0.65, note: 'Paslanmaz bağlantılar için yaklaşık ön kontrol' },
+  'A2-70': { yieldStrength: 450, ratio: 0.65, note: 'Paslanmazda diş sarabilir; montaj macunu kullanın' },
 };
 
 const THREADS: Record<string, { d: number; pitch: number; area: number }> = {
@@ -134,7 +134,7 @@ export default function CivataTorkCalculator({ locale = 'tr' }: { locale?: Local
           {isEnglish ? (
             <>Approximate formula: <strong>T = K × Fv × d</strong>. With Fv in N and d in m, T is in Nm. K is a dimensionless nut factor, not a friction coefficient. Automatic preload uses a stated fraction of nominal yield strength × tensile stress area; the ±15% band is a sensitivity example, not an acceptance tolerance. For critical joints, also verify the manufacturer torque table, lubrication condition and assembly procedure.</>
           ) : (
-            <>Yaklaşık formül: <strong>T = K × Fv × d</strong>. Fv N, d metre girildiğinde T Nm çıkar. K boyutsuz tork katsayısıdır; sürtünme katsayısıyla aynı değildir. Otomatik ön yük, nominal akma dayanımı × çekme alanının seçili oranıdır; ±%15 aralığı kabul toleransı değil, örnek duyarlılıktır. Kritik bağlantılarda üretici tablosu, yağlama durumu ve montaj prosedürü ayrıca kontrol edilmelidir.</>
+            <>Yaklaşık formül: <strong>T = K × Fv × d</strong>. Fv N, d metre girildiğinde T Nm çıkar. K boyutsuz tork katsayısıdır; sürtünme katsayısıyla aynı değildir. Otomatik ön yük, nominal akma dayanımı × çekme alanının seçili oranıdır; ±%15 aralığı kabul toleransı değil, örnek duyarlılıktır. Makinenin kılavuzunda tork değeri varsa onu kullanın.</>
           )}
         </div>
       </section>

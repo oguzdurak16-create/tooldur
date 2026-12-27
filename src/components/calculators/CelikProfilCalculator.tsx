@@ -5,6 +5,7 @@ import { generateDrawing } from '@/lib/drawingEngine';
 import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { Calculator, Info, Sparkles, Boxes, Ruler, Hash } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 // Çelik profil ağırlıkları (kg/m)
 const profilVerileri: Record<string, Record<string, number>> = {
@@ -106,7 +107,8 @@ const profilVerileri: Record<string, Record<string, number>> = {
   },
 };
 
-export default function CelikProfilCalculator() {
+export default function CelikProfilCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [formData, setFormData] = useState({
     profilTipi: 'IPE',
     profilBoyut: '200',
@@ -274,19 +276,19 @@ export default function CelikProfilCalculator() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <ResultCard
               title="Birim Ağırlık"
-              value={`${formatSmartNumber(sonuc.birimAgirlik, 'tr-TR', 2)} kg/m`}
+              value={`${formatSmartNumber(sonuc.birimAgirlik, numberLocale, 2)} kg/m`}
             />
 
             <ResultCard
               title={`Tek Parça (${formData.uzunluk || '0'} m)`}
-              value={`${formatSmartNumber(sonuc.tekParcaAgirlik, 'tr-TR', 2)} kg`}
+              value={`${formatSmartNumber(sonuc.tekParcaAgirlik, numberLocale, 2)} kg`}
             />
 
             <ResultCard
               title={`Toplam (${formData.adet || '0'} adet)`}
-              value={`${formatSmartNumber(sonuc.toplamAgirlik, 'tr-TR', 2)} kg`}
+              value={`${formatSmartNumber(sonuc.toplamAgirlik, numberLocale, 2)} kg`}
               accent
-              subValue={`${formatSmartNumber(sonuc.toplamAgirlik / 1000, 'tr-TR', 3)} ton`}
+              subValue={`${formatSmartNumber(sonuc.toplamAgirlik / 1000, numberLocale, 3)} ton`}
             />
           </div>
         </div>
@@ -330,7 +332,7 @@ export default function CelikProfilCalculator() {
           <h3 className="calc-section-title">Çelik profil ağırlığı nasıl hesaplanır?</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Çelik profil ağırlık hesabında temel mantık, profilin tabloda verilen <strong>birim metre ağırlığını</strong>,
@@ -338,18 +340,11 @@ export default function CelikProfilCalculator() {
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>ipe profil ağırlık hesaplama</strong>, <strong>hea heb kg/m</strong>,
-              <strong> unp profil ağırlığı</strong>, <strong>köşebent ağırlık tablosu</strong>.
-            </p>
-          </div>
         </div>
 
         <div className="calc-panel rounded-xl p-4">
           <p className="calc-prose">
-            Sonuçlar standart profil tablolarına göre yaklaşık ağırlık verir. Nihai satın alma ve üretim kararlarında
-            üretici katalogları ve proje kesit listeleri ayrıca kontrol edilmelidir.
+            Sonuçlar standart profil tablolarına göre yaklaşık ağırlık verir. Sipariş vermeden önce üretici kataloğundaki kg/m değerine bakın.
           </p>
         </div>
       </section>

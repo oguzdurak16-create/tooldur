@@ -3,6 +3,7 @@
 import { ReactNode, useEffect } from 'react';
 import { categories, tools } from '@/data/tools';
 import { getLocalizedCategory, getLocalizedTool } from '@/lib/toolLocalization';
+import { englishPercent, lookupCalculatorEnglish, replaceWholePhrase } from '@/lib/calculatorText';
 import type { Locale } from '@/lib/siteLanguage';
 
 type Dict = Record<string, string>;
@@ -244,21 +245,26 @@ function buildDictionary(locale: Exclude<Locale, 'tr'>): Dict {
   return dict;
 }
 
-function translateValue(value: string, dict: Dict) {
+function translateValue(value: string, dict: Dict, locale: Locale) {
   if (!value || !value.trim()) return value;
   const normalized = normalize(value);
+  if (locale === 'en') {
+    const english = lookupCalculatorEnglish(normalized);
+    if (english !== undefined) return withOriginalSpacing(value, english);
+  }
   if (dict[normalized]) return withOriginalSpacing(value, dict[normalized]);
 
   let next = value;
   const entries = Object.entries(dict).sort((a, b) => b[0].length - a[0].length);
   entries.forEach(([source, target]) => {
-    if (source && next.includes(source)) next = next.split(source).join(target);
+    if (!source || !next.includes(source)) return;
+    next = locale === 'en' ? replaceWholePhrase(next, source, target) : next.split(source).join(target);
   });
   next = next.replace(/Örn:/g, dict['Örn:'] || 'Ex:');
-  return next;
+  return locale === 'en' ? englishPercent(next) : next;
 }
 
-function translateElement(root: HTMLElement, dict: Dict) {
+function translateElement(root: HTMLElement, dict: Dict, locale: Locale) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const parent = node.parentElement;
@@ -273,7 +279,7 @@ function translateElement(root: HTMLElement, dict: Dict) {
   const textNodes: Text[] = [];
   while (walker.nextNode()) textNodes.push(walker.currentNode as Text);
   textNodes.forEach((node) => {
-    const translated = translateValue(node.nodeValue || '', dict);
+    const translated = translateValue(node.nodeValue || '', dict, locale);
     if (translated !== node.nodeValue) node.nodeValue = translated;
   });
 
@@ -281,7 +287,7 @@ function translateElement(root: HTMLElement, dict: Dict) {
     ['placeholder', 'aria-label', 'title'].forEach((attr) => {
       const value = el.getAttribute(attr);
       if (!value) return;
-      const translated = translateValue(value, dict);
+      const translated = translateValue(value, dict, locale);
       if (translated !== value) el.setAttribute(attr, translated);
     });
   });
@@ -296,7 +302,7 @@ export default function LocalizedTextRuntime({ locale = 'tr', children }: Props)
     let frame = 0;
     const run = () => {
       if (frame) window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => translateElement(root, dict));
+      frame = window.requestAnimationFrame(() => translateElement(root, dict, locale));
     };
     run();
     const observer = new MutationObserver(run);

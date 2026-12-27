@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Cylinder, Info, ShieldCheck } from 'lucide-react';
 import { formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const malzemeler = [
   { ad: 'S235JR yaklaşık', stress: 120 },
@@ -12,7 +13,8 @@ const malzemeler = [
   { ad: 'Özel izin verilen gerilme', stress: 0 },
 ] as const;
 
-export default function BasincliKapCidarCalculator() {
+export default function BasincliKapCidarCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [cap, setCap] = useState('1000');
   const [basinc, setBasinc] = useState('1.0');
   const [malzeme, setMalzeme] = useState(1);
@@ -79,17 +81,17 @@ export default function BasincliKapCidarCalculator() {
         <div className="calc-box">
           <h3 className="text-violet-600 dark:text-violet-400 text-sm font-bold mb-4">Cidar Kalınlığı Sonuçları</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <Result label="Basınca göre t" value={`${formatSmartNumber(hesap.pressureThickness, 'tr-TR', 3)} mm`} />
-            <Result label="Korozyon dahil t" value={`${formatSmartNumber(hesap.totalThickness, 'tr-TR', 3)} mm`} />
-            <Result label="Önerilen min. kalınlık" value={`${formatSmartNumber(hesap.selectedThickness, 'tr-TR', 2)} mm`} />
-            <Result label="Yaklaşık çevresel gerilme" value={`${formatSmartNumber(hesap.hoopStress, 'tr-TR', 1)} MPa`} />
-            <Result label="Kullanım oranı" value={`%${formatSmartNumber(hesap.utilization, 'tr-TR', 1)}`} />
-            <Result label="Seçilen t ile MAWP" value={`${formatSmartNumber(hesap.mawp, 'tr-TR', 3)} MPa`} />
+            <Result label="Basınca göre t" value={`${formatSmartNumber(hesap.pressureThickness, numberLocale, 3)} mm`} />
+            <Result label="Korozyon dahil t" value={`${formatSmartNumber(hesap.totalThickness, numberLocale, 3)} mm`} />
+            <Result label="Önerilen min. kalınlık" value={`${formatSmartNumber(hesap.selectedThickness, numberLocale, 2)} mm`} />
+            <Result label="Yaklaşık çevresel gerilme" value={`${formatSmartNumber(hesap.hoopStress, numberLocale, 1)} MPa`} />
+            <Result label="Kullanım oranı" value={`%${formatSmartNumber(hesap.utilization, numberLocale, 1)}`} />
+            <Result label="Seçilen t ile MAWP" value={`${formatSmartNumber(hesap.mawp, numberLocale, 3)} MPa`} />
           </div>
 
           <div className="mt-5 calc-panel rounded-xl p-4">
             <p className="font-mono text-xs calc-muted">
-              t = P·D / (2·S·E - 1.2·P) = {formatSmartNumber(hesap.P, 'tr-TR', 3)} × {formatSmartNumber(hesap.D, 'tr-TR', 1)} / (2 × {formatSmartNumber(hesap.S, 'tr-TR', 1)} × {formatSmartNumber(hesap.E, 'tr-TR', 2)} - 1.2 × {formatSmartNumber(hesap.P, 'tr-TR', 3)})
+              t = P·D / (2·S·E - 1.2·P) = {formatSmartNumber(hesap.P, numberLocale, 3)} × {formatSmartNumber(hesap.D, numberLocale, 1)} / (2 × {formatSmartNumber(hesap.S, numberLocale, 1)} × {formatSmartNumber(hesap.E, numberLocale, 2)} - 1.2 × {formatSmartNumber(hesap.P, numberLocale, 3)})
             </p>
           </div>
         </div>

@@ -153,7 +153,7 @@ function Segman() {
           {special === 1 && <p className={styles.error}>Bu çap üretici kataloğunda yıldızlıdır. DIN kapsamını ve tedarik durumunu üreticiden doğrulayın.</p>}
         </>;
       })() : <p className={styles.error} role="status">Bu nominal çap katalogda bulunmuyor. Listeden bir ölçü seçin; en yakın çapa otomatik yuvarlama yapılmaz.</p>}
-      <p className={styles.note}>Beneri normal seri katalog verileri. Derinlik sınırları nominal d₁ kabulüyle hesaplanır; gerçek mil/delik toleransı, eksenel yük ve omuz geometrisi ayrıca kontrol edilmelidir.</p>
+      <p className={styles.note}>Beneri normal seri katalog verileri. Derinlik sınırları nominal d₁ kabulüyle hesaplanır; mil toleransın alt sınırındaysa omuz bu kadar incelir.</p>
       <details className={styles.details}>
         <summary>Seçili segman tipinin tüm ölçüleri ({rows.length})</summary>
         <Table headers={['Nominal Ø', 'Kanal Ø', 'm H13', 's', 'd₂ üst sapma', 'd₂ alt sapma', 'n min', 'd₃', 'a max', 'b yaklaşık', 'd₅ min']} rows={rows.map(r => r.slice(0, 11))}/>
@@ -256,7 +256,7 @@ function Inertia() {
         ['Doğrusal yükün pinyondaki ataleti', `${inertiaFormatter.format(linear)} kg·m²`],
         ['Motor miline indirgenmiş atalet', `${inertiaFormatter.format(shaft)} kg·m²`],
       ]} /> : <p className={styles.error} role="status">Kütle, çap ve oran pozitif olmalı. Pinyon ataleti için sıfır veya pozitif değer girin.</p>}
-      <p className={styles.note}>Doğrusal yük: J = m × r². Motor mili: J = (m × r² + Jₚᵢₙᵧₒₙ) ÷ i². Yarıçap metre cinsindendir. Motor, redüktör ve kuplajın kendi ataletleri ayrıca değerlendirilir.</p>
+      <p className={styles.note}>Doğrusal yük: J = m × r². Motor mili: J = (m × r² + Jₚᵢₙᵧₒₙ) ÷ i². Yarıçap metre cinsindendir. Motorun, redüktörün ve kuplajın ataletini bu değere ekleyin.</p>
     </>
   );
 }

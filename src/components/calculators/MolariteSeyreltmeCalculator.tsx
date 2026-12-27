@@ -3,8 +3,10 @@
 import { useMemo, useState } from 'react';
 import { FlaskConical, Info } from 'lucide-react';
 import { formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
-export default function MolariteSeyreltmeCalculator() {
+export default function MolariteSeyreltmeCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [stok, setStok] = useState('1');
   const [hedef, setHedef] = useState('0.1');
   const [hacim, setHacim] = useState('500');
@@ -46,10 +48,10 @@ export default function MolariteSeyreltmeCalculator() {
         <div className="calc-box">
           <h3 className="text-emerald-600 dark:text-emerald-400 text-sm font-bold mb-4">Seyreltme Sonuçları</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <Result label="Gerekli stok hacmi" value={`${formatSmartNumber(hesap.v1, 'tr-TR', 2)} mL`} highlight />
-            <Result label="Eklenecek çözücü" value={`${formatSmartNumber(hesap.solvent, 'tr-TR', 2)} mL`} />
-            <Result label="Seyreltme oranı" value={`${formatSmartNumber(hesap.dilution, 'tr-TR', 2)} x`} />
-            <Result label="Final hacim" value={`${formatSmartNumber(hesap.v2, 'tr-TR', 2)} mL`} />
+            <Result label="Gerekli stok hacmi" value={`${formatSmartNumber(hesap.v1, numberLocale, 2)} mL`} highlight />
+            <Result label="Eklenecek çözücü" value={`${formatSmartNumber(hesap.solvent, numberLocale, 2)} mL`} />
+            <Result label="Seyreltme oranı" value={`${formatSmartNumber(hesap.dilution, numberLocale, 2)} x`} />
+            <Result label="Final hacim" value={`${formatSmartNumber(hesap.v2, numberLocale, 2)} mL`} />
           </div>
         </div>
       ) : (

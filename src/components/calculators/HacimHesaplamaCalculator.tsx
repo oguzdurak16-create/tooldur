@@ -6,6 +6,7 @@ import { generateDrawing } from '@/lib/drawingEngine';
 import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { Calculator, Sparkles, Box, Circle, Triangle } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const cisimler = {
   kup: { ad: 'Küp', icon: <Box className="w-4 h-4" /> },
@@ -24,7 +25,8 @@ type Sonuc = {
   formul: string;
 };
 
-export default function HacimHesaplamaCalculator() {
+export default function HacimHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [cisim, setCisim] = useState<CisimKey>('dikdortgenPrizma');
   const [formData, setFormData] = useState({
     a: '',
@@ -54,43 +56,43 @@ export default function HacimHesaplamaCalculator() {
       case 'kup':
         if (Number.isNaN(a)) return;
         hacim = a * a * a;
-        formul = `V = a³ = ${a}³ = ${formatSmartNumber(hacim, 'tr-TR', 4)}`;
+        formul = `V = a³ = ${a}³ = ${formatSmartNumber(hacim, numberLocale, 4)}`;
         break;
 
       case 'dikdortgenPrizma':
         if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(c)) return;
         hacim = a * b * c;
-        formul = `V = a × b × c = ${a} × ${b} × ${c} = ${formatSmartNumber(hacim, 'tr-TR', 4)}`;
+        formul = `V = a × b × c = ${a} × ${b} × ${c} = ${formatSmartNumber(hacim, numberLocale, 4)}`;
         break;
 
       case 'silindir':
         if (Number.isNaN(r) || Number.isNaN(h)) return;
         hacim = Math.PI * r * r * h;
-        formul = `V = πr²h = π × ${r}² × ${h} = ${formatSmartNumber(hacim, 'tr-TR', 4)}`;
+        formul = `V = πr²h = π × ${r}² × ${h} = ${formatSmartNumber(hacim, numberLocale, 4)}`;
         break;
 
       case 'kure':
         if (Number.isNaN(r)) return;
         hacim = (4 / 3) * Math.PI * r * r * r;
-        formul = `V = (4/3)πr³ = (4/3) × π × ${r}³ = ${formatSmartNumber(hacim, 'tr-TR', 4)}`;
+        formul = `V = (4/3)πr³ = (4/3) × π × ${r}³ = ${formatSmartNumber(hacim, numberLocale, 4)}`;
         break;
 
       case 'koni':
         if (Number.isNaN(r) || Number.isNaN(h)) return;
         hacim = (1 / 3) * Math.PI * r * r * h;
-        formul = `V = (1/3)πr²h = (1/3) × π × ${r}² × ${h} = ${formatSmartNumber(hacim, 'tr-TR', 4)}`;
+        formul = `V = (1/3)πr²h = (1/3) × π × ${r}² × ${h} = ${formatSmartNumber(hacim, numberLocale, 4)}`;
         break;
 
       case 'piramit':
         if (Number.isNaN(a) || Number.isNaN(h)) return;
         hacim = (1 / 3) * a * a * h;
-        formul = `V = (1/3) × a² × h = (1/3) × ${a}² × ${h} = ${formatSmartNumber(hacim, 'tr-TR', 4)}`;
+        formul = `V = (1/3) × a² × h = (1/3) × ${a}² × ${h} = ${formatSmartNumber(hacim, numberLocale, 4)}`;
         break;
 
       case 'ucgenPrizma':
         if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(h)) return;
         hacim = (a * b / 2) * h;
-        formul = `V = (${a} × ${b} / 2) × ${h} = ${formatSmartNumber(hacim, 'tr-TR', 4)}`;
+        formul = `V = (${a} × ${b} / 2) × ${h} = ${formatSmartNumber(hacim, numberLocale, 4)}`;
         break;
 
       default:
@@ -328,7 +330,7 @@ export default function HacimHesaplamaCalculator() {
 
           <div className="calc-result rounded-2xl p-6 text-center">
             <span className="text-4xl font-bold text-indigo-600 dark:text-indigo-400">
-              {formatSmartNumber(sonuc.hacim, 'tr-TR', 4)}
+              {formatSmartNumber(sonuc.hacim, numberLocale, 4)}
             </span>
             <span className="text-xl calc-muted ml-2">birim³</span>
             <p className="calc-muted mt-3 text-sm font-mono break-words">{sonuc.formul}</p>
@@ -361,19 +363,13 @@ export default function HacimHesaplamaCalculator() {
           <h3 className="calc-section-title">Hacim hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç, seçilen geometrik cismin temel ölçülerini kullanarak hacmini hesaplar ve kullanılan formülü açıkça gösterir.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>hacim hesaplama</strong>, <strong>silindir hacmi</strong>,
-              <strong> küre hacmi formülü</strong>, <strong>prizma hacmi nasıl bulunur</strong>.
-            </p>
-          </div>
         </div>
 
         <div className="calc-panel rounded-xl p-4">

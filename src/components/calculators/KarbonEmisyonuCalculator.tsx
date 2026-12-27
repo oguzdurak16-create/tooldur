@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Leaf, Info } from 'lucide-react';
 import { formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const factors = {
   elektrik: 0.42,
@@ -11,7 +12,8 @@ const factors = {
   benzin: 2.31,
 };
 
-export default function KarbonEmisyonuCalculator() {
+export default function KarbonEmisyonuCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [elektrik, setElektrik] = useState('1200');
   const [dogalGaz, setDogalGaz] = useState('250');
   const [dizel, setDizel] = useState('80');
@@ -56,12 +58,12 @@ export default function KarbonEmisyonuCalculator() {
       <div className="calc-box">
         <h3 className="text-green-600 dark:text-green-400 text-sm font-bold mb-4">Emisyon Sonuçları</h3>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <Result label="Toplam emisyon" value={`${formatSmartNumber(hesap.ton, 'tr-TR', 3)} ton CO2e`} highlight />
-          <Result label="Toplam kg CO2e" value={`${formatSmartNumber(hesap.total, 'tr-TR', 1)} kg`} />
-          <Result label="Ağaç eşdeğeri" value={`${formatSmartNumber(hesap.treeEquivalent, 'tr-TR', 0)} ağaç/yıl`} />
-          <Result label="Elektrik" value={`${formatSmartNumber(hesap.elektrikKg, 'tr-TR', 1)} kg`} />
-          <Result label="Doğal gaz" value={`${formatSmartNumber(hesap.gazKg, 'tr-TR', 1)} kg`} />
-          <Result label="Sıvı yakıt" value={`${formatSmartNumber(hesap.dizelKg + hesap.benzinKg, 'tr-TR', 1)} kg`} />
+          <Result label="Toplam emisyon" value={`${formatSmartNumber(hesap.ton, numberLocale, 3)} ton CO2e`} highlight />
+          <Result label="Toplam kg CO2e" value={`${formatSmartNumber(hesap.total, numberLocale, 1)} kg`} />
+          <Result label="Ağaç eşdeğeri" value={`${formatSmartNumber(hesap.treeEquivalent, numberLocale, 0)} ağaç/yıl`} />
+          <Result label="Elektrik" value={`${formatSmartNumber(hesap.elektrikKg, numberLocale, 1)} kg`} />
+          <Result label="Doğal gaz" value={`${formatSmartNumber(hesap.gazKg, numberLocale, 1)} kg`} />
+          <Result label="Sıvı yakıt" value={`${formatSmartNumber(hesap.dizelKg + hesap.benzinKg, numberLocale, 1)} kg`} />
         </div>
       </div>
 

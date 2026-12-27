@@ -5,9 +5,11 @@ import { ArrowRight, Calculator, ChevronRight, CircleHelp } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import ToleranceGuide from '@/components/ToleranceGuide';
 import CalculatorClientLoader from '@/components/CalculatorClientLoader';
+import ToolGuideSections from '@/components/ToolGuideSections';
 import ToolEngagementBar from '@/components/ToolEngagementBar';
 import { tools } from '@/data/tools';
 import { getToleranceGuide } from '@/data/toleranceGuides';
+import { getToolGuide } from '@/data/toolGuides';
 import type { Locale } from '@/lib/siteLanguage';
 import { getLocalizedCategoryById, getLocalizedToolBySlug, getOriginalToolBySlug, getToolHref, getToolsHref, getToolPageLabels } from '@/lib/toolLocalization';
 import { getToolVisual } from '@/lib/visualAssets';
@@ -119,11 +121,13 @@ export default function LocalizedToolPage({ slug, locale }: Props) {
   const colors = colorMap[(category as any)?.color || 'yellow'] || colorMap.yellow;
   const toleranceGuide = locale === 'tr' ? getToleranceGuide(slug) : null;
   const labels = getToolPageLabels(locale);
-  const seoContent = seoCopy(locale, tool.name, category?.name);
+  const guide = locale === 'en' ? getToolGuide(slug) : undefined;
+  const seoContent = guide
+    ? { useTitle: guide.en.title, intro: guide.en.intro, sections: [], faq: guide.en.faq }
+    : seoCopy(locale, tool.name, category?.name);
   const visual = getToolVisual(originalTool.category, originalTool.slug);
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
+  const application = {
     '@type': 'SoftwareApplication',
     name: tool.name,
     description: tool.description,
@@ -134,6 +138,20 @@ export default function LocalizedToolPage({ slug, locale }: Props) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     publisher: { '@type': 'Organization', name: 'Tooldur', url: 'https://www.tooldur.com' },
     image: `https://www.tooldur.com${visual.og}`,
+  };
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      application,
+      ...(guide ? [{
+        '@type': 'FAQPage',
+        mainEntity: guide.en.faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      }] : []),
+    ],
   };
 
   const pageStyle = { '--tool-hue': colors.accent } as CSSProperties;
@@ -196,6 +214,7 @@ export default function LocalizedToolPage({ slug, locale }: Props) {
                 {section.list && <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul>}
               </section>
             ))}
+            {guide && <ToolGuideSections guide={guide.en} sources={guide.sources} locale="en" />}
           </article>
           <aside className={styles.side}>
             <div className={styles.sideCard}>

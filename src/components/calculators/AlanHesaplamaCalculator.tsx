@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Calculator, Square, Circle, Triangle, RotateCcw, Info, Sparkles } from 'lucide-react';
 import { formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const birimler = ['mm', 'cm', 'm', 'in', 'ft'];
 
@@ -66,7 +67,8 @@ const sekilBilgileri: Record<SekilKey, { aciklama: string; arama: string[] }> = 
   },
 };
 
-export default function AlanCevreHesaplama() {
+export default function AlanCevreHesaplama({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [sekil, setSekil] = useState<SekilKey>('dikdortgen');
   const [birim, setBirim] = useState('cm');
   const [formData, setFormData] = useState({ a: '', b: '', c: '', h: '', r: '', d1: '', d2: '' });

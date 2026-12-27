@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, Copy, Check, Sparkles, Info } from 'lucide-react';
 import { parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const birimler = {
   m: { ad: 'Metre', carpan: 1 },
@@ -18,7 +19,8 @@ const birimler = {
 
 type BirimKey = keyof typeof birimler;
 
-export default function UzunlukCeviriciCalculator() {
+export default function UzunlukCeviriciCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [deger, setDeger] = useState('1');
   const [kaynakBirim, setKaynakBirim] = useState<BirimKey>('m');
   const [hedefBirim, setHedefBirim] = useState<BirimKey>('cm');
@@ -40,12 +42,12 @@ export default function UzunlukCeviriciCalculator() {
       setSonuc(sonucDeger.toExponential(6));
     } else {
       setSonuc(
-        sonucDeger.toLocaleString('tr-TR', {
+        sonucDeger.toLocaleString(numberLocale, {
           maximumFractionDigits: 8,
         })
       );
     }
-  }, [deger, hedefBirim, kaynakBirim]);
+  }, [deger, hedefBirim, kaynakBirim, numberLocale]);
 
   useEffect(() => {
     hesapla();
@@ -177,7 +179,7 @@ export default function UzunlukCeviriciCalculator() {
             <div key={item.key} className="calc-soft rounded-lg p-3">
               <span className="calc-muted">{item.ad}:</span>
               <span className="font-medium text-[var(--foreground)] ml-2">
-                {item.deger.toLocaleString('tr-TR', { maximumFractionDigits: 6 })}
+                {item.deger.toLocaleString(numberLocale, { maximumFractionDigits: 6 })}
               </span>
             </div>
           ))}
@@ -202,19 +204,13 @@ export default function UzunlukCeviriciCalculator() {
           <h3 className="calc-section-title">Uzunluk dönüşümü hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç farklı uzunluk birimleri arasında hızlı ve hassas dönüşüm yapar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>uzunluk çevirici</strong>, <strong>metre santimetre çevirme</strong>,
-              <strong> inch metre dönüşümü</strong>, <strong>deniz mili çevirme</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

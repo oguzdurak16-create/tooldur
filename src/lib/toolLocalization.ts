@@ -1,3 +1,4 @@
+import { englishToolDescriptions } from '@/data/englishToolDescriptions';
 import type { Category, Tool } from '@/data/tools';
 import { categories, tools } from '@/data/tools';
 import { getCopy } from '@/lib/localizedContent';
@@ -521,7 +522,7 @@ export function getLocalizedTool(tool: Tool, locale: Locale = 'tr'): LocalizedTo
     ...tool,
     name,
     shortName: translation?.shortName || name,
-    description: translation?.description || makeDescription(locale, name, tool.description),
+    description: translation?.description || (locale === 'en' && englishToolDescriptions[tool.slug]) || makeDescription(locale, name, tool.description),
   };
 }
 

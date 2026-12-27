@@ -1,5 +1,6 @@
 "use client";
 
+import type { Locale } from '@/lib/siteLanguage';
 import { useMemo, useState } from "react";
 import {
   Copy,
@@ -54,7 +55,8 @@ const presets: Array<{
 // çelikte sahada kullanılan yaklaşık yaklaşım için güvenli, basit model
 const DEFAULT_PATTERN_FACTOR = 1.08;
 
-export default function BaklavaliSacAgirlikCalculator() {
+export default function BaklavaliSacAgirlikCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [en, setEn] = useState("1000");
   const [boy, setBoy] = useState("2000");
   const [kalinlik, setKalinlik] = useState("3");
@@ -103,12 +105,12 @@ export default function BaklavaliSacAgirlikCalculator() {
     if (!hesap) return [];
 
     return [
-      { label: "Alan", value: `${formatCompactNumber(hesap.alanM2)} m²` },
-      { label: "Düz sac ağırlığı", value: `${formatCompactNumber(hesap.tekPlakaDuzKg)} kg` },
-      { label: "m² başına ağırlık", value: `${formatCompactNumber(hesap.m2Agirlik)} kg/m²` },
-      { label: "Yoğunluk", value: `${formatCompactNumber(hesap.density)} kg/m³` },
+      { label: "Alan", value: `${formatCompactNumber(hesap.alanM2, numberLocale)} m²` },
+      { label: "Düz sac ağırlığı", value: `${formatCompactNumber(hesap.tekPlakaDuzKg, numberLocale)} kg` },
+      { label: "m² başına ağırlık", value: `${formatCompactNumber(hesap.m2Agirlik, numberLocale)} kg/m²` },
+      { label: "Yoğunluk", value: `${formatCompactNumber(hesap.density, numberLocale)} kg/m³` },
     ];
-  }, [hesap]);
+  }, [hesap, numberLocale]);
 
   const sifirla = () => {
     setEn("");
@@ -139,9 +141,9 @@ export default function BaklavaliSacAgirlikCalculator() {
       `Kalınlık: ${kalinlik} mm`,
       `Adet: ${adet}`,
       `Desen katsayısı: ${desenKatsayi}`,
-      `Tek plaka: ${formatSmartNumber(hesap.tekPlakaBaklavaliKg)} kg`,
-      `Toplam: ${formatSmartNumber(hesap.toplamKg)} kg`,
-      `m² başına ağırlık: ${formatSmartNumber(hesap.m2Agirlik)} kg/m²`,
+      `Tek plaka: ${formatSmartNumber(hesap.tekPlakaBaklavaliKg, numberLocale)} kg`,
+      `Toplam: ${formatSmartNumber(hesap.toplamKg, numberLocale)} kg`,
+      `m² başına ağırlık: ${formatSmartNumber(hesap.m2Agirlik, numberLocale)} kg/m²`,
     ].join("\n");
 
     const ok = await copyTextSafe(text);
@@ -293,7 +295,7 @@ export default function BaklavaliSacAgirlikCalculator() {
             <div>
               <div className="calc-muted text-xs uppercase tracking-wide">Tek Plaka Ağırlığı</div>
               <div className="text-3xl font-extrabold text-[var(--foreground)]">
-                {hesap ? formatSmartNumber(hesap.tekPlakaBaklavaliKg) : "—"} kg
+                {hesap ? formatSmartNumber(hesap.tekPlakaBaklavaliKg, numberLocale) : "—"} kg
               </div>
             </div>
 
@@ -301,28 +303,28 @@ export default function BaklavaliSacAgirlikCalculator() {
               <div className="calc-soft rounded-xl p-3">
                 <div className="calc-muted text-xs mb-1">Toplam Ağırlık</div>
                 <div className="font-bold text-lg text-amber-500">
-                  {hesap ? formatSmartNumber(hesap.toplamKg) : "—"} kg
+                  {hesap ? formatSmartNumber(hesap.toplamKg, numberLocale) : "—"} kg
                 </div>
               </div>
 
               <div className="calc-soft rounded-xl p-3">
                 <div className="calc-muted text-xs mb-1">m² Başına</div>
                 <div className="font-bold text-lg text-sky-500">
-                  {hesap ? formatSmartNumber(hesap.m2Agirlik) : "—"} kg/m²
+                  {hesap ? formatSmartNumber(hesap.m2Agirlik, numberLocale) : "—"} kg/m²
                 </div>
               </div>
 
               <div className="calc-soft rounded-xl p-3">
                 <div className="calc-muted text-xs mb-1">Düz Sac</div>
                 <div className="font-bold text-lg text-fuchsia-500">
-                  {hesap ? formatSmartNumber(hesap.tekPlakaDuzKg) : "—"} kg
+                  {hesap ? formatSmartNumber(hesap.tekPlakaDuzKg, numberLocale) : "—"} kg
                 </div>
               </div>
 
               <div className="calc-soft rounded-xl p-3">
                 <div className="calc-muted text-xs mb-1">Desen Katsayısı</div>
                 <div className="font-bold text-lg text-emerald-500">
-                  {hesap ? formatSmartNumber(hesap.factor) : "—"}
+                  {hesap ? formatSmartNumber(hesap.factor, numberLocale) : "—"}
                 </div>
               </div>
             </div>
@@ -341,8 +343,7 @@ export default function BaklavaliSacAgirlikCalculator() {
                 ? `${en || "0"} × ${boy || "0"} mm ölçülerinde, ${kalinlik || "0"} mm kalınlığında ${
                     malzemeler[malzeme].ad
                   } baklavalı sac için tek plaka yaklaşık ağırlık ${formatSmartNumber(
-                    hesap.tekPlakaBaklavaliKg
-                  )} kg, toplam ağırlık ise ${formatSmartNumber(hesap.toplamKg)} kg çıkar.`
+                    hesap.tekPlakaBaklavaliKg, numberLocale)} kg, toplam ağırlık ise ${formatSmartNumber(hesap.toplamKg, numberLocale)} kg çıkar.`
                 : "Girdileri doldurduğunuzda burada otomatik özet oluşur."}
             </p>
 
@@ -364,7 +365,7 @@ export default function BaklavaliSacAgirlikCalculator() {
           Baklavalı sac nasıl hesaplanır?
         </h3>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Önce düz sac hacmi hesaplanır: <strong>en × boy × kalınlık</strong>. Sonra malzeme yoğunluğu ile
@@ -373,12 +374,6 @@ export default function BaklavaliSacAgirlikCalculator() {
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              En sık aranan sorgular: <strong>baklavalı sac ağırlık hesaplama</strong>, <strong>baklava desenli sac kg</strong>,
-              <strong> gözyaşı desenli sac ağırlığı</strong>.
-            </p>
-          </div>
         </div>
 
         <div className="calc-soft rounded-xl p-4">

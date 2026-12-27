@@ -1,13 +1,14 @@
 import { Metadata } from 'next';
 import { Mail, MessageSquare, Clock, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { languageAlternates } from '@/lib/siteLanguage';
 
 export const metadata: Metadata = {
   title: 'İletişim',
   description: 'Tooldur ile iletişime geçin. Sorularınız, önerileriniz ve geri bildirimleriniz için bize ulaşın.',
   keywords: ['tooldur iletişim', 'destek', 'geri bildirim'],
   openGraph: { title: 'İletişim', description: 'Sorularınız için bize ulaşın.', url: 'https://www.tooldur.com/iletisim' },
-  alternates: { canonical: 'https://www.tooldur.com/iletisim' },
+  alternates: { canonical: 'https://www.tooldur.com/iletisim', languages: languageAlternates('contact') },
 };
 
 export default function IletisimPage() {

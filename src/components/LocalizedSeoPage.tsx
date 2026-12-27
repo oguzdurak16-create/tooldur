@@ -1,8 +1,12 @@
 import { TOOLDUR_CAD } from '@/data/tooldurCad';
+import { englishDocuments } from '@/data/englishDocuments';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Download, FolderKanban, Grid2X2, Hammer, Wrench } from 'lucide-react';
 import { blogPosts } from '@/data/blogPosts';
 import { getEnglishGuide } from '@/data/englishBlog';
+import { getBlogDetails } from '@/data/blogDetails';
+import { englishAbout } from '@/data/aboutContent';
+import BlogDetailSections from '@/components/BlogDetailSections';
 import { getLocalizedToolBySlug } from '@/lib/toolLocalization';
 import { categories, tools } from '@/data/tools';
 import { getCopy, type LocalizedPageKey } from '@/lib/localizedContent';
@@ -148,6 +152,8 @@ function Shell({ locale, children }: { locale: Locale; children: React.ReactNode
   );
 }
 
+const ENGLISH_HOME_TOOLS = ['konik-hesaplama', 'kilavuz-matkap-hesaplama', 'iso-gecme-tolerans-hesaplama', 'sac-bukum-kesim-hesaplayici', 'civata-sikma-torku-hesaplama', 'kama-kanali-hesaplama', 'kaynak-dikisi-hesaplama', 'voltaj-dusumu-hesaplama'];
+
 function GenericPage({ locale, pageKey }: { locale: Locale; pageKey: LocalizedPageKey }) {
   const copy = getCopy(locale);
   const page = copy.pages[pageKey];
@@ -185,6 +191,39 @@ function GenericPage({ locale, pageKey }: { locale: Locale; pageKey: LocalizedPa
           ))}
         </div>
       </section>
+
+      {locale === 'en' && pageKey === 'home' && (
+        <>
+          <section className="i18n-section">
+            <h2 className="i18n-section-title">Start with a common calculation</h2>
+            <p className="i18n-section-text">Each page shows a worked example, a second way to check the result and the limits of the formula.</p>
+            <div className="i18n-tool-list">
+              {ENGLISH_HOME_TOOLS.map((slug) => getLocalizedToolBySlug(slug, 'en')).map((tool) => tool && (
+                <Link key={tool.slug} href={getLocalizedPath('en', 'tool', tool.slug)} className="i18n-tool">
+                  <strong>{tool.name}</strong>
+                  <span>{tool.description}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+          <p className="i18n-note"><Link href={getLocalizedPath('en', 'about')}>How Tooldur calculates and checks its results</Link></p>
+        </>
+      )}
+    </Shell>
+  );
+}
+
+function EnglishAboutPage() {
+  const page = getCopy('en').pages.about;
+  return (
+    <Shell locale="en">
+      <section className="i18n-hero">
+        <div className="i18n-badge">{page.badge}</div>
+        <h1 className="i18n-title">{page.title}</h1>
+        <p className="i18n-lead">{page.description}</p>
+      </section>
+      <BlogDetailSections sections={englishAbout} sectionClass="i18n-section" headingClass="i18n-section-title" textClass="i18n-section-text" />
+      <p className="i18n-note"><a href="mailto:tooldur@gmail.com">tooldur@gmail.com</a> · <Link href="/hakkimizda" lang="tr">Türkçe sürüm</Link></p>
     </Shell>
   );
 }
@@ -336,6 +375,7 @@ function BlogPostPage({ locale, slug }: { locale: Locale; slug?: string }) {
           <div className="i18n-section">
             {guide.paragraphs.map(paragraph => <p key={paragraph} className="i18n-section-text">{paragraph}</p>)}
           </div>
+          <BlogDetailSections sections={getBlogDetails(post.slug, 'en')} sectionClass="i18n-section" headingClass="i18n-section-title" textClass="i18n-section-text" />
           {related.length > 0 && <section className="i18n-section">
             <h2 className="i18n-section-title">Related calculators</h2>
             <div className="i18n-tool-list">
@@ -440,6 +480,52 @@ function ProjectPage({ locale }: { locale: Locale }) {
   );
 }
 
+function isEnglishDocument(route: string): route is keyof typeof englishDocuments {
+  return route in englishDocuments;
+}
+
+function EnglishDocumentPage({ route }: { route: keyof typeof englishDocuments }) {
+  const page = getCopy('en').pages[route];
+  const document = englishDocuments[route];
+  return (
+    <Shell locale="en">
+      <section className="i18n-hero">
+        <div className="i18n-badge">{page.badge}</div>
+        <h1 className="i18n-title">{page.title}</h1>
+        <p className="i18n-lead">{page.description}</p>
+        <p className="i18n-note">
+          {document.updated ? `Last updated: ${document.updated}. ` : ''}
+          <Link href={document.turkishHref} hrefLang="tr">Turkish version</Link>
+        </p>
+      </section>
+      {document.sections.map((section) => (
+        <section className="i18n-section" key={section.title}>
+          <h2 className="i18n-section-title">{section.title}</h2>
+          {section.text?.map((text) => <p className="i18n-section-text" key={text}>{text}</p>)}
+          {section.list && (
+            <ul className="i18n-section-text list-disc pl-5">
+              {section.list.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          )}
+          {section.table && (
+            <div className="i18n-section-text overflow-x-auto" tabIndex={0} role="region" aria-label={section.title}>
+              <table className="w-full text-left text-sm">
+                <thead><tr>{section.table[0].map((cell) => <th className="p-2" key={cell}>{cell}</th>)}</tr></thead>
+                <tbody>
+                  {section.table.slice(1).map((row) => (
+                    <tr key={row[0]}>{row.map((cell) => <td className="p-2 align-top" key={cell}>{cell}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {section.after?.map((text) => <p className="i18n-section-text" key={text}>{text}</p>)}
+        </section>
+      ))}
+    </Shell>
+  );
+}
+
 export default function LocalizedSeoPage({ locale, route, slug }: Props) {
   if (route === 'tools') return <ToolsPage locale={locale} />;
   if (route === 'tool') return <ToolPage locale={locale} slug={slug} />;
@@ -448,6 +534,9 @@ export default function LocalizedSeoPage({ locale, route, slug }: Props) {
   if (route === 'blog-post') return <BlogPostPage locale={locale} slug={slug} />;
   if (route === 'tooldurcad') return <TooldurCadPage locale={locale} />;
   if (route === 'project-management') return <ProjectPage locale={locale} />;
+  if (route === 'about' && locale === 'en') return <EnglishAboutPage />;
+
+  if (locale === 'en' && isEnglishDocument(route)) return <EnglishDocumentPage route={route} />;
 
   return <GenericPage locale={locale} pageKey={pageRouteMap[route] || 'home'} />;
 }

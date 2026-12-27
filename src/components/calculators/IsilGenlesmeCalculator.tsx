@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Info, Ruler, Thermometer } from 'lucide-react';
 import { formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const malzemeler = [
   { ad: 'Çelik', alpha: 12 },
@@ -15,7 +16,8 @@ const malzemeler = [
   { ad: 'Özel katsayı', alpha: 0 },
 ] as const;
 
-export default function IsilGenlesmeCalculator() {
+export default function IsilGenlesmeCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [malzeme, setMalzeme] = useState(0);
   const [boy, setBoy] = useState('1000');
   const [ilkSicaklik, setIlkSicaklik] = useState('20');
@@ -85,17 +87,17 @@ export default function IsilGenlesmeCalculator() {
         <div className="calc-box">
           <h3 className="text-orange-600 dark:text-orange-400 text-sm font-bold mb-4">Genleşme Sonuçları</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <Result label="Sıcaklık farkı ΔT" value={`${formatSmartNumber(hesap.deltaT, 'tr-TR', 2)} °C`} />
-            <Result label="Boy değişimi ΔL" value={`${formatSmartNumber(hesap.deltaL, 'tr-TR', 4)} mm`} />
-            <Result label="Mutlak hareket" value={`${formatSmartNumber(hesap.absDelta, 'tr-TR', 4)} mm`} />
-            <Result label="Son boy" value={`${formatSmartNumber(hesap.finalLength, 'tr-TR', 4)} mm`} />
-            <Result label="Önerilen min. boşluk" value={`${formatSmartNumber(hesap.recommendedClearance, 'tr-TR', 3)} mm`} />
-            <Result label="Termal strain" value={`${formatSmartNumber(hesap.strain * 1000, 'tr-TR', 4)} mm/m`} />
+            <Result label="Sıcaklık farkı ΔT" value={`${formatSmartNumber(hesap.deltaT, numberLocale, 2)} °C`} />
+            <Result label="Boy değişimi ΔL" value={`${formatSmartNumber(hesap.deltaL, numberLocale, 4)} mm`} />
+            <Result label="Mutlak hareket" value={`${formatSmartNumber(hesap.absDelta, numberLocale, 4)} mm`} />
+            <Result label="Son boy" value={`${formatSmartNumber(hesap.finalLength, numberLocale, 4)} mm`} />
+            <Result label="Önerilen min. boşluk" value={`${formatSmartNumber(hesap.recommendedClearance, numberLocale, 3)} mm`} />
+            <Result label="Termal strain" value={`${formatSmartNumber(hesap.strain * 1000, numberLocale, 4)} mm/m`} />
           </div>
 
           <div className="mt-5 calc-panel rounded-xl p-4">
             <p className="font-mono text-xs calc-muted">
-              ΔL = α · L0 · ΔT = {formatSmartNumber(hesap.alphaMicro, 'tr-TR', 2)}e-6 × {formatSmartNumber(hesap.L0, 'tr-TR', 2)} × {formatSmartNumber(hesap.deltaT, 'tr-TR', 2)}
+              ΔL = α · L0 · ΔT = {formatSmartNumber(hesap.alphaMicro, numberLocale, 2)}e-6 × {formatSmartNumber(hesap.L0, numberLocale, 2)} × {formatSmartNumber(hesap.deltaT, numberLocale, 2)}
             </p>
           </div>
         </div>
@@ -105,7 +107,7 @@ export default function IsilGenlesmeCalculator() {
         <div className="flex items-start gap-3">
           <Info className="w-5 h-5 text-amber-500 mt-0.5 shrink-0" />
           <p className="calc-prose">
-            Uzun kızaklar, şase bağlantıları, boru hatları ve alüminyum/çelik karma montajlarda sıcaklık aralığını gerçek çalışma koşullarına göre seçin. Sabitlenmiş parçalarda genleşme gerilmesi ayrıca kontrol edilmelidir.
+            Uzun kızaklar, şase bağlantıları, boru hatları ve alüminyum/çelik karma montajlarda sıcaklık aralığını gerçek çalışma koşullarına göre seçin. Parçanın iki ucu sabitse uzama yerine gerilme oluşur.
           </p>
         </div>
       </section>

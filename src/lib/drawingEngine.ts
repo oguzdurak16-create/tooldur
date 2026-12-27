@@ -37,6 +37,8 @@ export type DrawingType =
   | "hacim_sekil"
   | "merdiven_kesit"
   | "tugla_duvar"
+  | "voltaj_hatti"
+  | "tork_kolu"
   | "nokta_yuklu_kiris"
   | "basinc_kap"
   | "devir_frekans";
@@ -222,6 +224,8 @@ export function generateDrawing(p: DrawingParams): string {
     case "hacim_sekil":           return drawVolumeShape(p);
     case "merdiven_kesit":        return drawStairSection(p);
     case "tugla_duvar":           return drawBrickWall(p);
+    case "voltaj_hatti":          return drawVoltageDropLine(p);
+    case "tork_kolu":             return drawLeverTorque(p);
     case "devir_frekans":        return drawDevirFrekans(p);
     case "basinc_kap":            return drawPressureVessel(p);
     default:                      return drawGenericSection(p);
@@ -350,36 +354,30 @@ function drawBoxSection(p: DrawingParams): string {
 function drawCableSection(p: DrawingParams): string {
   const W = 340, H = 310;
   const kesit = p.result || p.width || 2.5;
-  const r = Math.min(Math.sqrt(kesit / Math.PI) * 13, 82);
+  const r = Math.min(Math.max(Math.sqrt(kesit / Math.PI) * 24, 34), 84);
   const cx = W / 2, cy = H / 2 - 8;
 
   const nIletken = kesit <= 6 ? 7 : kesit <= 16 ? 19 : 37;
-  const ri = r * 0.78;
-  const rIletken = ri / (Math.sqrt(nIletken) * 1.2);
+  // Teller merkezden dışa 1 + 6 + 12 + 18 halkalarıyla dizilir.
+  const rings = nIletken === 7 ? 1 : nIletken === 19 ? 2 : 3;
+  const rIletken = r / (2 * rings + 1);
 
-  let iletkenler = "";
-  if (nIletken === 7) {
-    iletkenler += circle(cx, cy, rIletken, C.copper, C.copperL, 0.8);
-    for (let i = 0; i < 6; i++) {
-      const a = i * 60 * (Math.PI / 180);
-      iletkenler += circle(cx + Math.cos(a) * rIletken * 2.2, cy + Math.sin(a) * rIletken * 2.2, rIletken, C.copper, C.copperL, 0.8);
-    }
-  } else {
-    for (let i = 0; i < Math.min(nIletken, 37); i++) {
-      const angle = (i / nIletken) * Math.PI * 2;
-      const rr = i === 0 ? 0 : ri * (0.3 + 0.7 * (i / nIletken));
-      iletkenler += circle(cx + Math.cos(angle) * rr * 0.8, cy + Math.sin(angle) * rr * 0.8, rIletken * 0.9, C.copper, C.copperL, 0.5);
+  let iletkenler = circle(cx, cy, rIletken * 0.96, C.copper, C.copperL, 0.6);
+  for (let ring = 1; ring <= rings; ring++) {
+    for (let i = 0; i < ring * 6; i++) {
+      const a = (i / (ring * 6)) * Math.PI * 2;
+      iletkenler += circle(cx + Math.cos(a) * rIletken * 2 * ring, cy + Math.sin(a) * rIletken * 2 * ring, rIletken * 0.96, C.copper, C.copperL, 0.6);
     }
   }
 
   return wrapSVG(`
     ${txt(W / 2, 20, "KABLO KESİT GÖRÜNÜŞÜ", { size: 12, bold: true, color: C.text })}
-    ${txt(W / 2, 35, `${kesit} mm² Bakır İletken`, { size: 10, color: C.textSm })}
+    ${txt(W / 2, 35, `${kesit} mm² ${p.label || "Bakır"} İletken`, { size: 10, color: C.textSm })}
     ${circle(cx, cy, r + 12, "#fef9c3", "#854d0e", 2)}
     ${circle(cx, cy, r + 5, "#fde68a", "#92400e", 1.5)}
     ${circle(cx, cy, r, "#78350f22", C.steel, 0)}
     ${iletkenler}
-    ${dimLine(cx - r - 12, cy + r + 26, cx + r + 12, cy + r + 26, `Ø ≈ ${((r + 12) * 2 * 0.5).toFixed(1)} mm`, "h")}
+    ${dimLine(cx - r, cy + r + 26, cx + r, cy + r + 26, `d = √(4S/π) ≈ ${Math.sqrt((4 * kesit) / Math.PI).toFixed(2)} mm`, "h")}
     ${resultBox(cx, H - 22, "Kesit Alanı", `${kesit} mm²`, C.copper)}
   `, W, H);
 }
@@ -988,7 +986,7 @@ function drawThermalCylinder(p: DrawingParams): string {
     ${txt(cx, cy, "Sıcak", { size: 9, bold: true, color: "#dc2626" })}
     ${txt(cx, cy + R2 + 22, "Soğuk", { size: 9, color: "#2563eb" })}
 
-    ${Q > 0 ? resultBox(cx, H - 22, "Isı Akısı", `Q = ${Q.toFixed(1)} W`) : ""}
+    ${Q > 0 ? resultBox(cx, H - 22, "Isı Akışı", `Q = ${Q.toFixed(1)} W`) : ""}
   `, W, H);
 }
 
@@ -1059,13 +1057,14 @@ function drawKeyway(p: DrawingParams): string {
 // ═══════════════════════════════════════════════════════════════
 function drawTorqueDiagram(p: DrawingParams): string {
   const W = 400, H = 310;
-  const T = p.result || 100;
-  const d = p.width  || 30;
-  const tauMax = p.stress  || 0;
+  const T = p.load || 0;
+  const d = p.width || 0;
+  // Dolu mil: τ = 16T / (πd³); T Nm, d mm, τ MPa
+  const tauMax = d > 0 ? (16 * T * 1000) / (Math.PI * d ** 3) : 0;
   const tauAlw = p.result2 || 0;
-  const isOK = tauMax <= tauAlw || tauAlw === 0;
+  const isOK = tauMax <= tauAlw * 1.001 || tauAlw === 0;
 
-  const scale = Math.min(72 / d, 3.2);
+  const scale = Math.min(72 / Math.max(d, 1), 3.2);
   const R = d / 2 * scale;
   const cx = 115, cy = H / 2;
 
@@ -1087,7 +1086,7 @@ function drawTorqueDiagram(p: DrawingParams): string {
 
   return wrapSVG(`
     ${txt(W / 2, 17, "TORK & KAYMA GERİLMESİ", { size: 12, bold: true, color: C.text })}
-    ${txt(W / 2, 32, `T=${T} Nm  d=${d} mm`, { size: 9, color: C.textSm })}
+    ${txt(W / 2, 32, `T=${Number(T.toFixed(2))} Nm  d=${Number(d.toFixed(2))} mm`, { size: 9, color: C.textSm })}
 
     ${circle(cx, cy, R, "#bfdbfe", C.steel, 2.5)}
     ${hatch(cx - R, cy - R, R * 2, R * 2, C.steelL, 8)}
@@ -1096,9 +1095,9 @@ function drawTorqueDiagram(p: DrawingParams): string {
     ${line(cx, cy - R - 16, cx, cy + R + 16, C.dim, 0.8, "4,3")}
 
     ${torkArcs}
-    ${txt(cx, cy - R * 1.35 - 13, `T = ${T} Nm`, { size: 10, bold: true, color: "#f97316" })}
+    ${txt(cx, cy - R * 1.35 - 13, `T = ${Number(T.toFixed(2))} Nm`, { size: 10, bold: true, color: "#f97316" })}
 
-    ${dimLine(cx - R, cy + R + 20, cx + R, cy + R + 20, `d=${d}mm`, "h")}
+    ${dimLine(cx - R, cy + R + 20, cx + R, cy + R + 20, `d=${Number(d.toFixed(2))} mm`, "h")}
 
     <!-- Gerilme dağılımı -->
     ${txt(bx + 42, cy - R - 15, "Kayma Gerilmesi", { size: 9, bold: true, color: C.text })}
@@ -1106,7 +1105,7 @@ function drawTorqueDiagram(p: DrawingParams): string {
     ${line(bx, cy - R, bx, cy + R, C.load, 2.2)}
     ${txt(bx - 4, cy, "0", { size: 8, color: C.textSm, anchor: "end" })}
     ${tauMax > 0 ? txt(bx + 84, cy - R, `${tauMax.toFixed(1)} MPa`, { size: 9, bold: true, color: C.load, anchor: "start" }) : ""}
-    ${tauAlw > 0 ? txt(bx + 40, cy + R + 16, `τ_izin=${tauAlw.toFixed(1)} MPa`, { size: 9, color: C.dimTxt }) : ""}
+    ${tauAlw > 0 ? txt(bx + 40, cy + R + 16, `τ_max=${tauAlw.toFixed(1)} MPa`, { size: 9, color: C.dimTxt }) : ""}
 
     ${tauMax > 0 ? txt(W / 2, H - 14, `${isOK ? "✓ Güvenli" : "⚠ Gerilme Aşımı"}  τ=${tauMax.toFixed(1)}/${tauAlw.toFixed(1)} MPa`, { size: 10, bold: true, color: isOK ? C.result : "#dc2626" }) : ""}
   `, W, H);
@@ -1224,7 +1223,7 @@ function drawLedResistorCircuit(p: DrawingParams): string {
   const W = 400, H = 270;
   const Vs = p.voltage    || 12;
   const Vf = p.result     || 2.1;
-  const If = p.current    || 20;
+  const If = p.current    || 0.02;
   const R  = p.resistance || 0;
 
   const cx = W / 2, cy = H / 2;
@@ -1238,7 +1237,7 @@ function drawLedResistorCircuit(p: DrawingParams): string {
 
   return wrapSVG(`
     ${txt(W / 2, 17, "LED DİRENÇ DEVRESİ", { size: 12, bold: true, color: C.text })}
-    ${txt(W / 2, 32, `Vs=${Vs}V  Vf=${Vf}V  If=${If}mA  R=${R.toFixed(0)}Ω`, { size: 9, color: C.textSm })}
+    ${txt(W / 2, 32, `Vs=${Vs}V  Vf=${Vf}V  If=${Number((If * 1000).toFixed(2))}mA  R=${R.toFixed(0)}Ω`, { size: 9, color: C.textSm })}
 
     ${line(lx, ty, rx, ty, C.steel, 2)}
     ${line(rx, ty, rx, by, C.steel, 2)}
@@ -1465,10 +1464,10 @@ function drawViscosityBar(p: DrawingParams): string {
   });
   return wrapSVG(`
     ${txt(W / 2, 17, "VİSKOZİTE DÖNÜŞÜMÜ", { size: 12, bold: true, color: C.text })}
-    ${txt(W / 2, 32, `ISO VG ${p.count || 32} sınıfı`, { size: 9, color: C.textSm })}
+    ${p.count ? txt(W / 2, 32, `ISO VG ${p.count} sınıfı`, { size: 9, color: C.textSm }) : ""}
     ${line(W / 2 - values.length * (bw + gap) / 2 - 6, baseY, W / 2 + values.length * (bw + gap) / 2 + 6, baseY, C.steel, 2)}
     ${bars}
-    ${txt(W / 2, H - 12, "ASTM D341 dönüşüm değerleri", { size: 8, color: C.textSm })}
+    ${txt(W / 2, H - 12, "cP = cSt × ρ / 1000 · SUS: ASTM D2161", { size: 8, color: C.textSm })}
   `, W, H);
 }
 
@@ -1567,31 +1566,76 @@ function drawVolumeShape(p: DrawingParams): string {
 
 function drawStairSection(p: DrawingParams): string {
   const W = 410, H = 330;
-  const nStep = Math.min(p.count || 10, 14);
+  const total = p.count || 10;
+  const nStep = Math.min(total, 14);
   const riser = p.height || 17.5, tread = p.width || 28;
-  const scale = Math.min(185 / (nStep * tread / 10), 155 / (nStep * riser / 10), 3.8);
+  const nTread = Math.max(1, nStep - 1);
+  const scale = Math.min(290 / (nTread * tread / 10), 185 / (nStep * riser / 10));
   const Rt = riser / 10 * scale, Tt = tread / 10 * scale;
-  const ox = 52, oy = H - 62;
+  const ox = (W - nTread * Tt) / 2 + 14, oy = H - 62;
   let steps = `M ${ox} ${oy}`;
   for (let i = 0; i < nStep; i++) {
-    steps += ` L ${ox + (i + 1) * Tt} ${oy - i * Rt}`;
-    steps += ` L ${ox + (i + 1) * Tt} ${oy - (i + 1) * Rt}`;
+    steps += ` L ${ox + i * Tt} ${oy - (i + 1) * Rt}`;
+    if (i < nTread) steps += ` L ${ox + (i + 1) * Tt} ${oy - (i + 1) * Rt}`;
   }
-  const totalW = nStep * Tt, totalH = nStep * Rt;
-  const stairPath = steps + ` L ${ox} ${oy - totalH} L ${ox} ${oy} Z`;
+  const totalW = nTread * Tt, totalH = nStep * Rt;
+  const stairPath = steps + ` L ${ox + totalW} ${oy} Z`;
   return wrapSVG(`
     ${txt(W / 2, 17, "MERDİVEN KESİT GÖRÜNÜŞÜ", { size: 12, bold: true, color: C.text })}
-    ${txt(W / 2, 32, `${nStep} basamak  R=${riser}cm  G=${tread}cm`, { size: 9, color: C.textSm })}
+    ${txt(W / 2, 32, `${total} basamak  R=${Number(riser.toFixed(2))}cm  G=${Number(tread.toFixed(2))}cm`, { size: 9, color: C.textSm })}
     <path d="${stairPath}" fill="#bfdbfe" stroke="${C.steel}" stroke-width="2"/>
-    ${hatch(ox, oy - totalH, totalW, totalH, "#93c5fd", 11)}
-    <path d="${stairPath}" fill="none" stroke="${C.steel}" stroke-width="2"/>
-    ${txt(ox + Tt * 0.5, oy - Rt * 0.5 + 7, `R=${riser}`, { size: 7, color: C.dimTxt })}
-    ${txt(ox + Tt * 1.5, oy + 9, `G=${tread}`, { size: 7, color: C.dimTxt })}
-    ${dimLine(ox, oy + 24, ox + totalW, oy + 24, `Yatay=${(nStep * tread / 100).toFixed(2)} m`, "h")}
-    ${dimLine(ox - 28, oy - totalH, ox - 28, oy, `Düşey=${(nStep * riser / 100).toFixed(2)} m`, "v")}
-    ${line(ox, oy, ox + totalW, oy - totalH, C.load, 1.2, "4,3")}
-    ${txt(ox + totalW / 2 + 12, oy - totalH / 2 - 6, `Eğim: ${(riser / tread * 100).toFixed(0)}%`, { size: 9, bold: true, color: C.load })}
-    ${txt(W / 2, H - 12, `${nStep} basamak  |  Açı: ${(Math.atan(riser / tread) * 180 / Math.PI).toFixed(1)}°`, { size: 8, color: C.textSm })}
+    ${dimLine(ox, oy + 24, ox + totalW, oy + 24, `Yatay=${((total - 1) * tread / 100).toFixed(2)} m`, "h")}
+    ${dimLine(ox - 28, oy - totalH, ox - 28, oy, `Düşey=${(total * riser / 100).toFixed(2)} m`, "v")}
+    ${line(ox, oy - Rt, ox + totalW, oy - totalH, C.load, 1.2, "4,3")}
+    ${txt(ox + totalW * 0.3, oy - totalH * 0.62, `Eğim: ${(riser / tread * 100).toFixed(0)}%`, { size: 9, bold: true, color: C.load })}
+    ${txt(W / 2, H - 12, `${total} basamak  |  Açı: ${(Math.atan(riser / tread) * 180 / Math.PI).toFixed(1)}°`, { size: 8, color: C.textSm })}
+  `, W, H);
+}
+
+/** Kuvvet kolu şeması: dönme merkezi, kol boyu r ve kola dik F. */
+function drawLeverTorque(p: DrawingParams): string {
+  const W = 400, H = 260;
+  const T = p.result || 0, F = p.force || 0, r = p.length || 0;
+  const n = (v: number) => Number(v.toPrecision(5)).toString();
+  const x1 = 80, x2 = 310, y = 150;
+  return wrapSVG(`
+    ${txt(W / 2, 20, "T = F × r", { size: 13, bold: true, color: C.text })}
+    ${line(x1, y, x2, y, C.steel, 9)}
+    ${circle(x1, y, 17, "#dbeafe", C.steel, 2.5)}
+    ${circle(x1, y, 4, C.steel, C.steel, 1)}
+    <path d="M ${x1 + 34} ${y + 22} A 40 40 0 1 1 ${x1 + 30} ${y - 27}" fill="none" stroke="#f97316" stroke-width="2.5"/>
+    <polygon points="${x1 + 40},${y - 19} ${x1 + 24},${y - 23} ${x1 + 35},${y - 35}" fill="#f97316"/>
+    ${txt(x1, y - 58, `T = ${n(T)} Nm`, { size: 11, bold: true, color: "#f97316" })}
+    ${line(x2, y - 74, x2, y - 14, C.load, 3)}
+    <polygon points="${x2},${y - 5} ${x2 - 7},${y - 18} ${x2 + 7},${y - 18}" fill="${C.load}"/>
+    ${txt(x2, y - 86, `F = ${n(F)} N`, { size: 11, bold: true, color: C.load })}
+    ${dimLine(x1, y + 52, x2, y + 52, `r = ${n(r)} m`, "h")}
+    ${txt(W / 2, H - 16, "F ⟂ r", { size: 10, color: C.textSm })}
+  `, W, H);
+}
+
+/** Besleme → kablo → yük şeması; hat boyunca gerilimin düşüşünü gösterir. */
+function drawVoltageDropLine(p: DrawingParams): string {
+  const W = 420, H = 300;
+  const source = p.voltage || 0, drop = p.result || 0, percent = p.result2 || 0;
+  const end = Math.max(source - drop, 0);
+  const n = (v: number, d = 1) => v.toFixed(d);
+  const x1 = 96, x2 = 324, top = 176, slope = Math.min(Math.max(percent, 0.5) * 5, 60);
+  return wrapSVG(`
+    ${txt(W / 2, 18, p.label || "GERİLİM DÜŞÜMÜ", { size: 11, bold: true, color: C.text })}
+    <rect x="24" y="66" width="72" height="44" rx="6" fill="#dbeafe" stroke="${C.steel}" stroke-width="2"/>
+    ${txt(60, 88, `${n(source, 0)} V`, { size: 12, bold: true, color: C.dimTxt })}
+    ${line(x1, 88, x2, 88, "#f97316", 5)}
+    ${txt(W / 2, 72, `S = ${p.width || 0} mm²   I = ${p.load || 0} A`, { size: 10, color: C.text })}
+    ${txt(W / 2, 106, `L = ${p.length || 0} m`, { size: 10, color: C.textSm })}
+    <rect x="324" y="66" width="72" height="44" rx="6" fill="#dcfce7" stroke="${C.steel}" stroke-width="2"/>
+    ${txt(360, 88, `${n(end)} V`, { size: 12, bold: true, color: C.result })}
+    ${line(x1, top, x2, top, C.steelL, 1.2, "5,4")}
+    ${line(x1, top, x2, top + slope, C.load, 2.5)}
+    ${line(x2, top, x2, top + slope, C.load, 1.5)}
+    ${txt(x1 - 8, top, "V", { size: 10, anchor: "end", color: C.textSm })}
+    ${txt(x2 + 8, top + slope / 2, `ΔV = ${n(drop, 2)} V`, { size: 10, bold: true, anchor: "start", color: C.load })}
+    ${resultBox(W / 2, H - 22, "ΔV / V", `${n(percent, 2)} %`, C.load)}
   `, W, H);
 }
 
@@ -1616,7 +1660,7 @@ function drawBrickWall(p: DrawingParams): string {
     ${txt(W / 2, 17, "TUĞLA DUVAR GÖRSELİ", { size: 12, bold: true, color: C.text })}
     ${txt(W / 2, 32, `Alan=${alan}m²`, { size: 9, color: C.textSm })}
     ${bricks}
-    ${resultBox(W / 2, H - 22, "Gerekli Tuğla (%10 fire dahil)", `${adet.toFixed(0)} adet`, "#f97316")}
+    ${resultBox(W / 2, H - 22, `Gerekli Tuğla (%${p.result2 ?? 0} fire dahil)`, `${adet.toFixed(0)} adet`, "#f97316")}
   `, W, H);
 }
 

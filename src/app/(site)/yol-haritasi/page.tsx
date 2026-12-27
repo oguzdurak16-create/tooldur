@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Yol Haritası',
   description: 'Tooldur için planlanan mühendislik araçları, TooldurCAD geliştirmeleri ve proje yönetimi özellikleri.',
   alternates: { canonical: '/yol-haritasi' },
+  robots: { index: false, follow: true },
 };
 
 const roadmap = [

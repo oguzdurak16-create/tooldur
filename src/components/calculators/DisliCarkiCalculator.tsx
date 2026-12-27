@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type InputKey = 'm' | 'z1' | 'z2' | 'b' | 'n1';
 
@@ -27,7 +28,8 @@ type Sonuc = {
   v: number;
 };
 
-export default function DisliCarkiCalculator() {
+export default function DisliCarkiCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const { saveCalculation } = useCalculationHistory();
 
   const [inputs, setInputs] = useState({
@@ -172,12 +174,12 @@ export default function DisliCarkiCalculator() {
         <div className="lg:col-span-7 space-y-6">
           {sonuc ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-in fade-in slide-in-from-right-4 duration-500">
-              <ResultCard label="Taksimat Çapı (d₁)" value={formatSmartNumber(sonuc.d1, 'tr-TR', 2)} unit="mm" />
-              <ResultCard label="Taksimat Çapı (d₂)" value={formatSmartNumber(sonuc.d2, 'tr-TR', 2)} unit="mm" />
-              <ResultCard label="Eksen Mesafesi (a)" value={formatSmartNumber(sonuc.a, 'tr-TR', 2)} unit="mm" highlight />
-              <ResultCard label="Çevrim Oranı (i)" value={formatSmartNumber(sonuc.i, 'tr-TR', 3)} unit="oran" />
-              <ResultCard label="Çıkış Devri (n₂)" value={formatSmartNumber(sonuc.n2, 'tr-TR', 1)} unit="RPM" />
-              <ResultCard label="Çevre Hızı (v)" value={formatSmartNumber(sonuc.v, 'tr-TR', 2)} unit="m/s" />
+              <ResultCard label="Taksimat Çapı (d₁)" value={formatSmartNumber(sonuc.d1, numberLocale, 2)} unit="mm" />
+              <ResultCard label="Taksimat Çapı (d₂)" value={formatSmartNumber(sonuc.d2, numberLocale, 2)} unit="mm" />
+              <ResultCard label="Eksen Mesafesi (a)" value={formatSmartNumber(sonuc.a, numberLocale, 2)} unit="mm" highlight />
+              <ResultCard label="Çevrim Oranı (i)" value={formatSmartNumber(sonuc.i, numberLocale, 3)} unit="oran" />
+              <ResultCard label="Çıkış Devri (n₂)" value={formatSmartNumber(sonuc.n2, numberLocale, 1)} unit="RPM" />
+              <ResultCard label="Çevre Hızı (v)" value={formatSmartNumber(sonuc.v, numberLocale, 2)} unit="m/s" />
             </div>
           ) : (
             <div className="calc-soft min-h-[300px] rounded-3xl flex flex-col items-center justify-center p-10 text-center border border-dashed border-[var(--border)]">
@@ -237,25 +239,18 @@ export default function DisliCarkiCalculator() {
           <h3 className="calc-section-title">Dişli çarkı hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç, modül ve diş sayısına göre iki dişlinin taksimat çaplarını, eksen mesafesini, çevrim oranını ve çıkış devrini hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>dişli çarkı hesaplama</strong>, <strong>modül dişli hesabı</strong>,
-              <strong> dişli çevrim oranı</strong>, <strong>eksen mesafesi hesaplama</strong>.
-            </p>
-          </div>
         </div>
 
         <div className="calc-panel rounded-xl p-4">
           <p className="calc-prose">
-            Sonuçlar ön tasarım ve hızlı kontrol amacı taşır. Nihai dişli tasarımında profil düzeltmesi, malzeme seçimi,
-            yüzey sertliği, diş mukavemeti ve ilgili standartlar ayrıca değerlendirilmelidir.
+            Bu hesap yalnız ölçüleri verir. Dişlinin torku taşıyıp taşımadığı genişliğe, malzemeye ve sertliğe bağlıdır; bunu ISO 6336 ile hesaplayın.
           </p>
         </div>
       </section>

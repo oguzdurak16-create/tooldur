@@ -1,5 +1,6 @@
 'use client';
 
+import type { Locale } from '@/lib/siteLanguage';
 import { useMemo, useState } from 'react';
 import { ArrowLeftRight, Copy, Check, RotateCcw, LandPlot, Sparkles } from 'lucide-react';
 import { copyTextSafe, formatCompactNumber, formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
@@ -30,7 +31,8 @@ const populerDonusumler: Array<{ value: string; from: BirimKey; to: BirimKey; la
   { value: '500', from: 'm2', to: 'ft2', label: '500 m² → ft²' },
 ];
 
-export default function AlanCeviriciCalculator() {
+export default function AlanCeviriciCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [deger, setDeger] = useState('1');
   const [kaynakBirim, setKaynakBirim] = useState<BirimKey>('m2');
   const [hedefBirim, setHedefBirim] = useState<BirimKey>('donum');
@@ -42,8 +44,8 @@ export default function AlanCeviriciCalculator() {
 
     const m2ye = sayi * birimler[kaynakBirim].carpan;
     const sonucDeger = m2ye / birimler[hedefBirim].carpan;
-    return formatSmartNumber(sonucDeger);
-  }, [deger, kaynakBirim, hedefBirim]);
+    return formatSmartNumber(sonucDeger, numberLocale);
+  }, [deger, kaynakBirim, hedefBirim, numberLocale]);
 
   const quickResults = useMemo(() => {
     const sayi = parseLocalizedNumber(deger);
@@ -56,9 +58,9 @@ export default function AlanCeviriciCalculator() {
       .map(([key, val]) => ({
         key,
         ad: val.ad,
-        deger: formatCompactNumber(m2ye / val.carpan),
+        deger: formatCompactNumber(m2ye / val.carpan, numberLocale),
       }));
-  }, [deger, kaynakBirim]);
+  }, [deger, kaynakBirim, numberLocale]);
 
   const birimleriDegistir = () => {
     setKaynakBirim(hedefBirim);
@@ -207,10 +209,6 @@ export default function AlanCeviriciCalculator() {
           <p className="text-sm text-[var(--foreground)] font-semibold">
             {deger || '0'} {birimler[kaynakBirim].ad} = {sonuc || '—'} {birimler[hedefBirim].ad}
           </p>
-          <p className="calc-prose mt-2">
-            Özellikle <strong>metrekare dönüm çevirici</strong>, <strong>hektar dönüm hesaplama</strong> ve
-            <strong> arsa alan dönüşümü</strong> için uygundur.
-          </p>
         </div>
       </div>
 
@@ -237,17 +235,11 @@ export default function AlanCeviriciCalculator() {
           <h3 className="calc-section-title">Alan çevirici ne işe yarar?</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Tarla, arsa, bahçe, emlak ve proje ölçülerinde metrekare, dönüm, dekar ve hektar arasında hızlı
               karşılaştırma yapabilirsiniz.
-            </p>
-          </div>
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aranan örnekler: <strong>1 dönüm kaç metrekare</strong>, <strong>1000 m2 kaç dönüm</strong>,
-              <strong> 1 hektar kaç dönüm</strong>.
             </p>
           </div>
         </div>

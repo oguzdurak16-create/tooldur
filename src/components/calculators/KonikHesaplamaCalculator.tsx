@@ -52,12 +52,12 @@ function Result({ label, value, note }: { label: string; value: string; note?: s
   );
 }
 
-function toDms(value: number) {
+function toDms(value: number, numberLocale: string) {
   const degree = Math.floor(value);
   const minuteFloat = (value - degree) * 60;
   const minute = Math.floor(minuteFloat);
   const second = (minuteFloat - minute) * 60;
-  return `${degree}° ${minute}′ ${formatSmartNumber(second, 'tr-TR', 1)}″`;
+  return `${degree}° ${minute}′ ${formatSmartNumber(second, numberLocale, 1)}″`;
 }
 
 function resultFromRatio(D: number, L: number, ratioN: number): TaperResult | null {
@@ -179,8 +179,8 @@ export default function KonikHesaplamaCalculator({ tool, locale = 'tr' }: { tool
       {result && (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Result label="Torna yarım açısı" value={`${fmt(result.halfAngle, 5)}°`} note={toDms(result.halfAngle)} />
-            <Result label="Toplam koni açısı" value={`${fmt(result.totalAngle, 5)}°`} note={toDms(result.totalAngle)} />
+            <Result label="Torna yarım açısı" value={`${fmt(result.halfAngle, 5)}°`} note={toDms(result.halfAngle, locale === 'en' ? 'en-US' : 'tr-TR')} />
+            <Result label="Toplam koni açısı" value={`${fmt(result.totalAngle, 5)}°`} note={toDms(result.totalAngle, locale === 'en' ? 'en-US' : 'tr-TR')} />
             <Result label="Koniklik oranı" value={`1 : ${fmt(result.ratioN, 4)}`} note={`Koniklik C = ${fmt(result.conicity, 6)}`} />
             <Result label="Küçük çap" value={`${fmt(result.d, 3)} mm`} note={`Çap farkı D − d = ${fmt(result.delta, 3)} mm`} />
           </div>

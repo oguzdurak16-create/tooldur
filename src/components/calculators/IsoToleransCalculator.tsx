@@ -80,7 +80,7 @@ export default function IsoToleransCalculator({ locale = 'tr' }: { locale?: Loca
             <p className="calc-prose mt-1">
               {isEnglish
                 ? 'Perform a practical tolerance check for H7/h6, H7/g6, H7/f7, H7/k6, H7/m6, H7/p6, H7/s6 and H8/h7 fits.'
-                : 'H7/h6, H7/g6, H7/f7, H7/k6, H7/m6, H7/p6, H7/s6 ve H8/h7 için pratik tolerans ön kontrolü yapın.'}
+                : 'H7/h6, H7/g6, H7/f7, H7/k6, H7/m6, H7/p6, H7/s6 ve H8/h7 için sınır ölçüleri ve boşluğu görün.'}
             </p>
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function IsoToleransCalculator({ locale = 'tr' }: { locale?: Loca
           <p className="calc-prose">
             {isEnglish
               ? 'This tool is intended for quick preliminary checks for diameters greater than 0 and up to 120 mm. Verify the current ISO 286 tables before issuing final drawings or inspection documents.'
-              : 'Bu araç 0’dan büyük, 120 mm’ye kadar çaplarda hızlı ön kontrol içindir. Son teknik resim ve kalite dokümanı için güncel ISO 286 tablosu ayrıca doğrulanmalıdır.'}
+              : 'Araç 120 mm çapa kadar çalışır. Resmi yayımlamadan önce değeri güncel ISO 286-2 tablosuyla karşılaştırın.'}
           </p>
         </div>
       </div>
@@ -137,7 +137,7 @@ export default function IsoToleransCalculator({ locale = 'tr' }: { locale?: Loca
           <div className="calc-soft rounded-xl p-4 calc-prose">
             {isEnglish
               ? <><strong>H7/k6</strong> and <strong>H7/m6</strong> are used for transition or interference-fit checks. Actual assembly is affected by material, surface finish and heat treatment.</>
-              : <><strong>H7/k6</strong> ve <strong>H7/m6</strong> geçiş/sıkı geçme ön kontrolünde kullanılır. Gerçek montaj; malzeme, yüzey ve ısıl işlemden etkilenir.</>}
+              : <><strong>H7/k6</strong> ve <strong>H7/m6</strong> ara geçmedir: parçaların bir kısmı elle, bir kısmı çakılarak girer.</>}
           </div>
         </div>
       </section>

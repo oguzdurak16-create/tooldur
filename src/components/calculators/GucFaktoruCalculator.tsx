@@ -5,6 +5,7 @@ import { generateDrawing } from '@/lib/drawingEngine';
 import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { Calculator, Info, Gauge, Sparkles } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type Connection = 'single' | 'star' | 'delta';
 
@@ -19,7 +20,8 @@ type Sonuc = {
   connection: Connection;
 };
 
-export default function GucFaktoruCalculator() {
+export default function GucFaktoruCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [formData, setFormData] = useState({
     aktifGuc: '',
     mevcutPF: '0.75',
@@ -138,12 +140,12 @@ export default function GucFaktoruCalculator() {
         <div className="calc-box">
           <h3 className="text-lg font-semibold text-[var(--foreground)] mb-4 flex items-center gap-2"><Gauge className="w-5 h-5 text-emerald-500" />Kompanzasyon Sonuçları</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            <ResultCard title="Gerekli kompanzasyon" value={`${formatSmartNumber(sonuc.kondansatorKVAR, 'tr-TR', 1)} kVAR`} subValue={`${connectionLabel}: ${formatSmartNumber(sonuc.fazKapasitesi, 'tr-TR', 1)} µF / kondansatör`} accent />
-            <ResultCard title="Mevcut reaktif güç" value={`${formatSmartNumber(sonuc.mevcutReaktif, 'tr-TR', 1)} kVAR`} />
-            <ResultCard title="Hedef reaktif güç" value={`${formatSmartNumber(sonuc.hedefReaktif, 'tr-TR', 1)} kVAR`} />
-            <ResultCard title="Mevcut görünür güç" value={`${formatSmartNumber(sonuc.mevcutGorunurGuc, 'tr-TR', 1)} kVA`} />
-            <ResultCard title="Hedef görünür güç" value={`${formatSmartNumber(sonuc.hedefGorunurGuc, 'tr-TR', 1)} kVA`} />
-            <ResultCard title="Görünür güç azalması" value={`%${formatSmartNumber(sonuc.gorunurGucAzalmasi, 'tr-TR', 1)}`} />
+            <ResultCard title="Gerekli kompanzasyon" value={`${formatSmartNumber(sonuc.kondansatorKVAR, numberLocale, 1)} kVAR`} subValue={`${connectionLabel}: ${formatSmartNumber(sonuc.fazKapasitesi, numberLocale, 1)} µF / kondansatör`} accent />
+            <ResultCard title="Mevcut reaktif güç" value={`${formatSmartNumber(sonuc.mevcutReaktif, numberLocale, 1)} kVAR`} />
+            <ResultCard title="Hedef reaktif güç" value={`${formatSmartNumber(sonuc.hedefReaktif, numberLocale, 1)} kVAR`} />
+            <ResultCard title="Mevcut görünür güç" value={`${formatSmartNumber(sonuc.mevcutGorunurGuc, numberLocale, 1)} kVA`} />
+            <ResultCard title="Hedef görünür güç" value={`${formatSmartNumber(sonuc.hedefGorunurGuc, numberLocale, 1)} kVA`} />
+            <ResultCard title="Görünür güç azalması" value={`%${formatSmartNumber(sonuc.gorunurGucAzalmasi, numberLocale, 1)}`} />
           </div>
           <p className="mt-4 text-sm rounded-lg p-3 calc-box-accent">Bu yüzde enerji tüketimi tasarrufu değildir; aynı aktif güçte hat ve trafo üzerinden taşınan görünür gücün azalmasını gösterir.</p>
         </div>
@@ -151,7 +153,7 @@ export default function GucFaktoruCalculator() {
 
       <div className="calc-box">
         <h4 className="font-medium text-[var(--foreground)] mb-2 flex items-center gap-2"><Info className="w-4 h-4 text-emerald-500" />Tasarım notu</h4>
-        <p className="calc-prose">Sonuç ön seçim içindir. Nihai kademe sayısı, anahtarlama elemanları, kondansatör toleransı, harmonikler, detuned reaktör ve işletme profili pano tasarımında doğrulanmalıdır.</p>
+        <p className="calc-prose">Bulunan kVAr, panonun toplam kondansatör gücüdür. Kademelere bölerken en küçük adımı gece ya da hafta sonu yüküne göre seçin. Sürücü ve doğrultucu yoğun tesislerde harmonik ölçmeden reaktörsüz kondansatör bağlamayın.</p>
       </div>
 
       <TeknikCizimPanel svgContent={svgContent} filename="guc-faktoru" title="Güç Üçgeni Diyagramı" />

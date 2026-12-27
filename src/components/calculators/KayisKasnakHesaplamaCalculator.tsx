@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { AlertTriangle, RotateCw } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const BELT_TYPES = [
   { name: 'Z (10×6)', series: 'Z', minPulley: 50 },
@@ -12,7 +13,8 @@ const BELT_TYPES = [
   { name: 'D (32×19)', series: 'D', minPulley: 355 },
 ] as const;
 
-export default function KayisKasnakHesaplamaCalculator() {
+export default function KayisKasnakHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [d1, setD1] = useState('100');
   const [d2, setD2] = useState('250');
   const [n1, setN1] = useState('1450');
@@ -59,22 +61,22 @@ export default function KayisKasnakHesaplamaCalculator() {
         <div className="calc-box">
           <h3 className="text-emerald-600 dark:text-emerald-400 text-sm font-bold mb-4">Kayış-Kasnak Sonuçları</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <Card label="Çevrim oranı i" value={formatSmartNumber(values.ratio, 'tr-TR', 3)} />
-            <Card label="Çıkış devri n₂" value={`${formatSmartNumber(values.outputRpm, 'tr-TR', 0)} rpm`} />
-            <Card label="Kayış hızı" value={`${formatSmartNumber(values.beltSpeed, 'tr-TR', 2)} m/s`} />
-            <Card label="Yaklaşık hatve boyu" value={`${formatSmartNumber(values.beltLength, 'tr-TR', 0)} mm`} />
-            <Card label="Küçük kasnak sarım açısı" value={`${formatSmartNumber(values.wrapAngle, 'tr-TR', 1)}°`} />
+            <Card label="Çevrim oranı i" value={formatSmartNumber(values.ratio, numberLocale, 3)} />
+            <Card label="Çıkış devri n₂" value={`${formatSmartNumber(values.outputRpm, numberLocale, 0)} rpm`} />
+            <Card label="Kayış hızı" value={`${formatSmartNumber(values.beltSpeed, numberLocale, 2)} m/s`} />
+            <Card label="Yaklaşık hatve boyu" value={`${formatSmartNumber(values.beltLength, numberLocale, 0)} mm`} />
+            <Card label="Küçük kasnak sarım açısı" value={`${formatSmartNumber(values.wrapAngle, numberLocale, 1)}°`} />
             <Card label="Seri minimum kasnak kontrolü" value={values.driver >= values.belt.minPulley ? 'Uygun ön aralık' : `En az Ø${values.belt.minPulley} mm`} />
           </div>
         </div>
       )}
 
       <section className="calc-box">
-        <div className="flex items-start gap-3"><AlertTriangle className="w-5 h-5 text-amber-500 mt-0.5 shrink-0" /><div><p className="font-bold text-[var(--foreground)] mb-1">Kayış sayısı katalogdan seçilmelidir</p><p className="calc-prose">Kayış adedi; güç, servis faktörü, küçük kasnak çapı, devir, sarım açısı, standart boy ve üretici güç tablolarına bağlıdır. Bu nedenle önceki ampirik “önerilen kayış sayısı” sonucu kaldırıldı. Araç yalnız geometrik ön hesabı verir.</p></div></div>
+        <div className="flex items-start gap-3"><AlertTriangle className="w-5 h-5 text-amber-500 mt-0.5 shrink-0" /><div><p className="font-bold text-[var(--foreground)] mb-1">Kayış sayısı katalogdan seçilmelidir</p><p className="calc-prose">Kayış adedi; güç, servis faktörü, küçük kasnak çapı, devir, sarım açısı, standart boy ve üretici güç tablolarına bağlıdır. Araç bu nedenle kayış sayısı önermez, yalnız geometrik ön hesabı verir.</p></div></div>
       </section>
 
       {values && (values.beltSpeed > 25 || values.wrapAngle < 120) && (
-        <div className="calc-box"><div className="calc-warn rounded-xl p-4 text-sm font-semibold">{values.beltSpeed > 25 ? `Kayış hızı ${formatSmartNumber(values.beltSpeed, 'tr-TR', 1)} m/s; üretici sınırı kontrol edilmeli. ` : ''}{values.wrapAngle < 120 ? `Sarım açısı ${formatSmartNumber(values.wrapAngle, 'tr-TR', 1)}°; gerdirme veya yerleşim revizyonu gerekebilir.` : ''}</div></div>
+        <div className="calc-box"><div className="calc-warn rounded-xl p-4 text-sm font-semibold">{values.beltSpeed > 25 ? `Kayış hızı ${formatSmartNumber(values.beltSpeed, numberLocale, 1)} m/s; üretici sınırı kontrol edilmeli. ` : ''}{values.wrapAngle < 120 ? `Sarım açısı ${formatSmartNumber(values.wrapAngle, numberLocale, 1)}°; gerdirme veya yerleşim revizyonu gerekebilir.` : ''}</div></div>
       )}
     </div>
   );

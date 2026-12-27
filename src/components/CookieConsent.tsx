@@ -7,13 +7,11 @@ import { X } from 'lucide-react';
 import { useModalDialog } from '@/hooks/useModalDialog';
 import styles from './CookieConsent.module.css';
 import { ADSENSE_CLIENT, getAdConsent, isAdContentPath, publishAdConsent, subscribeAdConsent } from '@/lib/adPlacement';
+import { applyGoogleConsent, areGoogleTagsLoaded, getAnalyticsConsent, injectScript, type OptionalConsent } from '@/lib/googleTags';
 import { UI_TEXT, getLocaleFromPathname, getLocalizedPath } from '@/lib/siteLanguage';
 
 const COOKIE_CONSENT_KEY = 'tooldur_cookie_consent';
 const CONSENT_VERSION = 3;
-const GA_ID = 'G-J5SC4H2SQE';
-const ADS_ID = 'AW-877286241';
-
 
 type ConsentType = {
   necessary: true;
@@ -22,13 +20,6 @@ type ConsentType = {
   timestamp: number;
   version: number;
 };
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-  }
-}
 
 const defaultConsent: ConsentType = {
   necessary: true,
@@ -53,41 +44,7 @@ function normalizeConsent(value: Partial<ConsentType> | null | undefined): Conse
   };
 }
 
-function initGtag() {
-  if (typeof window === 'undefined') return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
-  };
-}
-
-function updateGoogleConsent(consent: ConsentType) {
-  if (typeof window === 'undefined') return;
-  initGtag();
-  window.gtag?.('consent', 'update', {
-    analytics_storage: consent.analytics ? 'granted' : 'denied',
-    ad_storage: consent.advertising ? 'granted' : 'denied',
-    ad_user_data: consent.advertising ? 'granted' : 'denied',
-    ad_personalization: consent.advertising ? 'granted' : 'denied',
-    functionality_storage: 'granted',
-    security_storage: 'granted',
-  });
-}
-
-function setDefaultDeniedConsent() {
-  if (typeof window === 'undefined') return;
-  initGtag();
-  window.gtag?.('consent', 'default', {
-    analytics_storage: 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    functionality_storage: 'granted',
-    security_storage: 'granted',
-  });
-}
-
-function removeGoogleCookies(advertisingOnly = false) {
+function removeGoogleCookies({ analytics, advertising }: OptionalConsent) {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
   const names = document.cookie
@@ -95,12 +52,7 @@ function removeGoogleCookies(advertisingOnly = false) {
     .map((cookie) => cookie.split('=')[0]?.trim())
     .filter(Boolean)
     .filter((name) =>
-      (!advertisingOnly && (name.startsWith('_ga') || name.startsWith('_gid') || name.startsWith('_gat'))) ||
-      name.startsWith('_gcl') ||
-      name.startsWith('__gads') ||
-      name.startsWith('__gpi') ||
-      name.startsWith('IDE') ||
-      name.startsWith('DSID')
+      (!analytics && /^_(?:ga|gid|gat)/.test(name)) || (!advertising && /^(?:_gcl|__gads|__gpi|IDE|DSID)/.test(name))
     );
 
   const host = window.location.hostname;
@@ -114,52 +66,20 @@ function removeGoogleCookies(advertisingOnly = false) {
   });
 }
 
-function injectScript(id: string, src: string, onload?: () => void) {
-  if (typeof document === 'undefined') return;
-  const existing = document.getElementById(id) as HTMLScriptElement | null;
-  if (existing) {
-    onload?.();
-    return;
+/** Applies a choice everywhere. Returns true when a loaded tag must be unloaded. */
+function applyConsent(consent: ConsentType, previous: OptionalConsent) {
+  applyGoogleConsent(consent);
+  publishAdConsent(consent.advertising);
+  removeGoogleCookies(consent);
+  if (!consent.analytics) {
+    try { localStorage.removeItem('tooldur-traffic-browser'); }
+    catch { /* Storage can be blocked; there is nothing to clean then. */ }
   }
-  const script = document.createElement('script');
-  script.id = id;
-  script.src = src;
-  script.async = true;
-  if (onload) script.onload = onload;
-  document.head.appendChild(script);
+  const withdrawn = (previous.analytics && !consent.analytics) || (previous.advertising && !consent.advertising);
+  return withdrawn && areGoogleTagsLoaded();
 }
 
-function loadGoogleTags(consent: ConsentType) {
-  if (typeof window === 'undefined') return;
-  if (!consent.analytics && !consent.advertising) return;
-
-  initGtag();
-  updateGoogleConsent(consent);
-
-  injectScript('tooldur-gtag-script', `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`, () => {
-    window.gtag?.('js', new Date());
-    if (consent.analytics) {
-      window.gtag?.('config', GA_ID, {
-        anonymize_ip: true,
-        // GoogleAnalytics.tsx owns page_view events so consent changes do not
-        // create duplicate automatic page views.
-        send_page_view: false,
-      });
-    }
-    if (consent.advertising) {
-      window.gtag?.('config', ADS_ID);
-    }
-  });
-
-}
-
-function removeOptionalStorageAndAds() {
-  if (typeof document === 'undefined') return;
-  // Keep the GA loader in place. With analytics_storage denied it can emit
-  // Consent Mode cookieless pings without writing analytics cookies.
-  document.getElementById('tooldur-adsense-script')?.remove();
-  removeGoogleCookies();
-}
+const currentConsent = (): OptionalConsent => ({ analytics: getAnalyticsConsent(), advertising: getAdConsent() });
 
 export default function CookieConsent() {
   const pathname = usePathname();
@@ -181,8 +101,6 @@ export default function CookieConsent() {
   useModalDialog(isVisible && showSettings, settingsRef, closeSettings);
 
   useEffect(() => {
-    setDefaultDeniedConsent();
-
     const openSettings = () => {
       const saved = readSavedConsent();
       if (saved) {
@@ -204,16 +122,28 @@ export default function CookieConsent() {
         const parsed = normalizeConsent(JSON.parse(savedConsent) as Partial<ConsentType>);
         setConsent(parsed);
         setIsVisible(false);
-        updateGoogleConsent(parsed);
-        publishAdConsent(parsed.advertising);
-        if (parsed.analytics || parsed.advertising) loadGoogleTags(parsed);
-        if (!parsed.analytics && !parsed.advertising) removeOptionalStorageAndAds();
+        applyConsent(parsed, currentConsent());
       } catch {
         setIsVisible(true);
       }
     }
 
-    return () => window.removeEventListener('tooldur:cookie-settings', openSettings);
+    // A choice made in another tab applies here too.
+    const syncTabs = (event: StorageEvent) => {
+      if (event.key !== COOKIE_CONSENT_KEY || !event.newValue) return;
+      try {
+        const parsed = normalizeConsent(JSON.parse(event.newValue) as Partial<ConsentType>);
+        setConsent(parsed);
+        setIsVisible(false);
+        if (applyConsent(parsed, currentConsent())) window.location.reload();
+      } catch { /* Ignore a malformed value and keep the current choice. */ }
+    };
+    window.addEventListener('storage', syncTabs);
+
+    return () => {
+      window.removeEventListener('tooldur:cookie-settings', openSettings);
+      window.removeEventListener('storage', syncTabs);
+    };
   }, []);
 
   const saveConsent = (newConsent: ConsentType) => {
@@ -225,32 +155,18 @@ export default function CookieConsent() {
       version: CONSENT_VERSION,
     };
 
-    const wasAdvertising = getAdConsent();
     let saved = false;
     try {
       localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(nextConsent));
       saved = true;
-      if (!nextConsent.analytics) localStorage.removeItem('tooldur-traffic-browser');
     }
     catch { /* Apply this visit's choice even when persistent storage is blocked. */ }
     setConsent(nextConsent);
-    updateGoogleConsent(nextConsent);
-    publishAdConsent(nextConsent.advertising);
+    const mustUnload = applyConsent(nextConsent, currentConsent());
     window.dispatchEvent(new Event('tooldur:analytics-consent'));
-
-    if (nextConsent.analytics || nextConsent.advertising) {
-      loadGoogleTags(nextConsent);
-    } else {
-      removeOptionalStorageAndAds();
-    }
-
-    if (wasAdvertising && !nextConsent.advertising) {
-      // Removing a loaded script cannot undo its code. Restart without the ad
-      // script once the new preference has been persisted.
-      document.getElementById('tooldur-adsense-script')?.remove();
-      removeGoogleCookies(true);
-      if (saved) window.location.reload();
-    }
+    // Removing a script element cannot undo its code. Restart without the Google
+    // scripts once the new preference has been stored.
+    if (mustUnload && saved) window.location.reload();
     document.documentElement.dataset.tdConsentKnown = 'true';
     setIsVisible(false);
     setShowSettings(false);

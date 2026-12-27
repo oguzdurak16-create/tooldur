@@ -2809,3 +2809,15 @@ html[data-theme="dark"] { --chroma-weight:100%; }
  .cookie-consent > div { max-height: calc(100dvh - 90px); }
 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Hakkımızda ve blog ölçü tabloları */
+.td-about { max-width: 820px; margin: 0 auto; padding: 48px 16px 80px; color: var(--ink-2); line-height: 1.8; }
+.td-about h1 { margin: 14px 0 16px; color: var(--ink); font-size: clamp(28px, 4vw, 42px); line-height: 1.15; }
+.td-about h2 { margin: 36px 0 10px; color: var(--ink); font-size: 22px; }
+.td-about p { margin: 0 0 14px; }
+.td-about a { color: var(--amber); text-decoration: underline; text-underline-offset: 4px; }
+.td-detail-table { overflow-x: auto; margin: 16px 0; border: 1px solid var(--border); border-radius: 12px; }
+.td-detail-table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.td-detail-table th, .td-detail-table td { padding: 10px 14px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--border); color: var(--ink-2); }
+.td-detail-table thead th { background: var(--bg-muted); color: var(--ink); }
+.td-detail-table tbody tr:last-child > * { border-bottom: 0; }

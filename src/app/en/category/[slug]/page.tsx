@@ -3,7 +3,7 @@ import LocalizedCategoryPage from '@/components/LocalizedCategoryPage';
 import { categories } from '@/data/tools';
 import { languageAlternates } from '@/lib/siteLanguage';
 import { getLocalizedCategory } from '@/lib/toolLocalization';
-import { isIndexableCategory } from '@/lib/seoFocus';
+import { isSearchCategory } from '@/lib/seoFocus';
 // Content comes from this deployment; refresh it when the source is published.
 export const revalidate = false;
 
@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!original) return { robots: { index: false, follow: false } };
   const category = getLocalizedCategory(original, 'en');
   const canonical = `/en/category/${category.slug}`;
-  const robots = isIndexableCategory(original) ? { index: true, follow: true } : { index: false, follow: true };
+  const robots = isSearchCategory(original) ? { index: true, follow: true } : { index: false, follow: true };
   return {
     title: category.name,
     description: category.description,
     robots,
-    alternates: { canonical, languages: languageAlternates('category', category.slug) },
+    alternates: { canonical, languages: isSearchCategory(original) ? languageAlternates('category', category.slug) : undefined },
     openGraph: {
       title: category.name,
       description: category.description,

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Factory, Info, AlertTriangle } from 'lucide-react';
 import { formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type OeeResult = {
   error?: string;
@@ -14,7 +15,8 @@ type OeeResult = {
   scrap?: number;
 };
 
-export default function OeeUretimCalculator() {
+export default function OeeUretimCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [planliSure, setPlanliSure] = useState('480');
   const [durus, setDurus] = useState('45');
   const [idealCevrim, setIdealCevrim] = useState('35');
@@ -94,12 +96,12 @@ export default function OeeUretimCalculator() {
         <div className="calc-box">
           <h3 className="text-amber-600 dark:text-amber-400 text-sm font-bold mb-4">OEE Sonuçları</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <Result label="OEE" value={`%${formatSmartNumber((hesap.oee ?? 0) * 100, 'tr-TR', 1)}`} highlight />
-            <Result label="Kullanılabilirlik" value={`%${formatSmartNumber((hesap.availability ?? 0) * 100, 'tr-TR', 1)}`} />
-            <Result label="Performans" value={`%${formatSmartNumber((hesap.performance ?? 0) * 100, 'tr-TR', 1)}`} />
-            <Result label="Kalite" value={`%${formatSmartNumber((hesap.quality ?? 0) * 100, 'tr-TR', 1)}`} />
-            <Result label="Net çalışma süresi" value={`${formatSmartNumber(hesap.run ?? 0, 'tr-TR', 0)} dk`} />
-            <Result label="Fire adet" value={formatSmartNumber(hesap.scrap ?? 0, 'tr-TR', 0)} />
+            <Result label="OEE" value={`%${formatSmartNumber((hesap.oee ?? 0) * 100, numberLocale, 1)}`} highlight />
+            <Result label="Kullanılabilirlik" value={`%${formatSmartNumber((hesap.availability ?? 0) * 100, numberLocale, 1)}`} />
+            <Result label="Performans" value={`%${formatSmartNumber((hesap.performance ?? 0) * 100, numberLocale, 1)}`} />
+            <Result label="Kalite" value={`%${formatSmartNumber((hesap.quality ?? 0) * 100, numberLocale, 1)}`} />
+            <Result label="Net çalışma süresi" value={`${formatSmartNumber(hesap.run ?? 0, numberLocale, 0)} dk`} />
+            <Result label="Fire adet" value={formatSmartNumber(hesap.scrap ?? 0, numberLocale, 0)} />
           </div>
         </div>
       )}

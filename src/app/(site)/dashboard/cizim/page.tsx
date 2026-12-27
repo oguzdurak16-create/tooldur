@@ -221,7 +221,7 @@ export default function CizimPage() {
           </Link>
           <div>
             <h1 className="text-lg font-bold text-slate-900">Teknik Çizim Motoru</h1>
-            <p className="text-slate-400 text-xs">SVG tabanlı · Ölçekli · PNG/SVG çıktı · Teknik çizim ön kontrol</p>
+            <p className="text-slate-400 text-xs">SVG tabanlı · Ölçekli · PNG/SVG çıktı</p>
           </div>
         </div>
 

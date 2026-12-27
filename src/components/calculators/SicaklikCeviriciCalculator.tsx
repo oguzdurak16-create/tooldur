@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, Copy, Check, Thermometer, Sparkles, Info } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type BirimKey = 'C' | 'F' | 'K';
 
@@ -42,7 +43,8 @@ const celsiusdanCevir = (celsius: number, birim: BirimKey): number => {
   }
 };
 
-export default function SicaklikCeviriciCalculator() {
+export default function SicaklikCeviriciCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [deger, setDeger] = useState('25');
   const [kaynakBirim, setKaynakBirim] = useState<BirimKey>('C');
   const [hedefBirim, setHedefBirim] = useState<BirimKey>('F');
@@ -61,11 +63,11 @@ export default function SicaklikCeviriciCalculator() {
     const sonucDeger = celsiusdanCevir(celsius, hedefBirim);
 
     setSonuc(
-      sonucDeger.toLocaleString('tr-TR', {
+      sonucDeger.toLocaleString(numberLocale, {
         maximumFractionDigits: 4,
       })
     );
-  }, [deger, hedefBirim, kaynakBirim]);
+  }, [deger, hedefBirim, kaynakBirim, numberLocale]);
 
   useEffect(() => {
     hesapla();
@@ -200,7 +202,7 @@ export default function SicaklikCeviriciCalculator() {
                 }`}
               >
                 <span className="text-2xl font-bold text-[var(--foreground)]">
-                  {formatSmartNumber(item.deger, 'tr-TR', 2)}
+                  {formatSmartNumber(item.deger, numberLocale, 2)}
                 </span>
                 <span className="block text-sm calc-muted mt-1">{item.etiket}</span>
               </div>
@@ -227,10 +229,10 @@ export default function SicaklikCeviriciCalculator() {
                   <td className="py-2 text-[var(--foreground)]">{ref.ad}</td>
                   <td className="text-center py-2 calc-muted">{ref.C}</td>
                   <td className="text-center py-2 calc-muted">
-                    {formatSmartNumber(celsiusdanCevir(ref.C, 'F'), 'tr-TR', 1)}
+                    {formatSmartNumber(celsiusdanCevir(ref.C, 'F'), numberLocale, 1)}
                   </td>
                   <td className="text-center py-2 calc-muted">
-                    {formatSmartNumber(celsiusdanCevir(ref.C, 'K'), 'tr-TR', 2)}
+                    {formatSmartNumber(celsiusdanCevir(ref.C, 'K'), numberLocale, 2)}
                   </td>
                 </tr>
               ))}
@@ -258,19 +260,13 @@ export default function SicaklikCeviriciCalculator() {
           <h3 className="calc-section-title">Sıcaklık dönüşümü hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç sıcaklık değerlerini Celsius, Fahrenheit ve Kelvin birimleri arasında dönüştürür.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>sıcaklık çevirici</strong>, <strong>fahrenheit celsius çevirme</strong>,
-              <strong> kelvin celsius dönüşümü</strong>, <strong>derece çevirici</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

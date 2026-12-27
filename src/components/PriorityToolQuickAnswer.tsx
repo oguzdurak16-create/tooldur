@@ -12,7 +12,7 @@ const quickAnswers: Record<string, QuickAnswer> = {
   'kilavuz-matkap-hesaplama': {
     eyebrow: 'Atölye hızlı tablosu',
     title: 'Metrik diş ve kılavuz matkap için hızlı cevaplar',
-    lead: 'Standart kaba hatvede ön delik çapı için pratik başlangıç değeri nominal çap eksi hatvedir. Nihai seçimde malzeme, diş yüzdesi ve kılavuz üreticisinin verisi kontrol edilmelidir.',
+    lead: 'Standart kaba hatvede ön delik çapı için pratik başlangıç değeri nominal çap eksi hatvedir. Ovalama kılavuzunda bu kural geçmez; delik daha büyüktür.',
     rows: [
       { label: 'M6 × 1,0', value: 'Ø5,0 mm', note: 'Standart kaba hatve' },
       { label: 'M8 × 1,25', value: 'Ø6,8 mm', note: 'M8 diş adımı 1,25 mm' },
@@ -50,7 +50,7 @@ const quickAnswers: Record<string, QuickAnswer> = {
     ],
   },
   'sac-bukum-acinim-hesaplama': {
-    eyebrow: 'Abkant ön kontrolü',
+    eyebrow: 'Abkantta büküm',
     title: 'Açınım hesabında önce bu dört değeri sabitle',
     lead: 'Düz boy hesabı yalnız açıyı değil, gerçek iç radiusu ve atölyede kullandığın büküm karakterini de ister. Seri üretimde en güvenilir K faktörü, deneme parçasından türetilen kendi büküm tablonundur.',
     rows: [
@@ -67,7 +67,7 @@ const quickAnswers: Record<string, QuickAnswer> = {
   'sac-bukum-kesim-hesaplayici': {
     eyebrow: 'V kalıp ve tonaj ön seçimi',
     title: 'Abkant hesabında tek tonaj sonucu yeterli değildir',
-    lead: 'Air bending için V açıklığı, doğal iç radius, minimum flanş ve çizgisel takım yükü birlikte kontrol edilmelidir. Aynı toplam tonaj, farklı büküm boyunda takım açısından bambaşka yük oluşturabilir.',
+    lead: 'V kalıp daraldıkça kuvvet artar, iç radius ve en kısa kenar küçülür. Aynı 40 ton, 2 metrelik parçada kalıbı zorlamaz; 20 cm’lik parçada kırabilir.',
     rows: [
       { label: 'V kalıp başlangıcı', value: 'yaklaşık 6t–12t', note: 'Malzeme ve yöntemle değişir' },
       { label: 'Minimum flanş', value: 'yaklaşık 0,7V', note: 'Kalıp omuzlarına güvenli oturma için' },
@@ -97,7 +97,7 @@ const quickAnswers: Record<string, QuickAnswer> = {
   'demir-agirligi-hesaplama': {
     eyebrow: 'Donatı hızlı tablosu',
     title: 'Donatı ağırlıkları için hızlı cevaplar',
-    lead: 'Nervürlü inşaat demirinde teorik birim ağırlık yaklaşık d² / 162 bağıntısıyla bulunur. Toplam sipariş ve sevkiyat hesabında boy adedi, fire ve proje metrajı ayrıca kontrol edilmelidir.',
+    lead: 'Nervürlü inşaat demirinde teorik birim ağırlık yaklaşık d² / 162 bağıntısıyla bulunur. Siparişi 12 m’lik boylara yuvarlayın.',
     rows: [
       { label: 'Ø8 donatı', value: '0,395 kg/m', note: '12 metre boy yaklaşık 4,74 kg' },
       { label: 'Ø12 donatı', value: '0,888 kg/m', note: '12 metre boy yaklaşık 10,66 kg' },
@@ -126,8 +126,8 @@ const quickAnswers: Record<string, QuickAnswer> = {
   },
   'pompa-guc-hesaplama': {
     eyebrow: 'Pompa motor gücü ön hesabı',
-    title: 'Dalgıç pompa hesabında debi ve basma yüksekliğini birlikte kontrol et',
-    lead: 'Pompa gücü hesabında yalnız motor kW değeri yeterli değildir. Debi, toplam basma yüksekliği, sıvı yoğunluğu, boru kayıpları ve verim birlikte değerlendirilmelidir.',
+    title: 'Dalgıç pompada debi ve basma yüksekliği',
+    lead: 'Pompayı motor gücüyle değil, istenen debide kaç metreye bastığıyla seçin. Metreye kuyudaki su seviyesi, boru kaybı ve depodaki basınç girer.',
     rows: [
       { label: 'Hidrolik güç', value: 'ρ × g × Q × H', note: 'Q m³/s ve H metre alınır' },
       { label: 'Motor gücü', value: 'Ph / η', note: 'Pompa ve motor verimleri hesaba katılır' },

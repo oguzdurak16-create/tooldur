@@ -108,6 +108,7 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
       generateDrawing({
         type: 'kablo_kesit_elektrik',
         result: result.standartKesit,
+        label: formData.iletkenTipi === 'bakir' ? 'Bakır' : 'Alüminyum',
       })
     );
 
@@ -236,8 +237,8 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
           </p>
           <p className="calc-prose mt-2">
             {isEnglish
-              ? 'Use this tool for a quick preliminary selection in residential, workshop and industrial feeders. A qualified electrical professional should verify the final installation.'
-              : 'Bu araç ev, atölye ve sanayi beslemelerinde hızlı ön seçim için uygundur. Nihai uygulama öncesinde yetkili elektrik uzmanı kontrolü gerekir.'}
+              ? 'Voltage drop is not the only criterion: for its installation method, the selected size must also carry more than the line current. The installation itself must be done by a licensed electrician.'
+              : 'Gerilim düşümü tek ölçüt değildir: bulunan kesitin, döşeme şekline göre akım taşıma kapasitesi hat akımından büyük olmalıdır. Tesisatı yetkili elektrikçi yapmalıdır.'}
           </p>
         </div>
 
@@ -301,7 +302,7 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
               <strong>{isEnglish ? 'Note:' : 'Not:'}</strong>{' '}
               {isEnglish
                 ? 'This result is based on voltage drop. Protective-device rating, current-carrying capacity, installation method and ambient temperature must also be evaluated.'
-                : 'Bu hesap gerilim düşümüne göredir. Sigorta, akım taşıma kapasitesi, döşeme tipi ve ortam sıcaklığı ayrıca değerlendirilmelidir.'}
+                : 'Bu hesap gerilim düşümüne göredir. Kesitin sigorta akımını taşıdığını döşeme şekline göre tablodan doğrulayın.'}
             </p>
           </div>
         </div>
@@ -343,7 +344,7 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
           </h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               {isEnglish
@@ -352,22 +353,13 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              {isEnglish ? (
-                <>Common searches: <strong>cable size calculator</strong>, <strong>voltage drop calculation</strong>, <strong>cable selection by current</strong>, <strong>copper cable size</strong>.</>
-              ) : (
-                <>Sık aramalar: <strong>kablo kesiti hesaplama</strong>, <strong>gerilim düşümü hesabı</strong>, <strong>akıma göre kablo seçimi</strong>, <strong>bakır kablo kesiti</strong>.</>
-              )}
-            </p>
-          </div>
         </div>
 
         <div className="calc-panel rounded-xl p-4">
           <p className="calc-prose">
             {isEnglish
               ? 'Results are intended for preliminary selection. The final design must also consider installation method, ambient temperature, grouping factor, short-circuit withstand and applicable standards.'
-              : 'Sonuçlar ön seçim amaçlıdır. Nihai projede kablo döşeme şekli, ortam sıcaklığı, grup faktörü, kısa devre dayanımı ve ilgili standartlar ayrıca dikkate alınmalıdır.'}
+              : 'Aynı borudaki kablolar ve sıcak ortam akım kapasitesini düşürür. Son seçimi yetkili elektrikçi yapmalıdır.'}
           </p>
         </div>
       </section>

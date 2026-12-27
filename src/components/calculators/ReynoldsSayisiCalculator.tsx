@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Droplets, Info, Waves } from 'lucide-react';
 import { formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const akiskanlar = [
   { ad: 'Su (20°C)', rho: 998, mu: 1.002 },
@@ -12,7 +13,8 @@ const akiskanlar = [
   { ad: 'Özel akışkan', rho: 0, mu: 0 },
 ] as const;
 
-export default function ReynoldsSayisiCalculator() {
+export default function ReynoldsSayisiCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [akiskan, setAkiskan] = useState(0);
   const [cap, setCap] = useState('50');
   const [debi, setDebi] = useState('6');
@@ -80,17 +82,17 @@ export default function ReynoldsSayisiCalculator() {
         <div className="calc-box">
           <h3 className="text-cyan-600 dark:text-cyan-400 text-sm font-bold mb-4">Akış Sonuçları</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <Result label="Reynolds sayısı" value={formatSmartNumber(hesap.re, 'tr-TR', 0)} />
+            <Result label="Reynolds sayısı" value={formatSmartNumber(hesap.re, numberLocale, 0)} />
             <Result label="Akış rejimi" value={hesap.regime} />
-            <Result label="Ortalama hız" value={`${formatSmartNumber(hesap.velocity, 'tr-TR', 3)} m/s`} />
-            <Result label="Kesit alanı" value={`${formatSmartNumber(hesap.area * 1e6, 'tr-TR', 1)} mm²`} />
-            <Result label="Kinematik viskozite" value={`${formatSmartNumber(hesap.kinematicCst, 'tr-TR', 3)} cSt`} />
-            <Result label="Yaklaşık sürtünme katsayısı" value={formatSmartNumber(hesap.frictionHint, 'tr-TR', 4)} />
+            <Result label="Ortalama hız" value={`${formatSmartNumber(hesap.velocity, numberLocale, 3)} m/s`} />
+            <Result label="Kesit alanı" value={`${formatSmartNumber(hesap.area * 1e6, numberLocale, 1)} mm²`} />
+            <Result label="Kinematik viskozite" value={`${formatSmartNumber(hesap.kinematicCst, numberLocale, 3)} cSt`} />
+            <Result label="Yaklaşık sürtünme katsayısı" value={formatSmartNumber(hesap.frictionHint, numberLocale, 4)} />
           </div>
 
           <div className="mt-5 calc-panel rounded-xl p-4">
             <p className="font-mono text-xs calc-muted">
-              Re = ρ·v·D / μ = {formatSmartNumber(hesap.density, 'tr-TR', 1)} × {formatSmartNumber(hesap.velocity, 'tr-TR', 3)} × {formatSmartNumber(hesap.D, 'tr-TR', 3)} / {formatSmartNumber(hesap.dynamicMuMpas / 1000, 'tr-TR', 6)}
+              Re = ρ·v·D / μ = {formatSmartNumber(hesap.density, numberLocale, 1)} × {formatSmartNumber(hesap.velocity, numberLocale, 3)} × {formatSmartNumber(hesap.D, numberLocale, 3)} / {formatSmartNumber(hesap.dynamicMuMpas / 1000, numberLocale, 6)}
             </p>
           </div>
         </div>

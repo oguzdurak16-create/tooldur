@@ -6,6 +6,7 @@ import { Calculator, Info, Cog, Download, Sparkles } from 'lucide-react';
 import { generateDrawing } from '@/lib/drawingEngine';
 import { sanitizeSvgContent } from '@/lib/security';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type HesaplamaTipi = 'cap' | 'tork' | 'gerilme';
 
@@ -27,7 +28,8 @@ const malzemeler: Record<string, { ad: string; akma: number }> = {
   aluminyum: { ad: 'Al 6061-T6', akma: 240 },
 };
 
-export default function MilMukavemetCalculator() {
+export default function MilMukavemetCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [hesaplamaTipi, setHesaplamaTipi] = useState<HesaplamaTipi>('cap');
   const [formData, setFormData] = useState({
     tork: '',
@@ -66,16 +68,16 @@ export default function MilMukavemetCalculator() {
         if (Number.isNaN(T) || T <= 0) return;
         sonucDeger = Math.pow((16 * T * 1000) / (Math.PI * tauIzin), 1 / 3);
         birim = 'mm';
-        formul = `d = ∛(16T / πτ) = ∛(16 × ${T} × 1000 / π × ${formatSmartNumber(tauIzin, 'tr-TR', 1)})`;
-        aciklama = `Min. mil çapı: ${formatSmartNumber(sonucDeger, 'tr-TR', 2)} mm (Güvenlik: ${n})`;
+        formul = `d = ∛(16T / πτ) = ∛(16 × ${T} × 1000 / π × ${formatSmartNumber(tauIzin, numberLocale, 1)})`;
+        aciklama = `Min. mil çapı: ${formatSmartNumber(sonucDeger, numberLocale, 2)} mm (Güvenlik: ${n})`;
         break;
 
       case 'tork':
         if (Number.isNaN(d) || d <= 0) return;
         sonucDeger = (Math.PI * Math.pow(d, 3) * tauIzin) / (16 * 1000);
         birim = 'Nm';
-        formul = `T = (πd³τ) / 16 = (π × ${d}³ × ${formatSmartNumber(tauIzin, 'tr-TR', 1)}) / 16000`;
-        aciklama = `Max. taşıyabileceği tork: ${formatSmartNumber(sonucDeger, 'tr-TR', 2)} Nm`;
+        formul = `T = (πd³τ) / 16 = (π × ${d}³ × ${formatSmartNumber(tauIzin, numberLocale, 1)}) / 16000`;
+        aciklama = `Max. taşıyabileceği tork: ${formatSmartNumber(sonucDeger, numberLocale, 2)} Nm`;
         break;
 
       case 'gerilme':
@@ -83,7 +85,7 @@ export default function MilMukavemetCalculator() {
         sonucDeger = (16 * T * 1000) / (Math.PI * Math.pow(d, 3));
         birim = 'MPa';
         formul = `τ = 16T / (πd³) = 16 × ${T} × 1000 / (π × ${d}³)`;
-        aciklama = `Kayma gerilmesi: ${formatSmartNumber(sonucDeger, 'tr-TR', 2)} MPa`;
+        aciklama = `Kayma gerilmesi: ${formatSmartNumber(sonucDeger, numberLocale, 2)} MPa`;
         break;
 
       default:
@@ -94,12 +96,10 @@ export default function MilMukavemetCalculator() {
 
     const tauIzin2 = (0.577 * malzeme.akma) / n;
     const capForDraw = hesaplamaTipi === 'cap' ? sonucDeger : d || sonucDeger;
-    const tauForDraw = hesaplamaTipi === 'gerilme' ? sonucDeger : 0;
 
     setSvgContent(
       generateDrawing({
         type: 'tork_diyagram',
-        result: tauForDraw,
         result2: tauIzin2,
         width: capForDraw,
         load: hesaplamaTipi === 'tork' ? sonucDeger : T || 0,
@@ -203,7 +203,7 @@ export default function MilMukavemetCalculator() {
             İzin verilen kayma gerilmesi, yaklaşık olarak τ<sub>izin</sub> = 0.577 × σ<sub>y</sub> / n bağıntısıyla alınır.
           </p>
           <p className="calc-prose mt-2">
-            Bu araç dolu dairesel miller için torsiyon altında hızlı ön kontrol sağlar. Nihai tasarımda yorulma, çentik etkisi, kama kanalı ve birleşik yüklemeler ayrıca değerlendirilmelidir.
+            Hesap yalnız burulan, düz ve dolu mil içindir. Kasnak veya dişli mili eğiyorsa ya da kama kanalı varsa daha büyük çap gerekir.
           </p>
         </div>
 
@@ -228,7 +228,7 @@ export default function MilMukavemetCalculator() {
 
           <div className="calc-result rounded-xl p-6 text-center">
             <span className="text-4xl font-bold text-slate-700 dark:text-slate-300">
-              {formatSmartNumber(sonuc.deger, 'tr-TR', 2)}
+              {formatSmartNumber(sonuc.deger, numberLocale, 2)}
             </span>
             <span className="text-xl calc-muted ml-2">{sonuc.birim}</span>
             <p className="text-[var(--foreground)] mt-2">{sonuc.aciklama}</p>
@@ -253,7 +253,7 @@ export default function MilMukavemetCalculator() {
               >
                 <span className="text-sm">İzin Verilen τ</span>
                 <span className="font-bold block">
-                  {formatSmartNumber(izinVerilenTau, 'tr-TR', 1)} MPa
+                  {formatSmartNumber(izinVerilenTau, numberLocale, 1)} MPa
                 </span>
               </div>
 
@@ -323,19 +323,13 @@ export default function MilMukavemetCalculator() {
           <h3 className="calc-section-title">Mil mukavemeti hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç, dolu dairesel milin burulma altında minimum çapını, taşıyabileceği torku veya oluşan kayma gerilmesini hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>mil çapı hesaplama</strong>, <strong>torsiyon gerilmesi</strong>,
-              <strong> mil mukavemeti</strong>, <strong>şaft tork hesabı</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

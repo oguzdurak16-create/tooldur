@@ -49,7 +49,7 @@ export default async function MgStoryPage({ params }: Props) {
     headline: story.title,
     description: story.summary,
     datePublished: MG_SITE_PUBLISHED_AT,
-    dateModified: MG_SITE_PUBLISHED_AT,
+    dateModified: story.updatedAt ?? MG_SITE_PUBLISHED_AT,
     mainEntityOfPage: storyUrl,
     url: storyUrl,
     image: BASE + story.image,
@@ -86,6 +86,12 @@ export default async function MgStoryPage({ params }: Props) {
               <h2>Özetle</h2>
               <ul>{story.takeaways.map((point) => <li key={point}>{point}</li>)}</ul>
             </section>
+            {story.references && (
+              <section className={styles.articleSection}>
+                <h2>Kaynaklar</h2>
+                <ul>{story.references.map((reference) => <li key={reference}>{reference}</li>)}</ul>
+              </section>
+            )}
             <div className={styles.caution}><strong>Mühendislik notu:</strong> {story.caution}</div>
             <p className={styles.adaptationNote}>Bu anlatım, Mühendis Gözüyle kanalında ele alınan konu temel alınarak Tooldur için genişletilmiştir. Görsel özgün gönderiden alınmıştır.</p>
             <a href={story.sourcePostUrl} target="_blank" rel="noopener noreferrer" className={styles.originalLink}>Orijinal Facebook gönderisini görüntüle <ExternalLink size={16} /></a>

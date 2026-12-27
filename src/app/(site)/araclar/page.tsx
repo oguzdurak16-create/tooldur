@@ -3,6 +3,7 @@ import AllToolsClient from '@/components/AllToolsClient';
 import { categories, tools } from '@/data/tools';
 import { getIndexableCategories, getIndexableTools } from '@/lib/seoFocus';
 import { rankTools } from '@/lib/toolDiscovery';
+import { languageAlternates } from '@/lib/siteLanguage';
 
 const title = 'Mühendislik ve İmalat Hesaplama Araçları';
 const description =
@@ -11,7 +12,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: '/araclar' },
+  alternates: { canonical: '/araclar', languages: languageAlternates('tools') },
   keywords: [
     'mühendislik hesaplama araçları',
     'online hesaplama',

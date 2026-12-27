@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Calculator, Info, Gauge, Sparkles } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type HesaplamaTipi = 'hiz' | 'mesafe' | 'zaman';
 
@@ -12,7 +13,8 @@ type Sonuc = {
   formul: string;
 };
 
-export default function HizHesaplamaCalculator() {
+export default function HizHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [hesaplamaTipi, setHesaplamaTipi] = useState<HesaplamaTipi>('hiz');
   const [formData, setFormData] = useState({
     hiz: '',
@@ -247,7 +249,7 @@ export default function HizHesaplamaCalculator() {
 
           <div className="calc-result rounded-2xl p-6 text-center">
             <span className="text-4xl font-bold text-cyan-600 dark:text-cyan-400">
-              {formatSmartNumber(sonuc.deger, 'tr-TR', 4)}
+              {formatSmartNumber(sonuc.deger, numberLocale, 4)}
             </span>
             <span className="text-xl calc-muted ml-2">{sonuc.birim}</span>
             <p className="calc-muted mt-2 text-sm">{sonuc.formul}</p>
@@ -255,18 +257,18 @@ export default function HizHesaplamaCalculator() {
 
           {hesaplamaTipi === 'hiz' && (
             <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2">
-              <MiniCard label="km/h" value={formatSmartNumber(sonuc.deger * 3.6, 'tr-TR', 2)} />
-              <MiniCard label="mph" value={formatSmartNumber(sonuc.deger * 2.237, 'tr-TR', 2)} />
-              <MiniCard label="knot" value={formatSmartNumber(sonuc.deger * 1.944, 'tr-TR', 2)} />
-              <MiniCard label="ft/s" value={formatSmartNumber(sonuc.deger * 3.281, 'tr-TR', 2)} />
+              <MiniCard label="km/h" value={formatSmartNumber(sonuc.deger * 3.6, numberLocale, 2)} />
+              <MiniCard label="mph" value={formatSmartNumber(sonuc.deger * 2.237, numberLocale, 2)} />
+              <MiniCard label="knot" value={formatSmartNumber(sonuc.deger * 1.944, numberLocale, 2)} />
+              <MiniCard label="ft/s" value={formatSmartNumber(sonuc.deger * 3.281, numberLocale, 2)} />
             </div>
           )}
 
           {hesaplamaTipi === 'zaman' && (
             <div className="mt-4 grid grid-cols-3 gap-2">
-              <MiniCard label="saniye" value={formatSmartNumber(sonuc.deger, 'tr-TR', 1)} />
-              <MiniCard label="dakika" value={formatSmartNumber(sonuc.deger / 60, 'tr-TR', 2)} />
-              <MiniCard label="saat" value={formatSmartNumber(sonuc.deger / 3600, 'tr-TR', 3)} />
+              <MiniCard label="saniye" value={formatSmartNumber(sonuc.deger, numberLocale, 1)} />
+              <MiniCard label="dakika" value={formatSmartNumber(sonuc.deger / 60, numberLocale, 2)} />
+              <MiniCard label="saat" value={formatSmartNumber(sonuc.deger / 3600, numberLocale, 3)} />
             </div>
           )}
         </div>
@@ -297,19 +299,13 @@ export default function HizHesaplamaCalculator() {
           <h3 className="calc-section-title">Hız hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç hız, mesafe ve zaman arasındaki temel fiziksel ilişkiyi kullanarak eksik değeri hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>hız hesaplama</strong>, <strong>mesafe zaman hesaplama</strong>,
-              <strong> km saat m/s dönüşümü</strong>, <strong>yol süre hesabı</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

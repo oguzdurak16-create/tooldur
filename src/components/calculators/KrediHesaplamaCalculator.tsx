@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { CreditCard, Sparkles, Info } from 'lucide-react';
 import { parseLocalizedNumber, parseGroupedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type PlanRow = {
   ay: number;
@@ -12,7 +13,8 @@ type PlanRow = {
   kalan: number;
 };
 
-export default function KrediHesaplamaCalculator() {
+export default function KrediHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [tutar, setTutar] = useState('');
   const [vade, setVade] = useState('12');
   const [faiz, setFaiz] = useState('3.5');
@@ -140,28 +142,28 @@ export default function KrediHesaplamaCalculator() {
               <div className="calc-result rounded-xl p-4 flex justify-between items-center">
                 <span className="calc-muted text-sm">Aylık Taksit</span>
                 <span className="font-bold text-2xl text-emerald-600 dark:text-emerald-400">
-                  {formatSmartNumber(hesap.taksit, 'tr-TR', 2)} ₺
+                  {formatSmartNumber(hesap.taksit, numberLocale, 2)} ₺
                 </span>
               </div>
 
               <div className="calc-soft rounded-xl p-4 flex justify-between items-center">
                 <span className="calc-muted text-sm">Toplam Ödeme</span>
                 <span className="font-bold text-[var(--foreground)]">
-                  {formatSmartNumber(hesap.toplamOdeme, 'tr-TR', 2)} ₺
+                  {formatSmartNumber(hesap.toplamOdeme, numberLocale, 2)} ₺
                 </span>
               </div>
 
               <div className="calc-soft rounded-xl p-4 flex justify-between items-center">
                 <span className="calc-muted text-sm">Toplam Faiz</span>
                 <span className="font-bold text-amber-600 dark:text-amber-400">
-                  {formatSmartNumber(hesap.toplamFaiz, 'tr-TR', 2)} ₺
+                  {formatSmartNumber(hesap.toplamFaiz, numberLocale, 2)} ₺
                 </span>
               </div>
 
               <div className="calc-soft rounded-xl p-4 flex justify-between items-center">
                 <span className="calc-muted text-sm">Yıllık Faiz Oranı</span>
                 <span className="font-bold text-[var(--foreground)]">
-                  %{formatSmartNumber(hesap.yillikBasitFaiz, 'tr-TR', 2)}
+                  %{formatSmartNumber(hesap.yillikBasitFaiz, numberLocale, 2)}
                 </span>
               </div>
             </div>
@@ -205,16 +207,16 @@ export default function KrediHesaplamaCalculator() {
                       <tr key={row.ay} className="border-b border-[var(--border)]">
                         <td className="py-3 px-3 font-mono text-[var(--foreground)]">{row.ay}</td>
                         <td className="py-3 px-3 font-mono text-[var(--foreground)]">
-                          {formatSmartNumber(row.taksit, 'tr-TR', 2)} ₺
+                          {formatSmartNumber(row.taksit, numberLocale, 2)} ₺
                         </td>
                         <td className="py-3 px-3 font-mono text-emerald-600 dark:text-emerald-400">
-                          {formatSmartNumber(row.anapara, 'tr-TR', 2)} ₺
+                          {formatSmartNumber(row.anapara, numberLocale, 2)} ₺
                         </td>
                         <td className="py-3 px-3 font-mono text-amber-600 dark:text-amber-400">
-                          {formatSmartNumber(row.faizTutar, 'tr-TR', 2)} ₺
+                          {formatSmartNumber(row.faizTutar, numberLocale, 2)} ₺
                         </td>
                         <td className="py-3 px-3 font-mono calc-muted">
-                          {formatSmartNumber(row.kalan, 'tr-TR', 2)} ₺
+                          {formatSmartNumber(row.kalan, numberLocale, 2)} ₺
                         </td>
                       </tr>
                     );
@@ -241,19 +243,13 @@ export default function KrediHesaplamaCalculator() {
           <h3 className="calc-section-title">Kredi hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç, kredi tutarı ve aylık faiz oranını kullanarak aylık taksiti ve toplam geri ödeme tutarını hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>kredi hesaplama</strong>, <strong>aylık taksit hesaplama</strong>,
-              <strong> ihtiyaç kredisi hesaplama</strong>, <strong>toplam geri ödeme</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

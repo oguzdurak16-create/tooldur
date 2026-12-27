@@ -1,10 +1,8 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
-
-const MEASUREMENT_ID = 'G-J5SC4H2SQE'
-const SCRIPT_ID = 'tooldur-gtag-script'
+import { getAnalyticsConsent, subscribeAnalyticsConsent } from '@/lib/googleTags'
 
 const SENSITIVE_QUERY_KEYS = new Set([
   'access_token',
@@ -15,37 +13,6 @@ const SENSITIVE_QUERY_KEYS = new Set([
   'provider_token',
   'provider_refresh_token',
 ])
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[]
-    gtag?: (...args: unknown[]) => void
-  }
-}
-
-function ensureAnalytics() {
-  window.dataLayer = window.dataLayer || []
-  window.gtag = window.gtag || function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args)
-  }
-
-  if (!document.getElementById(SCRIPT_ID)) {
-    const script = document.createElement('script')
-    script.id = SCRIPT_ID
-    script.async = true
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`
-    document.head.appendChild(script)
-  }
-
-  // consent-default.js runs in <head> before this client component and keeps
-  // analytics/ad storage denied until the visitor explicitly grants consent.
-  // Loading gtag here still allows Consent Mode cookieless measurement pings.
-  window.gtag('js', new Date())
-  window.gtag('config', MEASUREMENT_ID, {
-    send_page_view: false,
-    anonymize_ip: true,
-  })
-}
 
 function getSafeAnalyticsUrl() {
   const url = new URL(window.location.href)
@@ -73,6 +40,7 @@ function getSafeAnalyticsUrl() {
 }
 
 function sendPageView() {
+  if (!getAnalyticsConsent()) return
   const safeUrl = getSafeAnalyticsUrl()
 
   window.gtag?.('event', 'page_view', {
@@ -82,19 +50,16 @@ function sendPageView() {
   })
 }
 
+/** Sends one page_view per route, and only while analytics consent is given. */
 export default function GoogleAnalytics() {
   const pathname = usePathname()
-  const initialized = useRef(false)
+  const allowed = useSyncExternalStore(subscribeAnalyticsConsent, getAnalyticsConsent, () => false)
 
   useEffect(() => {
-    if (!initialized.current) {
-      ensureAnalytics()
-      initialized.current = true
-    }
-
+    if (!allowed) return
     const timer = window.setTimeout(sendPageView, 250)
     return () => window.clearTimeout(timer)
-  }, [pathname])
+  }, [allowed, pathname])
 
   return null
 }

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { CircleDot, Info } from 'lucide-react';
 import { formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type Mode = 'thickness' | 'pressure';
 
@@ -21,7 +22,8 @@ const MATERIALS: Record<string, Material> = {
 const DN: Record<number, number> = { 15: 21.3, 20: 26.9, 25: 33.7, 32: 42.4, 40: 48.3, 50: 60.3, 65: 76.1, 80: 88.9, 100: 114.3, 125: 139.7, 150: 168.3, 200: 219.1, 250: 273, 300: 323.9 };
 const STANDARD_THICKNESSES = [1.5, 2, 2.3, 2.6, 2.9, 3.2, 3.6, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 8.8, 10, 11, 12.5, 14.2, 16];
 
-export default function BoruHesaplamaCalculator() {
+export default function BoruHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [mode, setMode] = useState<Mode>('thickness');
   const [outsideDiameter, setOutsideDiameter] = useState('114.3');
   const [existingThickness, setExistingThickness] = useState('6.3');
@@ -113,14 +115,14 @@ export default function BoruHesaplamaCalculator() {
         <div className="calc-box">
           <h3 className="text-sky-600 dark:text-sky-400 text-sm font-bold mb-4">Boru Ön Hesap Sonuçları</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <Card label="Hesaplanan yapısal et" value={`${formatSmartNumber(result.structuralRequired, 'tr-TR', 2)} mm`} />
-            <Card label="Korozyon dahil gerekli et" value={`${formatSmartNumber(result.nominalRequired, 'tr-TR', 2)} mm`} />
-            <Card label="Önerilen / kullanılan et" value={`${formatSmartNumber(result.usedThickness, 'tr-TR', 2)} mm`} highlight />
-            <Card label="Yaklaşık izin verilen basınç" value={`${formatSmartNumber(result.allowablePressureBar, 'tr-TR', 1)} bar`} />
-            <Card label="İç çap" value={`${formatSmartNumber(result.innerDiameter, 'tr-TR', 2)} mm`} />
-            <Card label="Yaklaşık ağırlık" value={`${formatSmartNumber(result.weightPerMeter, 'tr-TR', 3)} kg/m`} />
+            <Card label="Hesaplanan yapısal et" value={`${formatSmartNumber(result.structuralRequired, numberLocale, 2)} mm`} />
+            <Card label="Korozyon dahil gerekli et" value={`${formatSmartNumber(result.nominalRequired, numberLocale, 2)} mm`} />
+            <Card label="Önerilen / kullanılan et" value={`${formatSmartNumber(result.usedThickness, numberLocale, 2)} mm`} highlight />
+            <Card label="Yaklaşık izin verilen basınç" value={`${formatSmartNumber(result.allowablePressureBar, numberLocale, 1)} bar`} />
+            <Card label="İç çap" value={`${formatSmartNumber(result.innerDiameter, numberLocale, 2)} mm`} />
+            <Card label="Yaklaşık ağırlık" value={`${formatSmartNumber(result.weightPerMeter, numberLocale, 3)} kg/m`} />
             <Card label="Durum" value={result.status} />
-            <Card label="Hesapta kullanılan gerilme" value={`${formatSmartNumber(result.allowableStress, 'tr-TR', 1)} MPa`} />
+            <Card label="Hesapta kullanılan gerilme" value={`${formatSmartNumber(result.allowableStress, numberLocale, 1)} MPa`} />
           </div>
         </div>
       )}

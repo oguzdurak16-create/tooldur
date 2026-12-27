@@ -58,6 +58,9 @@ const pageKeyByRoute: Partial<Record<RouteKey, LocalizedPageKey>> = {
   cookies: 'cookies',
 };
 
+// Yalnız kısa özet içeren İngilizce sayfalar: ziyaretçiye açık, arama dizinine kapalı.
+const SUMMARY_ROUTES: ReadonlySet<RouteKey> = new Set<RouteKey>(['roadmap', 'support', 'release-notes']);
+
 function resolveSlug(slug?: string[]): { route: RouteKey; itemSlug?: string } | null {
   const parts = slug || [];
   if (parts.length === 0) return { route: 'home' };
@@ -110,7 +113,7 @@ export async function localizedRouteMetadata({ params }: { params: Promise<PageP
   const locale = resolvedParams.locale as Locale;
   const copy = getCopy(locale);
   const route = resolved.route;
-  const robots: Metadata['robots'] = locale === 'en' && route !== 'project-management'
+  const robots: Metadata['robots'] = locale === 'en' && route !== 'project-management' && !SUMMARY_ROUTES.has(route)
     ? { index: true, follow: true }
     : { index: false, follow: true };
 
@@ -172,7 +175,7 @@ export async function localizedRouteMetadata({ params }: { params: Promise<PageP
     description: page.description,
     alternates: {
       canonical: absoluteLocalizedUrl(locale, route),
-      languages: languageAlternates(route),
+      ...(SUMMARY_ROUTES.has(route) ? {} : { languages: languageAlternates(route) }),
     },
     ...socialMetadata(locale, page.title, page.description, absoluteLocalizedUrl(locale, route)),
   };
