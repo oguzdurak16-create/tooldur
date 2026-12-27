@@ -8,11 +8,13 @@ import ToleranceGuide from '@/components/ToleranceGuide';
 import CalculatorClientLoader from '@/components/CalculatorClientLoader';
 import { tools, getToolBySlug, getCategoryById } from '@/data/tools';
 import { getToleranceGuide } from '@/data/toleranceGuides';
+import { getToolGuide } from '@/data/toolGuides';
 import { blogPosts } from '@/data/blogPosts';
 import { getRelatedBlogPosts, getToolSeoContent } from '@/lib/toolSeoContent';
 import { getContextualRelatedTools, getPriorityToolMeta } from '@/lib/priorityToolSeo';
 import { getToolVisual } from '@/lib/visualAssets';
 import PriorityToolQuickAnswer from '@/components/PriorityToolQuickAnswer';
+import ToolGuideSections from '@/components/ToolGuideSections';
 import ToolEngagementBar from '@/components/ToolEngagementBar';
 import CalculationWorkbench from '@/components/CalculationWorkbench';
 import { languageAlternates } from '@/lib/siteLanguage';
@@ -33,25 +35,6 @@ const colorMap: Record<string, { accent: string; bg: string; soft: string }> = {
   purple: { accent: '#c4b5fd', bg: 'rgba(196,181,253,0.10)', soft: 'rgba(196,181,253,0.06)' },
 };
 
-function buildKeywords(toolName: string, categoryName?: string) {
-  const base = [
-    toolName,
-    `${toolName} hesaplama`,
-    `${toolName} hesaplayıcı`,
-    `${toolName} online`,
-    `${toolName} ücretsiz`,
-    'hesaplama aracı',
-    'online hesaplama',
-    'ücretsiz hesaplama',
-  ];
-
-  if (categoryName) {
-    base.push(categoryName, `${categoryName} araçları`, `${categoryName} hesaplama`);
-  }
-
-  return Array.from(new Set(base.filter(Boolean)));
-}
-
 export function generateStaticParams() {
   return tools.filter(isIndexableTool).map((tool) => ({ slug: tool.slug }));
 }
@@ -68,8 +51,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const category = getCategoryById(tool.category);
-  const toleranceGuide = getToleranceGuide(slug);
   const priorityMeta = getPriorityToolMeta(tool.slug);
   const title = priorityMeta?.title || `${tool.name} – Ücretsiz Online Hesaplama`;
   const description = priorityMeta?.description || tool.description || `${tool.name} ile hızlı, ücretsiz ve online hesaplama yapın.`;
@@ -79,13 +60,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    keywords: Array.from(new Set([
-      ...buildKeywords(tool.name, category?.name),
-      ...(tool.keywords || []),
-      ...(tool.tags || []),
-      ...(priorityMeta?.keywords || []),
-      ...(toleranceGuide ? ['tolerans', 'geçme toleransı', 'imalat toleransı', 'teknik resim toleransı'] : []),
-    ])),
     openGraph: {
       title,
       description,
@@ -99,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     alternates: {
       canonical: tool.slug === 'proje-yonetimi' ? '/proje-yonetimi' : `/arac/${tool.slug}`,
-      ...(tool.slug.startsWith('burc-') ? { languages: languageAlternates('tool', tool.slug) } : {}),
+      ...(indexable ? { languages: languageAlternates('tool', tool.slug) } : {}),
     },
   };
 }
@@ -116,6 +90,7 @@ export default async function ToolPage({ params }: Props) {
   const colors = colorMap[(category as any)?.color || 'yellow'] || colorMap.yellow;
   const toleranceGuide = getToleranceGuide(slug);
   const seoContent = getToolSeoContent(tool, category?.name);
+  const guide = getToolGuide(slug);
   const relatedPosts = getRelatedBlogPosts(tool, blogPosts, 3);
   const visual = getToolVisual(tool.category, tool.slug);
 
@@ -149,17 +124,6 @@ export default async function ToolPage({ params }: Props) {
           '@type': 'Question',
           name: item.question,
           acceptedAnswer: { '@type': 'Answer', text: item.answer },
-        })),
-      },
-      {
-        '@type': 'HowTo',
-        name: `${tool.name} nasıl kullanılır?`,
-        description: `${tool.name} aracını kullanarak hızlı ön hesap yapma adımları.`,
-        step: seoContent.howTo.map((step, index) => ({
-          '@type': 'HowToStep',
-          position: index + 1,
-          name: step.name,
-          text: step.text,
         })),
       },
     ],
@@ -229,6 +193,7 @@ export default async function ToolPage({ params }: Props) {
                 {section.list && <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul>}
               </section>
             ))}
+            {guide && <ToolGuideSections guide={guide.tr} sources={guide.sources} locale="tr" />}
           </article>
 
           <aside className={styles.side}>

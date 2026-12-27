@@ -6,6 +6,7 @@ import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { useCalculationHistory } from '@/hooks/useCalculationHistory';
 import { Activity, RotateCw, Gauge, Info, Sparkles } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type Sonuc = {
   f_Hz: number;
@@ -17,7 +18,8 @@ type Sonuc = {
   n: number;
 };
 
-export default function FrekansDevirCalculator() {
+export default function FrekansDevirCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const { saveCalculation } = useCalculationHistory();
 
   const [val, setVal] = useState('1450');
@@ -157,12 +159,12 @@ export default function FrekansDevirCalculator() {
           {sonuc ? (
             <div className="space-y-3">
               {[
-                { l: 'Frekans f', v: `${formatSmartNumber(sonuc.f_Hz, 'tr-TR', 3)} Hz`, accent: false },
-                { l: 'Açısal hız ω', v: `${formatSmartNumber(sonuc.omega, 'tr-TR', 3)} rad/s`, accent: false },
-                { l: 'Çevre hızı v', v: `${formatSmartNumber(sonuc.v_ms, 'tr-TR', 3)} m/s`, accent: true },
-                { l: 'Çevre hızı v', v: `${formatSmartNumber(sonuc.v_kmh, 'tr-TR', 2)} km/h`, accent: false },
-                { l: 'Periyot T', v: `${formatSmartNumber(sonuc.T_rev, 'tr-TR', 2)} ms/dev`, accent: false },
-                { l: 'Senkron devir n₀', v: `${formatSmartNumber(sonuc.n_sync, 'tr-TR', 0)} rpm`, accent: true },
+                { l: 'Frekans f', v: `${formatSmartNumber(sonuc.f_Hz, numberLocale, 3)} Hz`, accent: false },
+                { l: 'Açısal hız ω', v: `${formatSmartNumber(sonuc.omega, numberLocale, 3)} rad/s`, accent: false },
+                { l: 'Çevre hızı v', v: `${formatSmartNumber(sonuc.v_ms, numberLocale, 3)} m/s`, accent: true },
+                { l: 'Çevre hızı v', v: `${formatSmartNumber(sonuc.v_kmh, numberLocale, 2)} km/h`, accent: false },
+                { l: 'Periyot T', v: `${formatSmartNumber(sonuc.T_rev, numberLocale, 2)} ms/dev`, accent: false },
+                { l: 'Senkron devir n₀', v: `${formatSmartNumber(sonuc.n_sync, numberLocale, 0)} rpm`, accent: true },
               ].map((r, i) => (
                 <div
                   key={i}
@@ -203,7 +205,7 @@ export default function FrekansDevirCalculator() {
           <h3 className="calc-section-title">Devir ve frekans hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç, dönme hareketinde devir sayısından frekans, açısal hız ve çevre hızını hesaplar.
@@ -211,12 +213,6 @@ export default function FrekansDevirCalculator() {
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>rpm hz dönüşümü</strong>, <strong>devir frekans hesabı</strong>,
-              <strong> açısal hız hesaplama</strong>, <strong>senkron motor devri</strong>.
-            </p>
-          </div>
         </div>
 
         <div className="calc-panel rounded-xl p-4">

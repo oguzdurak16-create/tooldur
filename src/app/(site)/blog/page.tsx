@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, Clock, Wrench } from 'lucide-react';
 import { blogPosts } from '@/data/blogPosts';
 import { getBlogVisual, siteVisuals } from '@/lib/visualAssets';
+import { languageAlternates } from '@/lib/siteLanguage';
 
 export const metadata: Metadata = {
   title: 'Mühendislik Blogu – Makine Tasarımı ve Teknik Resim',
   description:
     'Makine tasarımı, mil delik toleransı, kama kanalı, kılavuz matkap çapı ve teknik resim konularında pratik mühendislik blog yazıları.',
-  alternates: { canonical: 'https://www.tooldur.com/blog' },
+  alternates: { canonical: 'https://www.tooldur.com/blog', languages: languageAlternates('blog') },
   openGraph: {
     title: 'Tooldur Blog - Mühendislik Rehberleri',
     description: 'Makine tasarımı, tolerans, teknik resim ve TooldurCAD odaklı pratik mühendislik içerikleri.',

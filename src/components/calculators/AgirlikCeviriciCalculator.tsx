@@ -1,5 +1,6 @@
 'use client';
 
+import type { Locale } from '@/lib/siteLanguage';
 import { useMemo, useState } from 'react';
 import { ArrowLeftRight, Copy, Check, RotateCcw, Scale, Sparkles } from 'lucide-react';
 import { copyTextSafe, formatCompactNumber, formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
@@ -30,7 +31,8 @@ const populerDonusumler: Array<{ value: string; from: BirimKey; to: BirimKey; la
   { value: '1', from: 'ct', to: 'g', label: '1 karat → g' },
 ];
 
-export default function AgirlikCeviriciCalculator() {
+export default function AgirlikCeviriciCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [deger, setDeger] = useState('1');
   const [kaynakBirim, setKaynakBirim] = useState<BirimKey>('kg');
   const [hedefBirim, setHedefBirim] = useState<BirimKey>('lb');
@@ -42,8 +44,8 @@ export default function AgirlikCeviriciCalculator() {
 
     const kgye = sayi * birimler[kaynakBirim].carpan;
     const sonucDeger = kgye / birimler[hedefBirim].carpan;
-    return formatSmartNumber(sonucDeger);
-  }, [deger, kaynakBirim, hedefBirim]);
+    return formatSmartNumber(sonucDeger, numberLocale);
+  }, [deger, kaynakBirim, hedefBirim, numberLocale]);
 
   const quickResults = useMemo(() => {
     const sayi = parseLocalizedNumber(deger);
@@ -58,10 +60,10 @@ export default function AgirlikCeviriciCalculator() {
         return {
           key,
           ad: val.ad,
-          deger: formatCompactNumber(cevrilmis),
+          deger: formatCompactNumber(cevrilmis, numberLocale),
         };
       });
-  }, [deger, kaynakBirim]);
+  }, [deger, kaynakBirim, numberLocale]);
 
   const birimleriDegistir = () => {
     setKaynakBirim(hedefBirim);
@@ -246,16 +248,10 @@ export default function AgirlikCeviriciCalculator() {
           <h3 className="calc-section-title">Ağırlık çevirici nasıl kullanılır?</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Önce değeri girin, sonra kaynak ve hedef birimi seçin. Virgül veya nokta kullanabilirsiniz.
-            </p>
-          </div>
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              En sık aranan sorgular: <strong>kg lb çevirici</strong>, <strong>gram ons çevirme</strong>,
-              <strong> ton kilogram dönüşümü</strong>.
             </p>
           </div>
         </div>

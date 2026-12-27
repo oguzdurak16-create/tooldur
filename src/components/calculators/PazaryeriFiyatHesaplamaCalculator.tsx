@@ -498,19 +498,13 @@ export default function PazaryeriFiyatHesaplamaCalculator() {
           <h3 className="calc-section-title">Pazaryeri fiyatlandırması hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu tool, ürünün satış fiyatını maliyet, hedef kâr, pazaryeri kesintileri ve vergi etkisini birlikte düşünerek hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>pazaryeri fiyat hesaplama</strong>, <strong>ürün satış fiyatı belirleme</strong>,
-              <strong> trendyol komisyonlu fiyat</strong>, <strong>hepsiburada satış fiyatı hesabı</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

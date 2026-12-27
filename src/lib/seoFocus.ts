@@ -28,6 +28,13 @@ export function isIndexableCategory(category: Pick<Category, 'id'>): boolean {
   return !NON_INDEXABLE_CATEGORY_IDS.has(category.id);
 }
 
+/** Tek araçlı kategoriler gezinmede kalır; araç sayfasını tekrarladıkları için dizine açılmaz. */
+export const SINGLE_TOOL_CATEGORY_IDS = new Set<string>(['kimya', 'yazilim']);
+
+export function isSearchCategory(category: Pick<Category, 'id'>): boolean {
+  return isIndexableCategory(category) && !SINGLE_TOOL_CATEGORY_IDS.has(category.id);
+}
+
 export function getIndexableTools<T extends Pick<Tool, 'slug' | 'category'>>(items: T[]): T[] {
   return items.filter(isIndexableTool);
 }

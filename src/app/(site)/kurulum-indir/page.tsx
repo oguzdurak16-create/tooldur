@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import { TOOLDUR_CAD } from '@/data/tooldurCad';
 import DownloadSetupClient from './DownloadSetupClient';
+import { languageAlternates } from '@/lib/siteLanguage';
 
 export const metadata: Metadata = {
   title: 'TooldurCAD Kurulum Dosyaları',
   description:
     `TooldurCAD v${TOOLDUR_CAD.version} SOLIDWORKS eklentisini indirin: segman, O-ring ve kama kanalını, imbus yuvasını ve havşayı seçtiğiniz yüzden modele açın.`,
-  alternates: {
-    canonical: 'https://www.tooldur.com/kurulum-indir',
-  },
+  alternates: { canonical: 'https://www.tooldur.com/kurulum-indir', languages: languageAlternates('tooldurcad') },
   openGraph: {
     title: 'TooldurCAD Kurulum Dosyaları | Tooldur',
     description:

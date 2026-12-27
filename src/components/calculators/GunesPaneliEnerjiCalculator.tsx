@@ -3,8 +3,10 @@
 import { useMemo, useState } from 'react';
 import { Sun, Info } from 'lucide-react';
 import { formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
-export default function GunesPaneliEnerjiCalculator() {
+export default function GunesPaneliEnerjiCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [panelWatt, setPanelWatt] = useState('550');
   const [adet, setAdet] = useState('12');
   const [gunes, setGunes] = useState('4.8');
@@ -49,10 +51,10 @@ export default function GunesPaneliEnerjiCalculator() {
         <div className="calc-box">
           <h3 className="text-yellow-600 dark:text-yellow-400 text-sm font-bold mb-4">Enerji Üretimi</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <Result label="Kurulu güç" value={`${formatSmartNumber(hesap.kwp, 'tr-TR', 2)} kWp`} />
-            <Result label="Günlük üretim" value={`${formatSmartNumber(hesap.daily, 'tr-TR', 2)} kWh`} highlight />
-            <Result label="Aylık üretim" value={`${formatSmartNumber(hesap.monthly, 'tr-TR', 0)} kWh`} />
-            <Result label="Yıllık üretim" value={`${formatSmartNumber(hesap.yearly, 'tr-TR', 0)} kWh`} />
+            <Result label="Kurulu güç" value={`${formatSmartNumber(hesap.kwp, numberLocale, 2)} kWp`} />
+            <Result label="Günlük üretim" value={`${formatSmartNumber(hesap.daily, numberLocale, 2)} kWh`} highlight />
+            <Result label="Aylık üretim" value={`${formatSmartNumber(hesap.monthly, numberLocale, 0)} kWh`} />
+            <Result label="Yıllık üretim" value={`${formatSmartNumber(hesap.yearly, numberLocale, 0)} kWh`} />
           </div>
         </div>
       )}

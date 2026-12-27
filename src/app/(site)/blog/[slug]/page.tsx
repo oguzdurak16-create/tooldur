@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import BlogDetailSections from '@/components/BlogDetailSections';
+import { getBlogDetails } from '@/data/blogDetails';
 import { ArrowRight, BookOpen, CalendarDays, Clock, Wrench } from 'lucide-react';
 import { blogPosts, getBlogPost } from '@/data/blogPosts';
 import { bushingBlogPosts, bushingSources } from '@/data/bushingGuides';
@@ -202,8 +204,6 @@ export default async function BlogDetailPage({ params }: PageProps) {
         .td-tool-link, .td-other-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: var(--ink); padding: 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.035); margin-bottom: 10px; font-weight: 850; }
         .td-tool-link { color: #0b0f18; background: linear-gradient(180deg, #ffd47a, #ffb11b); border-color: rgba(255,177,27,.28); }
         .td-other-link span { color: var(--ink-4); font-size: 12px; display: block; margin-top: 4px; font-weight: 700; }
-        .td-keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-        .td-keywords span { font-size: 11px; font-weight: 900; color: var(--amber); border: 1px solid rgba(255,177,27,.16); background: rgba(255,177,27,.08); border-radius: 999px; padding: 6px 9px; }
         @media (max-width: 980px) {
           .td-post-shell { grid-template-columns: 1fr; }
           .td-post-side { position: static; }
@@ -260,6 +260,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
             </section>
           ))}
 
+          <BlogDetailSections sections={getBlogDetails(slug, 'tr')} sectionClass="td-post-section" />
+
           {bushingBlogPosts.includes(post) && (
             <section className="td-post-section">
               <h2>Üretici kaynakları</h2>
@@ -299,10 +301,6 @@ export default async function BlogDetailPage({ params }: PageProps) {
             </Link>
           ))}
 
-          <div className="td-side-title" style={{ marginTop: 24 }}>Arama terimleri</div>
-          <div className="td-keywords">
-            {post.keywords.map((keyword) => <span key={keyword}>{keyword}</span>)}
-          </div>
         </aside>
       </div>
     </article>

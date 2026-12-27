@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import styles from '../reference.module.css';
 import { FavoriteButton } from '../favorites';
-import { referencePath, references, sources } from '../reference-data';
+import { referenceNotes, referencePath, references, sources } from '../reference-data';
 import { ReferenceTool } from '../reference-tools';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -42,6 +42,12 @@ export default async function ReferencePage({ params }: Props) {
         <FavoriteButton slug={item.slug} />
       </header>
       <ReferenceTool slug={item.slug} />
+      {referenceNotes[item.slug]?.map((note) => (
+        <section key={note.heading} className={styles.explain}>
+          <h2>{note.heading}</h2>
+          {note.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </section>
+      ))}
       <section className={styles.sources} aria-labelledby="source-heading">
         <h2 id="source-heading">Kaynaklar</h2>
         <ul>{sources[item.slug].map((source) => <li key={source.url}><a href={source.url}>{source.name}</a></li>)}</ul>

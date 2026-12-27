@@ -6,6 +6,7 @@ import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Calculator, Info, AlertTriangle, CheckCircle, Sparkles } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type Uygunluk = 'ideal' | 'kabul' | 'uygun_degil';
 
@@ -19,7 +20,8 @@ type Sonuc = {
   uygunluk: Uygunluk;
 };
 
-export default function MerdivenHesaplamaCalculator() {
+export default function MerdivenHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [formData, setFormData] = useState({
     katYuksekligi: '',
     merdivenUzunlugu: '',
@@ -60,7 +62,7 @@ export default function MerdivenHesaplamaCalculator() {
     }
 
     const toplamUzunluk = basamakGenisligi * (basamakSayisi - 1);
-    const aci = Math.atan(H / toplamUzunluk) * (180 / Math.PI);
+    const aci = Math.atan(riht / basamakGenisligi) * (180 / Math.PI);
     const blondel = 2 * riht + basamakGenisligi;
 
     let uygunluk: Uygunluk;
@@ -201,21 +203,21 @@ export default function MerdivenHesaplamaCalculator() {
 
             <MetricCard
               title="Rıht Yüksekliği (h)"
-              value={`${formatSmartNumber(sonuc.rihtYuksekligi, 'tr-TR', 1)} cm`}
+              value={`${formatSmartNumber(sonuc.rihtYuksekligi, numberLocale, 1)} cm`}
               note="İdeal: 15-18 cm"
               ok={sonuc.rihtYuksekligi >= 15 && sonuc.rihtYuksekligi <= 18}
             />
 
             <MetricCard
               title="Basamak Genişliği (g)"
-              value={`${formatSmartNumber(sonuc.basamakGenisligi, 'tr-TR', 1)} cm`}
+              value={`${formatSmartNumber(sonuc.basamakGenisligi, numberLocale, 1)} cm`}
               note="İdeal: 25-32 cm"
               ok={sonuc.basamakGenisligi >= 25 && sonuc.basamakGenisligi <= 32}
             />
 
             <MetricCard
               title="Merdiven Açısı"
-              value={`${formatSmartNumber(sonuc.merdivenAcisi, 'tr-TR', 1)}°`}
+              value={`${formatSmartNumber(sonuc.merdivenAcisi, numberLocale, 1)}°`}
               note="İdeal: 25-40°"
               ok={sonuc.merdivenAcisi >= 25 && sonuc.merdivenAcisi <= 40}
             />
@@ -223,13 +225,13 @@ export default function MerdivenHesaplamaCalculator() {
             <div className="calc-soft rounded-xl p-4">
               <span className="text-sm calc-muted block mb-1">Toplam Uzunluk</span>
               <span className="text-xl font-bold text-[var(--foreground)]">
-                {formatSmartNumber(sonuc.toplamUzunluk, 'tr-TR', 0)} cm
+                {formatSmartNumber(sonuc.toplamUzunluk, numberLocale, 0)} cm
               </span>
             </div>
 
             <MetricCard
               title="Blondel Formülü"
-              value={`${formatSmartNumber(sonuc.blondelFormulu, 'tr-TR', 1)} cm`}
+              value={`${formatSmartNumber(sonuc.blondelFormulu, numberLocale, 1)} cm`}
               note="İdeal: 60-66 cm"
               ok={sonuc.blondelFormulu >= 60 && sonuc.blondelFormulu <= 66}
             />
@@ -257,19 +259,13 @@ export default function MerdivenHesaplamaCalculator() {
           <h3 className="calc-section-title">Merdiven hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç kat yüksekliği ve yatay uzunluğa göre basamak sayısı, rıht yüksekliği, basamak genişliği ve merdiven açısını hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>merdiven hesaplama</strong>, <strong>blondel formülü</strong>,
-              <strong> rıht basamak hesabı</strong>, <strong>merdiven açısı hesaplama</strong>.
-            </p>
-          </div>
         </div>
       </section>
 

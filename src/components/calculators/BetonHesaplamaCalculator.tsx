@@ -17,6 +17,7 @@ import { generateDrawing } from '@/lib/drawingEngine';
 import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { useCalculationHistory } from '@/hooks/useCalculationHistory';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const KARISIM_ORANLARI: Record<
   string,
@@ -29,7 +30,8 @@ const KARISIM_ORANLARI: Record<
   C35: { cimento: 450, kum: 500, cakil: 1150, su: 165, renk: 'border-rose-300 text-rose-600' },
 };
 
-export default function BetonHesaplamaCalculator() {
+export default function BetonHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const { saveCalculation } = useCalculationHistory();
 
   const [formData, setFormData] = useState({
@@ -208,7 +210,7 @@ export default function BetonHesaplamaCalculator() {
 
               <div className="flex items-baseline gap-2 mb-8 flex-wrap">
                 <h3 className="text-5xl md:text-6xl font-black text-[var(--foreground)] tracking-tight">
-                  {formatSmartNumber(sonuc.brutHacim, 'tr-TR', 2)}
+                  {formatSmartNumber(sonuc.brutHacim, numberLocale, 2)}
                 </h3>
                 <span className="text-2xl font-bold calc-muted">m³</span>
               </div>
@@ -217,29 +219,29 @@ export default function BetonHesaplamaCalculator() {
                 <ResultItem
                   icon={<Package className="text-orange-500" />}
                   label="Çimento"
-                  value={`${formatSmartNumber(sonuc.cimento, 'tr-TR', 0)} kg`}
-                  subValue={`${formatSmartNumber(sonuc.torbaSayisi, 'tr-TR', 1)} Torba (50 kg)`}
+                  value={`${formatSmartNumber(sonuc.cimento, numberLocale, 0)} kg`}
+                  subValue={`${formatSmartNumber(sonuc.torbaSayisi, numberLocale, 1)} Torba (50 kg)`}
                 />
 
                 <ResultItem
                   icon={<Droplets className="text-blue-500" />}
                   label="Su İhtiyacı"
-                  value={`${formatSmartNumber(sonuc.su, 'tr-TR', 0)} Litre`}
+                  value={`${formatSmartNumber(sonuc.su, numberLocale, 0)} Litre`}
                   subValue="Temiz şebeke suyu"
                 />
 
                 <ResultItem
                   icon={<Mountain className="text-amber-600" />}
                   label="Kum (İnce)"
-                  value={`${formatSmartNumber(sonuc.kum, 'tr-TR', 0)} kg`}
-                  subValue={`${formatSmartNumber(sonuc.kum / 1600, 'tr-TR', 2)} m³`}
+                  value={`${formatSmartNumber(sonuc.kum, numberLocale, 0)} kg`}
+                  subValue={`${formatSmartNumber(sonuc.kum / 1600, numberLocale, 2)} m³`}
                 />
 
                 <ResultItem
                   icon={<Mountain className="text-slate-500" />}
                   label="Çakıl (Agrega)"
-                  value={`${formatSmartNumber(sonuc.cakil, 'tr-TR', 0)} kg`}
-                  subValue={`${formatSmartNumber(sonuc.cakil / 1700, 'tr-TR', 2)} m³`}
+                  value={`${formatSmartNumber(sonuc.cakil, numberLocale, 0)} kg`}
+                  subValue={`${formatSmartNumber(sonuc.cakil / 1700, numberLocale, 2)} m³`}
                 />
               </div>
             </div>
@@ -290,10 +292,10 @@ export default function BetonHesaplamaCalculator() {
 
             <div className="calc-box-accent">
               <p className="text-sm font-semibold text-[var(--foreground)]">
-                Net hacim: {formatSmartNumber(sonuc.netHacim, 'tr-TR', 2)} m³
+                Net hacim: {formatSmartNumber(sonuc.netHacim, numberLocale, 2)} m³
               </p>
               <p className="calc-prose mt-2">
-                Fire dahil toplam beton ihtiyacı: {formatSmartNumber(sonuc.brutHacim, 'tr-TR', 2)} m³
+                Fire dahil toplam beton ihtiyacı: {formatSmartNumber(sonuc.brutHacim, numberLocale, 2)} m³
               </p>
             </div>
           </div>
@@ -306,7 +308,7 @@ export default function BetonHesaplamaCalculator() {
           <h3 className="calc-section-title">Beton miktarı nasıl hesaplanır?</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Beton hacmi temel olarak <strong>uzunluk × genişlik × kalınlık</strong> formülüyle bulunur.
@@ -314,12 +316,6 @@ export default function BetonHesaplamaCalculator() {
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>beton miktarı hesaplama</strong>, <strong>1 m3 beton için ne kadar çimento</strong>,
-              <strong> temel betonu hesabı</strong>, <strong>şap ve plak beton hacmi</strong>.
-            </p>
-          </div>
         </div>
 
         <div className="calc-soft rounded-xl p-4">

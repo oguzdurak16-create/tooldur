@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Calculator, CheckCircle2 } from 'lucide-react';
 import { categories } from '@/data/tools';
+import { getCategoryGuide } from '@/data/categoryGuides';
 import ToolCard from '@/components/ToolCard';
 import CategoryCard from '@/components/CategoryCard';
 import { getIcon, Folder } from '@/lib/icons';
@@ -72,6 +73,7 @@ export default function LocalizedCategoryPage({ slug, locale }: Props) {
   const pageCopy = categoryPageText[locale];
   const toolsCopy = getToolsPageCopy(locale);
   const visual = getCategoryVisual(originalCategory.id);
+  const guide = locale === 'en' ? getCategoryGuide(originalCategory.id, 'en') : undefined;
   const pageStyle = { '--category-accent': colors.accent } as CSSProperties;
   const homeHref = locale === 'tr' ? '/' : `/${locale}`;
 
@@ -130,6 +132,17 @@ export default function LocalizedCategoryPage({ slug, locale }: Props) {
           <div className={styles.empty}>{pageCopy.empty}</div>
         )}
       </section>
+
+      {guide && (
+        <section className={`td-container ${styles.section}`}>
+          <div className={styles.sectionHead}>
+            <div>
+              <h2>{guide.title}</h2>
+              {guide.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className={`td-container ${styles.otherSection}`}>
         <div className={styles.sectionHead}>

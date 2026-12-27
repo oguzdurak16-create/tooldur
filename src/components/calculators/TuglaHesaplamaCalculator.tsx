@@ -5,9 +5,10 @@ import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { useState } from 'react';
 import { Calculator, Info, Sparkles, AlertTriangle } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const tuglaTipleri = {
-  standart: { ad: 'Standart Tuğla', boyut: '19×9×5 cm', adetM2: 65, harckgM2: 25 },
+  standart: { ad: 'Standart Tuğla', boyut: '19×9×5 cm', adetM2: 83, harckgM2: 25 },
   yatay: { ad: 'Yatay Delikli', boyut: '19×19×8.5 cm', adetM2: 25, harckgM2: 20 },
   dikey: { ad: 'Dikey Delikli', boyut: '19×19×13.5 cm', adetM2: 25, harckgM2: 18 },
   bims: { ad: 'Bims Blok', boyut: '39×19×18.5 cm', adetM2: 12.5, harckgM2: 15 },
@@ -24,7 +25,8 @@ type Sonuc = {
   harcMiktari: number;
 };
 
-export default function TuglaHesaplamaCalculator() {
+export default function TuglaHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [hesaplamaTipi, setHesaplamaTipi] = useState<HesaplamaTipi>('boyut');
   const [formData, setFormData] = useState({
     tuglaTipi: 'standart',
@@ -60,11 +62,17 @@ export default function TuglaHesaplamaCalculator() {
       const uzunluk = parseLocalizedNumber(formData.uzunluk);
       const yukseklik = parseLocalizedNumber(formData.yukseklik);
 
-      if (uzunluk <= 0 || yukseklik <= 0) return;
+      if (!(uzunluk > 0) || !(yukseklik > 0)) {
+        setUyari('Duvar uzunluğu ve yüksekliği için sıfırdan büyük değer girin.');
+        return;
+      }
       brutAlan = uzunluk * yukseklik;
     } else {
       brutAlan = parseLocalizedNumber(formData.alan);
-      if (brutAlan <= 0) return;
+      if (!(brutAlan > 0)) {
+        setUyari('Duvar alanı için sıfırdan büyük değer girin.');
+        return;
+      }
     }
 
     const netAlan = brutAlan - kapiPencere;
@@ -92,6 +100,7 @@ export default function TuglaHesaplamaCalculator() {
         area: netAlan,
         length: parseLocalizedNumber(formData.uzunluk || '1') || 1,
         result: tuglaAdet,
+        result2: fire,
       })
     );
   };
@@ -236,14 +245,14 @@ export default function TuglaHesaplamaCalculator() {
             <div className="calc-soft rounded-xl p-4">
               <span className="text-sm calc-muted block mb-1">Brüt Duvar Alanı</span>
               <span className="text-xl font-bold text-[var(--foreground)]">
-                {formatSmartNumber(sonuc.brutAlan, 'tr-TR', 2)} m²
+                {formatSmartNumber(sonuc.brutAlan, numberLocale, 2)} m²
               </span>
             </div>
 
             <div className="calc-soft rounded-xl p-4">
               <span className="text-sm calc-muted block mb-1">Net Duvar Alanı</span>
               <span className="text-xl font-bold text-[var(--foreground)]">
-                {formatSmartNumber(sonuc.netAlan, 'tr-TR', 2)} m²
+                {formatSmartNumber(sonuc.netAlan, numberLocale, 2)} m²
               </span>
             </div>
 
@@ -253,17 +262,17 @@ export default function TuglaHesaplamaCalculator() {
                 {sonuc.tuglaAdet} adet
               </span>
               <span className="text-xs calc-muted block">
-                (%{formData.fireOrani} fire dahil)
+                {`(%${formData.fireOrani} fire dahil)`}
               </span>
             </div>
 
             <div className="calc-soft rounded-xl p-4">
               <span className="text-sm calc-muted block mb-1">Harç Miktarı</span>
               <span className="text-xl font-bold text-[var(--foreground)]">
-                {formatSmartNumber(sonuc.harcMiktari, 'tr-TR', 1)} kg
+                {formatSmartNumber(sonuc.harcMiktari, numberLocale, 1)} kg
               </span>
               <span className="text-xs calc-muted block">
-                (~{formatSmartNumber(sonuc.harcMiktari / 40, 'tr-TR', 1)} torba)
+                {`(~${formatSmartNumber(sonuc.harcMiktari / 40, numberLocale, 1)} torba)`}
               </span>
             </div>
           </div>
@@ -298,19 +307,13 @@ export default function TuglaHesaplamaCalculator() {
           <h3 className="calc-section-title">Tuğla hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç duvar alanına göre yaklaşık tuğla veya blok adedini ve harç ihtiyacını hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>tuğla hesaplama</strong>, <strong>duvar için kaç tuğla gider</strong>,
-              <strong> bims blok hesabı</strong>, <strong>gazbeton adet hesabı</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import { useCalculationHistory } from '@/hooks/useCalculationHistory';
 import { Zap, Gauge, Sparkles, ArrowRightLeft, Info } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const COMPONENTS: Record<string, { eta: number; label: string }> = {
   'V-kayış': { eta: 0.96, label: 'V-kayış transmisyonu' },
@@ -26,7 +27,8 @@ type Sonuc = {
   secili: string[];
 };
 
-export default function GucVerimCalculator() {
+export default function GucVerimCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const powerId = useId();
   const { saveCalculation } = useCalculationHistory();
 
@@ -173,14 +175,14 @@ export default function GucVerimCalculator() {
             <div className="space-y-3">
               <div className="bg-blue-600 rounded-2xl p-5 text-white text-center shadow-lg">
                 <p className="text-sm opacity-80 mb-1">Toplam Verim</p>
-                <p className="text-4xl font-bold">%{formatSmartNumber(sonuc.eta_total, 'tr-TR', 2)}</p>
+                <p className="text-4xl font-bold">%{formatSmartNumber(sonuc.eta_total, numberLocale, 2)}</p>
                 <p className="text-sm opacity-70 mt-1">{sonuc.secili.length} eleman</p>
               </div>
 
               {[
-                { l: 'Giriş gücü', v: `${formatSmartNumber(sonuc.P_gir, 'tr-TR', 3)} kW`, accent: false },
-                { l: 'Çıkış gücü', v: `${formatSmartNumber(sonuc.P_cikis, 'tr-TR', 3)} kW`, accent: true },
-                { l: 'Güç kaybı', v: `${formatSmartNumber(sonuc.P_kayip, 'tr-TR', 3)} kW`, accent: false },
+                { l: 'Giriş gücü', v: `${formatSmartNumber(sonuc.P_gir, numberLocale, 3)} kW`, accent: false },
+                { l: 'Çıkış gücü', v: `${formatSmartNumber(sonuc.P_cikis, numberLocale, 3)} kW`, accent: true },
+                { l: 'Güç kaybı', v: `${formatSmartNumber(sonuc.P_kayip, numberLocale, 3)} kW`, accent: false },
               ].map((row) => (
                 <div
                   key={row.l}

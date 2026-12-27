@@ -5,6 +5,7 @@ import { Calculator, Info, RotateCw, Sparkles } from 'lucide-react';
 import { generateDrawing } from '@/lib/drawingEngine';
 import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type HesaplamaTipi = 'tork' | 'kuvvet' | 'mesafe';
 
@@ -38,7 +39,8 @@ const mesafeCarpan: Record<string, number> = {
   ft: 0.3048,
 };
 
-export default function TorkHesaplamaCalculator() {
+export default function TorkHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [hesaplamaTipi, setHesaplamaTipi] = useState<HesaplamaTipi>('tork');
   const [formData, setFormData] = useState({
     tork: '',
@@ -100,20 +102,12 @@ export default function TorkHesaplamaCalculator() {
       formul,
     });
 
-    const Tv =
-      hesaplamaTipi === 'tork'
-        ? sonucDeger
-        : (parseLocalizedNumber(formData.tork) || 0) * torkCarpan[formData.torkBirim];
-
-    const dv = 30;
-
     setSvgContent(
       generateDrawing({
-        type: 'tork_diyagram',
-        result: 0,
-        result2: 0,
-        width: dv,
-        load: Number.isNaN(Tv) ? 0 : Tv,
+        type: 'tork_kolu',
+        result: hesaplamaTipi === 'tork' ? sonucDeger : T,
+        force: hesaplamaTipi === 'kuvvet' ? sonucDeger : F,
+        length: hesaplamaTipi === 'mesafe' ? sonucDeger : r,
       })
     );
   };
@@ -266,7 +260,7 @@ export default function TorkHesaplamaCalculator() {
 
           <div className="calc-result rounded-xl p-6 text-center">
             <span className="text-4xl font-bold text-cyan-600 dark:text-cyan-400">
-              {formatSmartNumber(sonuc.deger, 'tr-TR', 4)}
+              {formatSmartNumber(sonuc.deger, numberLocale, 4)}
             </span>
             <span className="text-xl calc-muted ml-2">{sonuc.birim}</span>
             <p className="calc-muted mt-2 text-sm">{sonuc.formul}</p>
@@ -277,19 +271,19 @@ export default function TorkHesaplamaCalculator() {
               <div className="calc-soft rounded-lg p-3 text-center text-sm">
                 <span className="calc-muted">kgf·m:</span>
                 <span className="font-medium ml-1 text-[var(--foreground)]">
-                  {formatSmartNumber(sonuc.deger / 9.80665, 'tr-TR', 3)}
+                  {formatSmartNumber(sonuc.deger / 9.80665, numberLocale, 3)}
                 </span>
               </div>
               <div className="calc-soft rounded-lg p-3 text-center text-sm">
                 <span className="calc-muted">lbf·ft:</span>
                 <span className="font-medium ml-1 text-[var(--foreground)]">
-                  {formatSmartNumber(sonuc.deger / 1.35582, 'tr-TR', 3)}
+                  {formatSmartNumber(sonuc.deger / 1.35582, numberLocale, 3)}
                 </span>
               </div>
               <div className="calc-soft rounded-lg p-3 text-center text-sm">
                 <span className="calc-muted">kgf·cm:</span>
                 <span className="font-medium ml-1 text-[var(--foreground)]">
-                  {formatSmartNumber(sonuc.deger / 0.0980665, 'tr-TR', 1)}
+                  {formatSmartNumber(sonuc.deger / 0.0980665, numberLocale, 1)}
                 </span>
               </div>
             </div>
@@ -329,19 +323,13 @@ export default function TorkHesaplamaCalculator() {
           <h3 className="calc-section-title">Tork hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç kuvvet ve moment kolu yardımıyla torku veya ilişkili diğer büyüklükleri hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>tork hesaplama</strong>, <strong>moment hesabı</strong>,
-              <strong> kuvvet kolu hesabı</strong>, <strong>nm kgfm çevirme</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

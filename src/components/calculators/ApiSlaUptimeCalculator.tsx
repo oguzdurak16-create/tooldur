@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Code2, Info, AlertTriangle } from 'lucide-react';
 import { formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const periods = [
   { label: 'Aylık (30 gün)', minutes: 30 * 24 * 60 },
@@ -19,7 +20,8 @@ type SlaResult = {
   remaining?: number;
 };
 
-export default function ApiSlaUptimeCalculator() {
+export default function ApiSlaUptimeCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [sla, setSla] = useState('99.9');
   const [period, setPeriod] = useState(0);
   const [incidentCount, setIncidentCount] = useState('3');
@@ -86,10 +88,10 @@ export default function ApiSlaUptimeCalculator() {
         <div className="calc-box">
           <h3 className="text-violet-600 dark:text-violet-400 text-sm font-bold mb-4">SLA Sonuçları</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <Result label="İzin verilen kesinti" value={`${formatSmartNumber(hesap.allowedDowntime ?? 0, 'tr-TR', 1)} dk`} />
-            <Result label="Gerçek kesinti" value={`${formatSmartNumber(hesap.actualDowntime ?? 0, 'tr-TR', 1)} dk`} />
-            <Result label="Gerçek uptime" value={`%${formatSmartNumber(hesap.actualUptime ?? 0, 'tr-TR', 4)}`} highlight />
-            <Result label={(hesap.remaining ?? 0) >= 0 ? 'Kalan bütçe' : 'Aşım'} value={`${formatSmartNumber(Math.abs(hesap.remaining ?? 0), 'tr-TR', 1)} dk`} />
+            <Result label="İzin verilen kesinti" value={`${formatSmartNumber(hesap.allowedDowntime ?? 0, numberLocale, 1)} dk`} />
+            <Result label="Gerçek kesinti" value={`${formatSmartNumber(hesap.actualDowntime ?? 0, numberLocale, 1)} dk`} />
+            <Result label="Gerçek uptime" value={`%${formatSmartNumber(hesap.actualUptime ?? 0, numberLocale, 4)}`} highlight />
+            <Result label={(hesap.remaining ?? 0) >= 0 ? 'Kalan bütçe' : 'Aşım'} value={`${formatSmartNumber(Math.abs(hesap.remaining ?? 0), numberLocale, 1)} dk`} />
           </div>
         </div>
       )}

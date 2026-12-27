@@ -6,6 +6,7 @@ import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Calculator, Triangle, Info, Sparkles, AlertTriangle } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type HesaplamaTipi = 'hipotenus' | 'dik_kenar';
 
@@ -15,7 +16,8 @@ type Sonuc = {
   aciklama: string;
 };
 
-export default function PisagorCalculator() {
+export default function PisagorCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [hesaplamaTipi, setHesaplamaTipi] = useState<HesaplamaTipi>('hipotenus');
   const [formData, setFormData] = useState({
     a: '',
@@ -51,7 +53,7 @@ export default function PisagorCalculator() {
 
       sonucDeger = Math.hypot(a, b);
       formul = `c = √(a² + b²) = √(${a}² + ${b}²) = √(${a * a} + ${b * b}) = √${a * a + b * b}`;
-      aciklama = `Hipotenüs (c) = ${formatSmartNumber(sonucDeger, 'tr-TR', 4)}`;
+      aciklama = `Hipotenüs (c) = ${formatSmartNumber(sonucDeger, numberLocale, 4)}`;
     } else {
       if (![c, b].every(Number.isFinite) || c <= 0 || b <= 0) { setUyari('Kenar uzunlukları pozitif ve geçerli sayılar olmalıdır.'); return; }
 
@@ -64,7 +66,7 @@ export default function PisagorCalculator() {
 
       sonucDeger = Math.sqrt(c * c - b * b);
       formul = `a = √(c² - b²) = √(${c}² - ${b}²) = √(${c * c} - ${b * b}) = √${c * c - b * b}`;
-      aciklama = `Dik Kenar (a) = ${formatSmartNumber(sonucDeger, 'tr-TR', 4)}`;
+      aciklama = `Dik Kenar (a) = ${formatSmartNumber(sonucDeger, numberLocale, 4)}`;
     }
 
     if (!Number.isFinite(sonucDeger)) { setUyari('Bu büyüklüklerle sonlu bir sonuç hesaplanamadı.'); return; }
@@ -222,7 +224,7 @@ export default function PisagorCalculator() {
 
           <div className="calc-result rounded-xl p-6 text-center">
             <span className="text-4xl font-bold text-violet-600 dark:text-violet-400">
-              {formatSmartNumber(sonuc.deger, 'tr-TR', 4)}
+              {formatSmartNumber(sonuc.deger, numberLocale, 4)}
             </span>
             <span className="text-xl calc-muted ml-2">birim</span>
             <p className="text-[var(--foreground)] mt-2 font-medium">{sonuc.aciklama}</p>
@@ -234,13 +236,13 @@ export default function PisagorCalculator() {
               <div className="calc-soft rounded-lg p-3 text-center">
                 <span className="calc-muted text-sm">Çevre</span>
                 <span className="font-bold text-[var(--foreground)] block">
-                  {formatSmartNumber(aVal + bVal + sonuc.deger, 'tr-TR', 2)}
+                  {formatSmartNumber(aVal + bVal + sonuc.deger, numberLocale, 2)}
                 </span>
               </div>
               <div className="calc-soft rounded-lg p-3 text-center">
                 <span className="calc-muted text-sm">Alan</span>
                 <span className="font-bold text-[var(--foreground)] block">
-                  {formatSmartNumber((aVal * bVal) / 2, 'tr-TR', 2)}
+                  {formatSmartNumber((aVal * bVal) / 2, numberLocale, 2)}
                 </span>
               </div>
             </div>

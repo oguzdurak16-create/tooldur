@@ -6,6 +6,7 @@ import { generateDrawing } from '@/lib/drawingEngine';
 import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { Calculator, Info, Lightbulb, AlertTriangle, Sparkles } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type LedKey =
   | 'kirmizi'
@@ -45,7 +46,8 @@ type Sonuc = {
   gercekAkim: number;
 };
 
-export default function LedDirencCalculator() {
+export default function LedDirencCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [formData, setFormData] = useState({
     kaynakGerilim: '12',
     ledTipi: 'kirmizi' as LedKey,
@@ -268,21 +270,21 @@ export default function LedDirencCalculator() {
             <div className="calc-soft rounded-xl p-4">
               <span className="text-sm calc-muted block mb-1">Hesaplanan Direnç</span>
               <span className="text-xl font-bold text-[var(--foreground)]">
-                {formatSmartNumber(sonuc.direnc, 'tr-TR', 1)} Ω
+                {formatSmartNumber(sonuc.direnc, numberLocale, 1)} Ω
               </span>
             </div>
 
             <div className="calc-result rounded-xl p-4">
               <span className="text-sm calc-muted block mb-1">Standart Direnç (E24)</span>
               <span className="text-2xl font-bold text-amber-600 dark:text-amber-400">
-                {formatSmartNumber(sonuc.standartDirenc, 'tr-TR', 0)} Ω
+                {formatSmartNumber(sonuc.standartDirenc, numberLocale, 0)} Ω
               </span>
             </div>
 
             <div className="calc-soft rounded-xl p-4">
               <span className="text-sm calc-muted block mb-1">Direnç Gücü</span>
               <span className="text-xl font-bold text-[var(--foreground)]">
-                {formatSmartNumber(sonuc.guc * 1000, 'tr-TR', 1)} mW
+                {formatSmartNumber(sonuc.guc * 1000, numberLocale, 1)} mW
               </span>
               <span className="text-xs calc-muted block mt-1">
                 Min. {minDirencGucu} direnç kullanın
@@ -292,7 +294,7 @@ export default function LedDirencCalculator() {
             <div className="calc-soft rounded-xl p-4">
               <span className="text-sm calc-muted block mb-1">Gerçek Akım</span>
               <span className="text-xl font-bold text-[var(--foreground)]">
-                {formatSmartNumber(sonuc.gercekAkim, 'tr-TR', 2)} mA
+                {formatSmartNumber(sonuc.gercekAkim, numberLocale, 2)} mA
               </span>
             </div>
           </div>
@@ -324,19 +326,13 @@ export default function LedDirencCalculator() {
           <h3 className="calc-section-title">LED direnç hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç, LED’in çalışma akımını güvenli seviyede tutmak için gerekli seri direnç değerini hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>led direnç hesaplama</strong>, <strong>seri led direnci</strong>,
-              <strong> 12v led direnç hesabı</strong>, <strong>e24 standart direnç seçimi</strong>.
-            </p>
-          </div>
         </div>
       </section>
 

@@ -5,6 +5,7 @@ import { generateDrawing } from '@/lib/drawingEngine';
 import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { Calculator, Info, Sparkles, Ruler, Hash, CircleDot } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 // İnşaat demiri çapları ve birim ağırlıkları (kg/m)
 const demirCaplari: Record<string, number> = {
@@ -27,7 +28,8 @@ const demirCaplari: Record<string, number> = {
   '40': 9.865,
 };
 
-export default function DemirHesaplamaCalculator() {
+export default function DemirHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const diameterId = useId();
   const barLengthId = useId();
   const [hesaplamaTipi, setHesaplamaTipi] = useState<'uzunluk' | 'adet'>('uzunluk');
@@ -214,7 +216,7 @@ export default function DemirHesaplamaCalculator() {
 
         <div className="calc-box-accent mb-6">
           <p className="text-sm font-semibold text-[var(--foreground)]">
-            Seçilen çap: Ø{formData.cap} mm • Birim ağırlık: {formatSmartNumber(seciliBirimAgirlik, 'tr-TR', 3)} kg/m
+            Seçilen çap: Ø{formData.cap} mm • Birim ağırlık: {formatSmartNumber(seciliBirimAgirlik, numberLocale, 3)} kg/m
           </p>
           <p className="calc-prose mt-2">
             Bu araç, standart donatı birim ağırlıklarını kullanarak toplam metraj ve ağırlık hesabı yapar.
@@ -245,12 +247,12 @@ export default function DemirHesaplamaCalculator() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <ResultCard
               title="Birim Ağırlık"
-              value={`${formatSmartNumber(sonuc.birimAgirlik, 'tr-TR', 3)} kg/m`}
+              value={`${formatSmartNumber(sonuc.birimAgirlik, numberLocale, 3)} kg/m`}
             />
 
             <ResultCard
               title="Toplam Uzunluk"
-              value={`${formatSmartNumber(sonuc.toplamUzunluk, 'tr-TR', 1)} m`}
+              value={`${formatSmartNumber(sonuc.toplamUzunluk, numberLocale, 1)} m`}
               subValue={
                 sonuc.boyAdedi
                   ? `(${sonuc.boyAdedi} boy × ${formData.boyUzunluk} m)`
@@ -260,8 +262,8 @@ export default function DemirHesaplamaCalculator() {
 
             <ResultCard
               title="Toplam Ağırlık"
-              value={`${formatSmartNumber(sonuc.toplamAgirlik, 'tr-TR', 2)} kg`}
-              subValue={`${formatSmartNumber(sonuc.toplamAgirlik / 1000, 'tr-TR', 3)} ton`}
+              value={`${formatSmartNumber(sonuc.toplamAgirlik, numberLocale, 2)} kg`}
+              subValue={`${formatSmartNumber(sonuc.toplamAgirlik / 1000, numberLocale, 3)} ton`}
               accent
             />
           </div>
@@ -290,10 +292,10 @@ export default function DemirHesaplamaCalculator() {
               {Object.entries(demirCaplari).map(([cap, agirlik]) => (
                 <tr key={cap} className="border-t border-[var(--border)] text-[var(--foreground)]">
                   <td className="px-4 py-3 font-bold">Ø{cap} mm</td>
-                  <td className="px-4 py-3 font-semibold text-orange-500">{formatSmartNumber(agirlik, 'tr-TR', 3)} kg/m</td>
-                  <td className="px-4 py-3">{formatSmartNumber(agirlik * 6, 'tr-TR', 2)} kg</td>
-                  <td className="px-4 py-3">{formatSmartNumber(agirlik * 12, 'tr-TR', 2)} kg</td>
-                  <td className="px-4 py-3">{formatSmartNumber(1000 / agirlik, 'tr-TR', 1)} m</td>
+                  <td className="px-4 py-3 font-semibold text-orange-500">{formatSmartNumber(agirlik, numberLocale, 3)} kg/m</td>
+                  <td className="px-4 py-3">{formatSmartNumber(agirlik * 6, numberLocale, 2)} kg</td>
+                  <td className="px-4 py-3">{formatSmartNumber(agirlik * 12, numberLocale, 2)} kg</td>
+                  <td className="px-4 py-3">{formatSmartNumber(1000 / agirlik, numberLocale, 1)} m</td>
                 </tr>
               ))}
             </tbody>

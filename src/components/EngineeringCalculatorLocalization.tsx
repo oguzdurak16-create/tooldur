@@ -2,6 +2,7 @@
 
 import { ReactNode, useEffect } from 'react';
 import { englishCalculatorCopy } from '@/lib/englishCalculatorCopy';
+import { englishPercent, lookupCalculatorEnglish, replaceWholePhrase } from '@/lib/calculatorText';
 import type { Locale } from '@/lib/siteLanguage';
 
 type Dict = Record<string, string>;
@@ -256,35 +257,23 @@ function preserveSpacing(original: string, translated: string) {
   return `${leading}${translated}${trailing}`;
 }
 
-function normalizeEnglishNumbers(value: string) {
-  let next = value;
-  next = next.replace(/\b\d{1,3}(?:\.\d{3})+,\d+\b/g, (token) => {
-    const normalized = token.replace(/\./g, '').replace(',', '.');
-    const [integer, decimals] = normalized.split('.');
-    return `${Number(integer).toLocaleString('en-US')}.${decimals}`;
-  });
-  next = next.replace(/\b\d{1,3}(?:\.\d{3})+\b/g, (token) => token.replace(/\./g, ','));
-  next = next.replace(/(\d),(\d)/g, '$1.$2');
-  next = next.replace(/%(\d+(?:\.\d+)?)/g, '$1%');
-  return next;
-}
-
-function translateValue(value: string, dict: Dict, normalizeNumbers: boolean) {
+function translateValue(value: string, dict: Dict) {
   const trimmed = value.trim();
   if (!trimmed) return value;
 
   const normalized = trimmed.replace(/\s+/g, ' ');
+  const exact = dict[normalized] ? undefined : lookupCalculatorEnglish(normalized);
+  if (exact !== undefined) return preserveSpacing(value, exact);
   let translated = dict[normalized] || COMMON[normalized] || trimmed;
   const entries = Object.entries({ ...COMMON, ...dict }).sort((a, b) => b[0].length - a[0].length);
   for (const [source, target] of entries) {
-    if (source && translated.includes(source)) translated = translated.split(source).join(target);
+    if (source && translated.includes(source)) translated = replaceWholePhrase(translated, source, target);
   }
 
-  if (normalizeNumbers) translated = normalizeEnglishNumbers(translated);
-  return preserveSpacing(value, translated);
+  return preserveSpacing(value, englishPercent(translated));
 }
 
-function translateRoot(root: HTMLElement, dict: Dict, normalizeNumbers: boolean) {
+function translateRoot(root: HTMLElement, dict: Dict) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const parent = node.parentElement;
@@ -297,7 +286,7 @@ function translateRoot(root: HTMLElement, dict: Dict, normalizeNumbers: boolean)
   const textNodes: Text[] = [];
   while (walker.nextNode()) textNodes.push(walker.currentNode as Text);
   for (const node of textNodes) {
-    const translated = translateValue(node.nodeValue || '', dict, normalizeNumbers);
+    const translated = translateValue(node.nodeValue || '', dict);
     if (translated !== node.nodeValue) node.nodeValue = translated;
   }
 
@@ -305,24 +294,57 @@ function translateRoot(root: HTMLElement, dict: Dict, normalizeNumbers: boolean)
     for (const attribute of ['placeholder', 'aria-label', 'title']) {
       const value = element.getAttribute(attribute);
       if (!value) continue;
-      const translated = translateValue(value, dict, normalizeNumbers);
+      const translated = translateValue(value, dict);
       if (translated !== value) element.setAttribute(attribute, translated);
+    }
+  });
+}
+
+/** Yanında yazan etiketi alana bağlar; ekran okuyucu alanın adını okuyabilir. */
+function connectLabels(root: HTMLElement, slug: string) {
+  root.querySelectorAll<HTMLInputElement>('input:not([type="hidden"]), select, textarea').forEach((field, index) => {
+    if (field.labels?.length || field.hasAttribute('aria-label') || field.hasAttribute('aria-labelledby')) return;
+    let box = field.parentElement;
+    for (let depth = 0; box && box !== root && depth < 3; depth += 1, box = box.parentElement) {
+      const labels = box.querySelectorAll<HTMLLabelElement>('label:not([for])');
+      const fields = box.querySelectorAll('input:not([type="hidden"]), select, textarea');
+      if (labels.length > 1 || fields.length > 2) return;
+      if (labels.length === 1 && fields.length === 2) {
+        // Değer ve birim seçimi aynı etiketi paylaşır.
+        if (!labels[0].id) labels[0].id = `${slug}-label-${index}`;
+        fields.forEach((item) => item.setAttribute('aria-labelledby', labels[0].id));
+        return;
+      }
+      if (labels.length === 1) {
+        if (!field.id) field.id = `${slug}-field-${index}`;
+        labels[0].htmlFor = field.id;
+        return;
+      }
     }
   });
 }
 
 export default function EngineeringCalculatorLocalization({ slug, locale = 'tr', children }: Props) {
   useEffect(() => {
+    const root = document.querySelector<HTMLElement>(`[data-engineering-localization="${slug}"]`);
+    if (!root) return;
+    const run = () => connectLabels(root, slug);
+    run();
+    const observer = new MutationObserver(run);
+    observer.observe(root, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [slug]);
+
+  useEffect(() => {
     if (locale !== 'en') return;
     const root = document.querySelector<HTMLElement>(`[data-engineering-localization="${slug}"]`);
-    const nativeNumbers = englishCalculatorCopy[slug];
-    const dict = nativeNumbers ?? DICTS[slug];
+    const dict = englishCalculatorCopy[slug] ?? DICTS[slug];
     if (!root || !dict) return;
 
     let frame = 0;
     const run = () => {
       if (frame) window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => translateRoot(root, dict, !nativeNumbers));
+      frame = window.requestAnimationFrame(() => translateRoot(root, dict));
     };
 
     run();

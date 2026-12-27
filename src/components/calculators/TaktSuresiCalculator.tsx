@@ -3,8 +3,10 @@
 import { useMemo, useState } from 'react';
 import { Timer, Info } from 'lucide-react';
 import { formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
-export default function TaktSuresiCalculator() {
+export default function TaktSuresiCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [talep, setTalep] = useState('1200');
   const [vardiya, setVardiya] = useState('8');
   const [mola, setMola] = useState('60');
@@ -83,15 +85,15 @@ export default function TaktSuresiCalculator() {
         <div className="calc-box">
           <h3 className="text-sky-600 dark:text-sky-400 text-sm font-bold mb-4">Hat Planlama Sonuçları</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <Result label="Takt süresi" value={`${formatSmartNumber(hesap.taktSec, 'tr-TR', 1)} sn/adet`} highlight />
-            <Result label="Hat başına izin verilen çevrim" value={`${formatSmartNumber(hesap.requiredCyclePerLine, 'tr-TR', 1)} sn/adet`} />
-            <Result label="Verim düzeltilmiş hedef çevrim" value={`${formatSmartNumber(hesap.practicalTargetCycle, 'tr-TR', 1)} sn/adet`} />
-            <Result label="Net planlı süre" value={`${formatSmartNumber(hesap.netMinutes, 'tr-TR', 0)} dk`} />
-            <Result label="Hat başına talep" value={`${formatSmartNumber(hesap.demandPerLine, 'tr-TR', 1)} adet`} />
-            <Result label="Tahmini vardiya kapasitesi" value={`${formatSmartNumber(hesap.practicalCapacity, 'tr-TR', 0)} adet`} />
+            <Result label="Takt süresi" value={`${formatSmartNumber(hesap.taktSec, numberLocale, 1)} sn/adet`} highlight />
+            <Result label="Hat başına izin verilen çevrim" value={`${formatSmartNumber(hesap.requiredCyclePerLine, numberLocale, 1)} sn/adet`} />
+            <Result label="Verim düzeltilmiş hedef çevrim" value={`${formatSmartNumber(hesap.practicalTargetCycle, numberLocale, 1)} sn/adet`} />
+            <Result label="Net planlı süre" value={`${formatSmartNumber(hesap.netMinutes, numberLocale, 0)} dk`} />
+            <Result label="Hat başına talep" value={`${formatSmartNumber(hesap.demandPerLine, numberLocale, 1)} adet`} />
+            <Result label="Tahmini vardiya kapasitesi" value={`${formatSmartNumber(hesap.practicalCapacity, numberLocale, 0)} adet`} />
             <Result
               label={hesap.capacityDifference >= 0 ? 'Kapasite fazlası' : 'Kapasite açığı'}
-              value={`${formatSmartNumber(Math.abs(hesap.capacityDifference), 'tr-TR', 0)} adet`}
+              value={`${formatSmartNumber(Math.abs(hesap.capacityDifference), numberLocale, 0)} adet`}
             />
           </div>
         </div>

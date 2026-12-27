@@ -99,7 +99,8 @@ export function getBlogVisual(post: { slug: string; title: string; category: str
   const text = [post.title, post.category, ...(post.keywords || [])].join(' ').toLocaleLowerCase('tr-TR');
   if (/(sac|büküm|bukum|açınım|acinim|kesim|levha)/.test(text)) return blogVisuals.sheetMetal;
   if (/(kılavuz|kilavuz|metrik diş|metrik dis|hatve|ön delik|on delik)/.test(text)) return getToolVisual('makine', 'kilavuz-matkap-hesaplama');
-  if (/(cıvata|civata|tork|vida|kama)/.test(text)) return blogVisuals.fastener;
+  if (/kama/.test(text)) return getToolVisual('makine', 'kama-kanali-hesaplama');
+  if (/(cıvata|civata|tork|vida)/.test(text)) return blogVisuals.fastener;
   if (/(rulman)/.test(text)) return blogVisuals.bearing;
   if (/(dişli|disli)/.test(text)) return blogVisuals.gear;
   if (/(kayış|kayis|kasnak)/.test(text)) return blogVisuals.beltPulley;

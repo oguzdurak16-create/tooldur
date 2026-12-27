@@ -286,7 +286,7 @@ export default function TermalIletimCalculator({ locale = 'tr' }: { locale?: Loc
         <div className="calc-box">
           <div className="grid grid-cols-2 gap-4">
             <div className="p-4 calc-result rounded-xl text-center">
-              <div className="text-xs calc-muted mb-1">{isEnglish ? 'Heat Flow Q' : 'Isı Akısı Q'}</div>
+              <div className="text-xs calc-muted mb-1">{isEnglish ? 'Heat Flow Q' : 'Isı Akışı Q'}</div>
               <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">
                 {formatSmartNumber(sonuc.Q, numberLocale, 2)} W
               </div>
@@ -326,7 +326,7 @@ export default function TermalIletimCalculator({ locale = 'tr' }: { locale?: Loc
           </h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               {isEnglish
@@ -335,15 +335,6 @@ export default function TermalIletimCalculator({ locale = 'tr' }: { locale?: Loc
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              {isEnglish ? (
-                <>Common searches: <strong>thermal conduction calculator</strong>, <strong>heat flow calculation</strong>, <strong>thermal resistance</strong>, <strong>Fourier heat conduction</strong>.</>
-              ) : (
-                <>Sık aramalar: <strong>termal iletim hesaplama</strong>, <strong>ısı akısı hesabı</strong>, <strong>termal direnç</strong>, <strong>fourier ısı iletimi</strong>.</>
-              )}
-            </p>
-          </div>
         </div>
       </section>
 

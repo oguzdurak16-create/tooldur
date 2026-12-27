@@ -6,6 +6,7 @@ import { AlertCircle, Calculator, CheckCircle2, Clipboard, Info, Ruler, Sparkles
 import { generateDrawing } from '@/lib/drawingEngine';
 import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type KeywayRow = {
   min: number;
@@ -81,7 +82,8 @@ const useCaseLabels: { key: UseCase; label: string }[] = [
   { key: 'agir', label: 'Yüksek tork / darbeli' },
 ];
 
-export default function KamaKanaliCalculator() {
+export default function KamaKanaliCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [shaftDiameter, setShaftDiameter] = useState<string>('');
   const [useCase, setUseCase] = useState<UseCase>('genel');
   const [result, setResult] = useState<KeywayRow | null>(null);
@@ -127,10 +129,10 @@ export default function KamaKanaliCalculator() {
   const showError = shaftDiameter !== '' && (Number.isNaN(shaftValue) || !result);
   const drawingLegend = result
     ? [
-        { label: 'd', value: `${formatSmartNumber(shaftValue, 'tr-TR', 2)} mm`, note: 'Girilen mil çapı' },
-        { label: 'b', value: `${formatSmartNumber(result.b, 'tr-TR', 2)} mm`, note: 'Kama/kanal genişliği' },
-        { label: 't₁', value: `${formatSmartNumber(result.t1, 'tr-TR', 2)} mm`, note: 'Mil kanal derinliği' },
-        { label: 't₂', value: `${formatSmartNumber(result.t2, 'tr-TR', 2)} mm`, note: 'Göbek kanal derinliği' },
+        { label: 'd', value: `${formatSmartNumber(shaftValue, numberLocale, 2)} mm`, note: 'Girilen mil çapı' },
+        { label: 'b', value: `${formatSmartNumber(result.b, numberLocale, 2)} mm`, note: 'Kama/kanal genişliği' },
+        { label: 't₁', value: `${formatSmartNumber(result.t1, numberLocale, 2)} mm`, note: 'Mil kanal derinliği' },
+        { label: 't₂', value: `${formatSmartNumber(result.t2, numberLocale, 2)} mm`, note: 'Göbek kanal derinliği' },
       ]
     : [];
 
@@ -139,7 +141,7 @@ export default function KamaKanaliCalculator() {
     : '';
 
   const drawingText = result
-    ? `Kama kanalı: d=${formatSmartNumber(shaftValue, 'tr-TR', 2)} mm, b=${formatSmartNumber(result.b, 'tr-TR', 2)} mm, h=${formatSmartNumber(result.h, 'tr-TR', 2)} mm, t1=${formatSmartNumber(result.t1, 'tr-TR', 2)} mm, t2=${formatSmartNumber(result.t2, 'tr-TR', 2)} mm. Ön kontrol: ${selectedTip.title}. Kanal kenarları çapaksız olacak, keskin köşe kırılacak, montaj sonrası boşluk/vuruntu kontrol edilecek. Kesin tolerans resmi standart, üretici katalog değeri veya mühendislik onayıyla netleştirilecek.`
+    ? `Kama kanalı: d=${formatSmartNumber(shaftValue, numberLocale, 2)} mm, b=${formatSmartNumber(result.b, numberLocale, 2)} mm, h=${formatSmartNumber(result.h, numberLocale, 2)} mm, t1=${formatSmartNumber(result.t1, numberLocale, 2)} mm, t2=${formatSmartNumber(result.t2, numberLocale, 2)} mm. Ön kontrol: ${selectedTip.title}. Kanal kenarları çapaksız olacak, keskin köşe kırılacak, montaj sonrası boşluk/vuruntu kontrol edilecek. Kesin tolerans resmi standart, üretici katalog değeri veya mühendislik onayıyla netleştirilecek.`
     : '';
 
   const copyDrawingText = async () => {
@@ -210,7 +212,7 @@ export default function KamaKanaliCalculator() {
 
         <div className="calc-box-accent mt-6">
           <p className="text-sm font-semibold text-[var(--foreground)]">
-            Bu araç standart tablo kopyası gibi değil, ücretsiz ölçü + tolerans öngörüsü mantığıyla çalışır.
+            Araç mil çapına karşılık gelen kama kesitini ve kanal derinliklerini DIN 6885-1 ölçülerine göre verir.
           </p>
           <p className="calc-prose mt-2">
             Sonuçlar imalat öncesi hızlı kontrol içindir. Kesin teknik resim toleransı; yük, malzeme, yüzey işlemi, göbek boyu, sökülebilirlik ve müşteri şartnamesine göre belirlenmelidir.
@@ -221,10 +223,10 @@ export default function KamaKanaliCalculator() {
           <div className="mt-6 space-y-5">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { label: 'Genişlik b', val: `${formatSmartNumber(result.b, 'tr-TR', 2)} mm` },
-                { label: 'Yükseklik h', val: `${formatSmartNumber(result.h, 'tr-TR', 2)} mm` },
-                { label: 'Mil oluğu t₁', val: `${formatSmartNumber(result.t1, 'tr-TR', 2)} mm` },
-                { label: 'Göbek oluğu t₂', val: `${formatSmartNumber(result.t2, 'tr-TR', 2)} mm` },
+                { label: 'Genişlik b', val: `${formatSmartNumber(result.b, numberLocale, 2)} mm` },
+                { label: 'Yükseklik h', val: `${formatSmartNumber(result.h, numberLocale, 2)} mm` },
+                { label: 'Mil oluğu t₁', val: `${formatSmartNumber(result.t1, numberLocale, 2)} mm` },
+                { label: 'Göbek oluğu t₂', val: `${formatSmartNumber(result.t2, numberLocale, 2)} mm` },
               ].map((item) => (
                 <div key={item.label} className="calc-result rounded-xl p-4 text-center">
                   <div className="text-xs calc-muted mb-1">{item.label}</div>

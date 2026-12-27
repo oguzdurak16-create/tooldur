@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeftRight, Copy, Check, Sparkles, Beaker } from 'lucide-react';
 import { copyTextSafe, formatCompactNumber, formatSmartNumber, parseLocalizedNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const birimler = {
   L: { ad: 'Litre', carpan: 1 },
@@ -31,7 +32,8 @@ const populerDonusumler: Array<{ value: string; from: BirimKey; to: BirimKey; la
   { value: '1', from: 'bbl', to: 'L', label: '1 varil → L' },
 ];
 
-export default function HacimCeviriciCalculator() {
+export default function HacimCeviriciCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [deger, setDeger] = useState('1');
   const [kaynakBirim, setKaynakBirim] = useState<BirimKey>('L');
   const [hedefBirim, setHedefBirim] = useState<BirimKey>('mL');
@@ -44,8 +46,8 @@ export default function HacimCeviriciCalculator() {
     const litreye = sayi * birimler[kaynakBirim].carpan;
     const sonucDeger = litreye / birimler[hedefBirim].carpan;
 
-    return formatSmartNumber(sonucDeger, 'tr-TR', 8);
-  }, [deger, kaynakBirim, hedefBirim]);
+    return formatSmartNumber(sonucDeger, numberLocale, 8);
+  }, [deger, kaynakBirim, hedefBirim, numberLocale]);
 
   const tabloSonuclari = useMemo(() => {
     const sayi = parseLocalizedNumber(deger);
@@ -59,9 +61,9 @@ export default function HacimCeviriciCalculator() {
       .map(([key, val]) => ({
         key,
         ad: val.ad,
-        deger: formatCompactNumber(litreye / val.carpan, 'tr-TR', 6),
+        deger: formatCompactNumber(litreye / val.carpan, numberLocale, 6),
       }));
-  }, [deger, kaynakBirim]);
+  }, [deger, kaynakBirim, numberLocale]);
 
   const birimleriDegistir = () => {
     const temp = kaynakBirim;
@@ -220,19 +222,13 @@ export default function HacimCeviriciCalculator() {
           <h3 className="calc-section-title">Hacim dönüşümü hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç, litre tabanlı dönüşüm mantığıyla hacim birimleri arasında hızlı ve anlaşılır sonuç üretir.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>hacim çevirici</strong>, <strong>litre ml dönüşümü</strong>,
-              <strong> galon litre çevirme</strong>, <strong>cup ml hesabı</strong>.
-            </p>
-          </div>
         </div>
 
         <div className="calc-panel rounded-xl p-4">

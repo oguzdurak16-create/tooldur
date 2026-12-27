@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Calculator, Info, Zap, Receipt, Gauge, Sparkles } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type Sonuc = {
   tuketim: number;
@@ -13,7 +14,8 @@ type Sonuc = {
   toplam: number;
 };
 
-export default function ElektrikFaturaCalculator() {
+export default function ElektrikFaturaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [formData, setFormData] = useState({
     girisYontemi: 'tuketim',
     oncekiEndeks: '',
@@ -216,14 +218,14 @@ export default function ElektrikFaturaCalculator() {
             <div className="flex justify-between items-center py-2 border-b border-[var(--border)]">
               <span className="calc-muted">Tüketim</span>
               <span className="font-medium text-[var(--foreground)]">
-                {formatSmartNumber(sonuc.tuketim, 'tr-TR', 2)} kWh
+                {formatSmartNumber(sonuc.tuketim, numberLocale, 2)} kWh
               </span>
             </div>
 
             <div className="flex justify-between items-center py-2 border-b border-[var(--border)]">
               <span className="calc-muted">Enerji Bedeli</span>
               <span className="font-medium text-[var(--foreground)]">
-                {formatSmartNumber(sonuc.enerjiBedeli, 'tr-TR', 2)} ₺
+                {formatSmartNumber(sonuc.enerjiBedeli, numberLocale, 2)} ₺
               </span>
             </div>
 
@@ -231,7 +233,7 @@ export default function ElektrikFaturaCalculator() {
               <div className="flex justify-between items-center py-2 border-b border-[var(--border)]">
                 <span className="calc-muted">Dağıtım Bedeli</span>
                 <span className="font-medium text-[var(--foreground)]">
-                  {formatSmartNumber(sonuc.dagitimBedeli, 'tr-TR', 2)} ₺
+                  {formatSmartNumber(sonuc.dagitimBedeli, numberLocale, 2)} ₺
                 </span>
               </div>
             )}
@@ -239,7 +241,7 @@ export default function ElektrikFaturaCalculator() {
             <div className="flex justify-between items-center py-2 border-b border-[var(--border)]">
               <span className="calc-muted">Ara Toplam</span>
               <span className="font-medium text-[var(--foreground)]">
-                {formatSmartNumber(sonuc.araToplam, 'tr-TR', 2)} ₺
+                {formatSmartNumber(sonuc.araToplam, numberLocale, 2)} ₺
               </span>
             </div>
 
@@ -247,7 +249,7 @@ export default function ElektrikFaturaCalculator() {
               <div className="flex justify-between items-center py-2 border-b border-[var(--border)]">
                 <span className="calc-muted">KDV ({formData.kdvOrani}%)</span>
                 <span className="font-medium text-[var(--foreground)]">
-                  {formatSmartNumber(sonuc.kdv, 'tr-TR', 2)} ₺
+                  {formatSmartNumber(sonuc.kdv, numberLocale, 2)} ₺
                 </span>
               </div>
             )}
@@ -255,7 +257,7 @@ export default function ElektrikFaturaCalculator() {
             <div className="flex justify-between items-center py-3">
               <span className="text-lg font-semibold text-[var(--foreground)]">Toplam</span>
               <span className="text-2xl font-bold text-amber-500">
-                {formatSmartNumber(sonuc.toplam, 'tr-TR', 2)} ₺
+                {formatSmartNumber(sonuc.toplam, numberLocale, 2)} ₺
               </span>
             </div>
           </div>
@@ -286,19 +288,13 @@ export default function ElektrikFaturaCalculator() {
           <h3 className="calc-section-title">Elektrik faturası hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç, aylık elektrik tüketimini doğrudan kWh olarak veya sayaç endeks farkından hesaplayarak tahmini fatura tutarı oluşturur.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>elektrik faturası hesaplama</strong>, <strong>kwh fatura hesaplama</strong>,
-              <strong> sayaç endeksinden tüketim hesaplama</strong>, <strong>elektrik birim fiyatı hesaplama</strong>.
-            </p>
-          </div>
         </div>
 
         <div className="calc-panel rounded-xl p-4">

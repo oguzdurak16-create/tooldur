@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Home, Sparkles, Info } from 'lucide-react';
 import { parseGroupedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 // Kullanıcı tarafından sağlanan TÜFE oranları
 const TUFE: Record<string, number> = {
@@ -45,7 +46,8 @@ const AYLAR = [
   'Aralık',
 ] as const;
 
-export default function KiraArtisHesaplamaCalculator() {
+export default function KiraArtisHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [kira, setKira] = useState('');
   // SSR/client saat dilimi farkı hydration hatası üretmesin diye başlangıç dönemi sabit tutulur.
   const [ay, setAy] = useState(DEFAULT_AY);
@@ -162,28 +164,28 @@ export default function KiraArtisHesaplamaCalculator() {
                 TÜFE Oranı ({AYLAR[ay - 1]} {yil})
               </span>
               <span className="font-bold text-amber-600 dark:text-amber-400">
-                %{formatSmartNumber(hesap.tufeOran, 'tr-TR', 1)}
+                %{formatSmartNumber(hesap.tufeOran, numberLocale, 1)}
               </span>
             </div>
 
             <div className="calc-soft rounded-xl p-4 flex justify-between items-center">
               <span className="calc-muted text-sm">Mevcut Kira</span>
               <span className="font-bold text-[var(--foreground)]">
-                {formatSmartNumber(hesap.kira, 'tr-TR', 2)} ₺
+                {formatSmartNumber(hesap.kira, numberLocale, 2)} ₺
               </span>
             </div>
 
             <div className="calc-soft rounded-xl p-4 flex justify-between items-center">
               <span className="calc-muted text-sm">Artış Tutarı</span>
               <span className="font-bold text-amber-600 dark:text-amber-400">
-                +{formatSmartNumber(hesap.fark, 'tr-TR', 2)} ₺
+                +{formatSmartNumber(hesap.fark, numberLocale, 2)} ₺
               </span>
             </div>
 
             <div className="calc-result rounded-xl p-4 flex justify-between items-center">
               <span className="font-bold text-[var(--foreground)]">Yasal Yeni Kira</span>
               <span className="font-bold text-2xl text-emerald-600 dark:text-emerald-400">
-                {formatSmartNumber(hesap.yeniKira, 'tr-TR', 2)} ₺
+                {formatSmartNumber(hesap.yeniKira, numberLocale, 2)} ₺
               </span>
             </div>
           </div>
@@ -214,19 +216,13 @@ export default function KiraArtisHesaplamaCalculator() {
           <h3 className="calc-section-title">Kira artış hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç, mevcut kira tutarını seçilen dönem için girilmiş TÜFE oranıyla çarpar ve artış sonrası yeni kira bedelini hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>kira artış hesaplama</strong>, <strong>tüfe kira zammı</strong>,
-              <strong> yeni kira bedeli</strong>, <strong>kira zam oranı hesaplama</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

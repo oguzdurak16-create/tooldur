@@ -24,11 +24,11 @@ const versions = [
     version: 'v18',
     title: 'Çalışma alanı, proje kaydı ve teknik çağrı kütüphanesi',
     date: 'Mayıs 2026',
-    items: ['Araç sayfalarına geçmişe kaydet, projeye aktar ve PDF/yazdır aksiyonları eklendi.', 'Teknik çağrı kütüphanesi ayrı sayfa olarak hazırlandı.', 'Roadmap ve sürüm notları sayfaları oluşturuldu.', 'Blog tarafına yeni SEO odaklı mühendislik yazıları eklendi.'],
+    items: ['Araç sayfalarına geçmişe kaydet, projeye aktar ve PDF/yazdır aksiyonları eklendi.', 'Teknik çağrı kütüphanesi ayrı sayfa olarak hazırlandı.', 'Roadmap ve sürüm notları sayfaları oluşturuldu.', 'Bloga yeni mühendislik yazıları eklendi.'],
   },
   {
     version: 'v17',
-    title: 'Blog ve SEO altyapısı',
+    title: 'Blog altyapısı',
     date: 'Mayıs 2026',
     items: ['Blog ana sayfası eklendi.', 'İlk mühendislik blog yazıları yayına hazırlandı.', 'Blog yazıları sitemap içine alındı.', 'Article ve FAQ schema yapısı oluşturuldu.'],
   },

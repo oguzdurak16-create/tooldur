@@ -8,11 +8,12 @@ import { mgStories } from '@/data/mgStories';
 import { getIndexableCategories, getIndexableTools } from '@/lib/seoFocus';
 import { getIcon, Calculator } from '@/lib/icons';
 import styles from './home.module.css';
+import { languageAlternates } from '@/lib/siteLanguage';
 
 export const metadata: Metadata = {
   title: { absolute: 'Mühendislik Hesaplama: Tolerans, Sac ve Pompa | Tooldur' },
   description: 'Metrik diş tablosu, kılavuz matkap çapları, dalgıç pompa, torna derece, ISO tolerans ve imalat hesapları için ücretsiz online mühendislik araçları.',
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: languageAlternates('home') },
   openGraph: { type: 'website', locale: 'tr_TR', url: '/', siteName: 'Tooldur', title: 'Mühendislik Hesaplama Araçları | Tooldur', description: 'Sac ağırlığı, ISO tolerans, metrik diş ve pompa gücünü hesaplayın. Birimleri, hesap kapsamını ve sonucu aynı araçta kontrol edin.', images: [{ url: '/og-image.png', width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'Mühendislik Hesaplama Araçları | Tooldur', description: 'Tolerans, sac ağırlığı, metrik diş ve pompa hesabına doğrudan ulaşın.', images: ['/og-image.png'] },
 };

@@ -6,6 +6,7 @@ import { Calculator, Info, Sparkles } from 'lucide-react';
 import { generateDrawing } from '@/lib/drawingEngine';
 import TeknikCizimPanel from '@/components/TeknikCizimPanel';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type HesaplamaTipi = 'gerilim' | 'akim' | 'direnc';
 
@@ -15,7 +16,8 @@ type Sonuc = {
   aciklama: string;
 };
 
-export default function OhmKanunuCalculator() {
+export default function OhmKanunuCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [hesaplamaTipi, setHesaplamaTipi] = useState<HesaplamaTipi>('gerilim');
   const [formData, setFormData] = useState({
     gerilim: '',
@@ -196,7 +198,7 @@ export default function OhmKanunuCalculator() {
           <h3 className="text-lg font-semibold text-[var(--foreground)] mb-4">Sonuç</h3>
           <div className="calc-result rounded-xl p-6 text-center">
             <span className="text-4xl font-bold text-blue-600 dark:text-blue-400">
-              {formatSmartNumber(sonuc.deger, 'tr-TR', 4)}
+              {formatSmartNumber(sonuc.deger, numberLocale, 4)}
             </span>
             <span className="text-xl calc-muted ml-2">{sonuc.birim}</span>
             <p className="calc-muted mt-2">{sonuc.aciklama}</p>

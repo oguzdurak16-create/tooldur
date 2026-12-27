@@ -39,6 +39,12 @@ export default function TechnicalReferences() {
           );
         })}
       </section>
+      <section className={styles.explain} aria-labelledby="table-use">
+        <h2 id="table-use">Tablo değerini resme geçirmeden önce</h2>
+        <p>Tablodaki kanal çapı ve genişliği nominal değerdir. Resimde toleransı da yazın; segman ve kama kanalında montajı belirleyen çoğu zaman bu toleranstır.</p>
+        <p>Nominal çap aralığın sınırındaysa satır başlığını dikkatli okuyun. “22’den büyük, 30 dahil” ifadesinde 30 mm bu satıra, 30,5 mm sonraki satıra girer.</p>
+        <p>DN ve inç değerleri borunun adıdır, ölçüsü değildir. Kelepçe, flanş veya delik için dış çap sütununu kullanın.</p>
+      </section>
     </>
   );
 }

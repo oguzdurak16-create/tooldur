@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from 'react';
 import { Calculator, Percent, Sparkles, Info } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type HesaplamaTipi =
   | 'yuzdeHesapla'
@@ -32,7 +33,8 @@ function temizSayisal(value: string) {
   return value.replace(/[^0-9.,-]/g, '');
 }
 
-export default function YuzdeHesaplamaCalculator() {
+export default function YuzdeHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const fieldId = useId();
   const [error, setError] = useState('');
   const [hesaplamaTipi, setHesaplamaTipi] = useState<HesaplamaTipi>('yuzdeHesapla');
@@ -80,31 +82,31 @@ export default function YuzdeHesaplamaCalculator() {
       case 'yuzdeHesapla':
         if (Number.isNaN(s1) || Number.isNaN(y)) return;
         sonucDeger = s1 * (y / 100);
-        aciklama = `${formatSmartNumber(s1, 'tr-TR', 4)} sayısının %${formatSmartNumber(y, 'tr-TR', 4)}'i = ${formatSmartNumber(sonucDeger, 'tr-TR', 4)}`;
+        aciklama = `${formatSmartNumber(s1, numberLocale, 4)} sayısının %${formatSmartNumber(y, numberLocale, 4)}'i = ${formatSmartNumber(sonucDeger, numberLocale, 4)}`;
         break;
 
       case 'yuzdeBul':
         if (Number.isNaN(s1) || Number.isNaN(s2) || s2 === 0) return;
         sonucDeger = (s1 / s2) * 100;
-        aciklama = `${formatSmartNumber(s1, 'tr-TR', 4)}, ${formatSmartNumber(s2, 'tr-TR', 4)} sayısının %${formatSmartNumber(sonucDeger, 'tr-TR', 4)}'i`;
+        aciklama = `${formatSmartNumber(s1, numberLocale, 4)}, ${formatSmartNumber(s2, numberLocale, 4)} sayısının %${formatSmartNumber(sonucDeger, numberLocale, 4)}'i`;
         break;
 
       case 'yuzdeArtis':
         if (Number.isNaN(s1) || Number.isNaN(y)) return;
         sonucDeger = s1 * (1 + y / 100);
-        aciklama = `${formatSmartNumber(s1, 'tr-TR', 4)} + %${formatSmartNumber(y, 'tr-TR', 4)} artış = ${formatSmartNumber(sonucDeger, 'tr-TR', 4)}`;
+        aciklama = `${formatSmartNumber(s1, numberLocale, 4)} + %${formatSmartNumber(y, numberLocale, 4)} artış = ${formatSmartNumber(sonucDeger, numberLocale, 4)}`;
         break;
 
       case 'yuzdeAzalis':
         if (Number.isNaN(s1) || Number.isNaN(y)) return;
         sonucDeger = s1 * (1 - y / 100);
-        aciklama = `${formatSmartNumber(s1, 'tr-TR', 4)} - %${formatSmartNumber(y, 'tr-TR', 4)} azalış = ${formatSmartNumber(sonucDeger, 'tr-TR', 4)}`;
+        aciklama = `${formatSmartNumber(s1, numberLocale, 4)} - %${formatSmartNumber(y, numberLocale, 4)} azalış = ${formatSmartNumber(sonucDeger, numberLocale, 4)}`;
         break;
 
       case 'artisMiktari':
         if (Number.isNaN(s1) || Number.isNaN(s2) || s1 === 0) return;
         sonucDeger = ((s2 - s1) / s1) * 100;
-        aciklama = `${formatSmartNumber(s1, 'tr-TR', 4)}'den ${formatSmartNumber(s2, 'tr-TR', 4)}'ye değişim = %${formatSmartNumber(sonucDeger, 'tr-TR', 4)}`;
+        aciklama = `${formatSmartNumber(s1, numberLocale, 4)}'den ${formatSmartNumber(s2, numberLocale, 4)}'ye değişim = %${formatSmartNumber(sonucDeger, numberLocale, 4)}`;
         break;
 
       default:
@@ -116,7 +118,7 @@ export default function YuzdeHesaplamaCalculator() {
       return;
     }
     setSonuc({
-      deger: sonucDeger.toLocaleString('tr-TR', { maximumFractionDigits: 4 }),
+      deger: sonucDeger.toLocaleString(numberLocale, { maximumFractionDigits: 4 }),
       aciklama,
     });
   };
@@ -282,19 +284,13 @@ export default function YuzdeHesaplamaCalculator() {
           <h3 className="calc-section-title">Yüzde hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç yüzde bulma, yüzde artış-azalış ve iki sayı arasındaki yüzde farkını hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>yüzde hesaplama</strong>, <strong>zam oranı hesaplama</strong>,
-              <strong> indirim hesaplama</strong>, <strong>yüzde değişim hesabı</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const callouts = [
-  { title: 'Genel tolerans notu', tag: 'Tolerans', text: 'Belirtilmeyen ölçüler için genel tolerans ISO 2768-mK kabul edilecektir. Kritik ölçüler teknik resim üzerinde ayrıca belirtilmiştir.' },
+  { title: 'Genel tolerans notu', tag: 'Tolerans', text: 'Belirtilmeyen ölçüler için genel tolerans ISO 2768-m kabul edilecektir. Kritik ölçüler teknik resim üzerinde ayrıca belirtilmiştir.' },
   { title: 'Yüzey pürüzlülüğü notu', tag: 'Yüzey', text: 'İşlenmiş yüzeylerde Ra 3.2, yataklama ve sızdırmazlık yüzeylerinde Ra 1.6 değeri hedeflenecektir. Çapak ve keskin köşe bırakılmayacaktır.' },
   { title: 'Kama kanalı çağrısı', tag: 'Kama', text: 'Kama kanalı ölçüleri ilgili mil çapına göre seçilecektir. Kanal yanakları çapaksız olacak, montaj sonrası kama boşluğu ve vuruntu kontrol edilecektir.' },
   { title: 'Rulman yatağı notu', tag: 'Rulman', text: 'Rulman oturma yüzeylerinde ölçü, eşmerkezlilik ve yüzey kalitesi birlikte kontrol edilecektir. Tolerans seçimi rulman tipi ve yük karakterine göre doğrulanacaktır.' },

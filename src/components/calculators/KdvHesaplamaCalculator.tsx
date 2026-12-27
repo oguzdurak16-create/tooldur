@@ -3,10 +3,12 @@
 import { useMemo, useState } from 'react';
 import { Receipt, Sparkles, Megaphone } from 'lucide-react';
 import { parseGroupedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const ORANLAR = [1, 10, 20] as const;
 
-export default function KdvHesaplamaCalculator() {
+export default function KdvHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [mod, setMod] = useState<'dahil' | 'hariç'>('hariç');
   const [tutar, setTutar] = useState('');
   const [oran, setOran] = useState(20);
@@ -119,21 +121,21 @@ export default function KdvHesaplamaCalculator() {
             <div className="calc-soft rounded-xl p-4 flex justify-between items-center">
               <span className="calc-muted text-sm">KDV Hariç Tutar</span>
               <span className="font-bold text-[var(--foreground)]">
-                {formatSmartNumber(hesap.kdvHaric, 'tr-TR', 2)} ₺
+                {formatSmartNumber(hesap.kdvHaric, numberLocale, 2)} ₺
               </span>
             </div>
 
             <div className="calc-soft rounded-xl p-4 flex justify-between items-center">
               <span className="calc-muted text-sm">KDV Tutarı (%{oran})</span>
               <span className="font-bold text-amber-600 dark:text-amber-400">
-                {formatSmartNumber(hesap.kdvTutar, 'tr-TR', 2)} ₺
+                {formatSmartNumber(hesap.kdvTutar, numberLocale, 2)} ₺
               </span>
             </div>
 
             <div className="calc-result rounded-xl p-4 flex justify-between items-center">
               <span className="text-[var(--foreground)] font-bold">KDV Dahil Toplam</span>
               <span className="font-bold text-2xl text-emerald-600 dark:text-emerald-400">
-                {formatSmartNumber(hesap.kdvDahil, 'tr-TR', 2)} ₺
+                {formatSmartNumber(hesap.kdvDahil, numberLocale, 2)} ₺
               </span>
             </div>
           </div>
@@ -157,19 +159,13 @@ export default function KdvHesaplamaCalculator() {
           <h3 className="calc-section-title">KDV hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç KDV hariç tutardan KDV dahil fiyatı veya KDV dahil tutardan net satış tutarını hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>kdv hesaplama</strong>, <strong>kdv dahil hariç hesaplama</strong>,
-              <strong> yüzde 20 kdv</strong>, <strong>fiyat üzerine kdv ekleme</strong>.
-            </p>
-          </div>
         </div>
       </section>
 

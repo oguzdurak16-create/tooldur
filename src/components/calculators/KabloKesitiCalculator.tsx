@@ -108,6 +108,7 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
       generateDrawing({
         type: 'kablo_kesit_elektrik',
         result: result.standartKesit,
+        label: formData.iletkenTipi === 'bakir' ? 'Bakır' : 'Alüminyum',
       })
     );
 
@@ -343,7 +344,7 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
           </h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               {isEnglish
@@ -352,15 +353,6 @@ export default function KabloKesitiCalculator({ locale = 'tr' }: { locale?: Loca
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              {isEnglish ? (
-                <>Common searches: <strong>cable size calculator</strong>, <strong>voltage drop calculation</strong>, <strong>cable selection by current</strong>, <strong>copper cable size</strong>.</>
-              ) : (
-                <>Sık aramalar: <strong>kablo kesiti hesaplama</strong>, <strong>gerilim düşümü hesabı</strong>, <strong>akıma göre kablo seçimi</strong>, <strong>bakır kablo kesiti</strong>.</>
-              )}
-            </p>
-          </div>
         </div>
 
         <div className="calc-panel rounded-xl p-4">

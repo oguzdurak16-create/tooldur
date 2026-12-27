@@ -9,7 +9,7 @@
     "lint": "eslint src",
     "seo:audit": "node scripts/seo-data-audit.mjs",
     "lint:fix": "eslint src --fix",
-    "test:calculations": "node --experimental-strip-types scripts/check-calculator-inputs.mjs && node --experimental-strip-types scripts/check-milling.mjs"
+    "test:calculations": "node --experimental-strip-types scripts/check-calculator-inputs.mjs && node --experimental-strip-types scripts/check-milling.mjs && node --experimental-strip-types scripts/check-engineering.mjs"
   },
   "dependencies": {
     "@mlightcad/libredwg-web": "0.9.0",

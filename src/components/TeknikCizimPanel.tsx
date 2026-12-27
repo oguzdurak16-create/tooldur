@@ -45,7 +45,7 @@ export default function TeknikCizimPanel({
   const safeSvgContent = sanitizeSvgContent(svgContent);
   const effectiveDescription =
     description ||
-    "Bu çizim sonuç ölçülerinin parça üzerinde nerede kullanıldığını anlatan görsel ön kontroldür. İmalata geçmeden önce ölçü toleransı, yüzey kalitesi, malzeme ve montaj şartı teknik resimde ayrıca netleştirilmelidir.";
+    "Çizim girdiğiniz değerlerle üretilir ve sonucu görselleştirir; imalat resmi değildir.";
 
   /* ── ZOOM ───────────────────────────────────────── */
   const zoom = useCallback((delta: number) => {
@@ -311,14 +311,6 @@ export default function TeknikCizimPanel({
           )}
         </div>
       )}
-
-      <div className="px-4 py-3 bg-white border-b border-secondary-100">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs text-secondary-600">
-          <div className="rounded-xl bg-secondary-50 border border-secondary-100 px-3 py-2"><strong>1.</strong> Ölçünün hangi yüzeye ait olduğunu kontrol edin.</div>
-          <div className="rounded-xl bg-secondary-50 border border-secondary-100 px-3 py-2"><strong>2.</strong> Tolerans, yüzey ve kenar notunu teknik resimde ayrıca belirtin.</div>
-          <div className="rounded-xl bg-secondary-50 border border-secondary-100 px-3 py-2"><strong>3.</strong> SVG/PNG çıktıyı ön kontrol görseli olarak kullanın.</div>
-        </div>
-      </div>
 
       {/* ── CANVAS ALANI ── */}
       <div

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Locale } from '@/lib/siteLanguage';
 import { useMemo, useState } from 'react';
 import { CheckCircle2, Copy, Gauge, Info, Layers, Sparkles, Wrench } from 'lucide-react';
 import type { Tool } from '@/data/tools';
@@ -26,13 +27,18 @@ const processTargets: Record<ProcessKey, { label: string; recommended: number; n
   polisaj: { label: 'Polisaj', recommended: 0.4, note: 'Sızdırmazlık, görünür yüzey veya düşük sürtünme ihtiyacında daha ince yüzey istenebilir.' },
 };
 
-const fmt = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
 
 function nearestRow(ra: number) {
   return rows.reduce((best, item) => Math.abs(item.ra - ra) < Math.abs(best.ra - ra) ? item : best, rows[0]);
 }
 
-export default function YuzeyPuruzluluguCalculator({ tool }: { tool?: Tool }) {
+const processEnglish: Record<ProcessKey, string> = {
+  torna: 'Turning', freze: 'Milling', taslama: 'Grinding', lazer: 'Laser / plasma cutting', dokum: 'As-cast surface', polisaj: 'Polishing',
+};
+
+export default function YuzeyPuruzluluguCalculator({ tool, locale = 'tr' }: { tool?: Tool; locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
+  const fmt = (n: number) => n.toLocaleString(numberLocale, { maximumFractionDigits: 2 });
   const [process, setProcess] = useState<ProcessKey>('freze');
   const [ra, setRa] = useState('3.2');
   const [copied, setCopied] = useState(false);
@@ -40,7 +46,9 @@ export default function YuzeyPuruzluluguCalculator({ tool }: { tool?: Tool }) {
   const raNumber = Number(ra.replace(',', '.')) || processTargets[process].recommended;
   const row = useMemo(() => nearestRow(raNumber), [raNumber]);
   const rzApprox = raNumber * 4;
-  const callout = `Yüzey pürüzlülüğü: Ra ${fmt(raNumber)} µm (${row.n} yaklaşık)\nYaklaşık Rz: ${fmt(rzApprox)} µm\nİşlem önerisi: ${processTargets[process].label}\nNot: Keskin kenarlar çapaksız olacak, ölçü ve yüzey kalite şartı teknik resimde ayrıca kontrol edilecek.`;
+  const callout = locale === 'en'
+    ? `Surface roughness: Ra ${fmt(raNumber)} µm (approx. ${row.n})\nApproximate Rz: ${fmt(rzApprox)} µm\nSuggested process: ${processEnglish[process]}\nNote: Deburr sharp edges. State dimensions and surface requirements separately on the drawing.`
+    : `Yüzey pürüzlülüğü: Ra ${fmt(raNumber)} µm (${row.n} yaklaşık)\nYaklaşık Rz: ${fmt(rzApprox)} µm\nİşlem önerisi: ${processTargets[process].label}\nNot: Keskin kenarlar çapaksız olacak, ölçü ve yüzey kalite şartı teknik resimde ayrıca kontrol edilecek.`;
 
   const copy = async () => {
     try {

@@ -3,6 +3,8 @@
 import { useMemo, useState } from 'react';
 import { AlertTriangle, Calculator, Sparkles } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import { correlationFactor, weldResistance } from '@/lib/weld';
+import type { Locale } from '@/lib/siteLanguage';
 
 const KAYNAK_TIPLERI = [
   { ad: 'Alın Kaynağı (Butt Weld)', tip: 'alin' },
@@ -22,7 +24,8 @@ const ELEKTROTLAR = [
   { ad: 'E60', fu_w: 600 },
 ] as const;
 
-export default function KaynakDikisiHesaplamaCalculator() {
+export default function KaynakDikisiHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [tip, setTip] = useState(0);
   const [malzeme, setMalzeme] = useState(0);
   const [elektrot, setElektrot] = useState(1);
@@ -42,30 +45,20 @@ export default function KaynakDikisiHesaplamaCalculator() {
 
     if (a <= 0 || L <= 0 || F <= 0) return null;
 
-    let A_w = 0;
-    let sigma = 0;
-    let tau = 0;
-    let kapasite = 0;
-    let oranText = '';
-
-    if (isAlin) {
-      A_w = a * L;
-      sigma = A_w > 0 ? (F * 1000) / A_w : 0;
-      tau = 0;
-      const f_vw = mal.fu / gamma;
-      kapasite = (A_w * f_vw) / 1000;
-      oranText = `σ = F/A = ${F}×1000 / ${formatSmartNumber(A_w, 'tr-TR', 0)} = ${formatSmartNumber(sigma, 'tr-TR', 1)} MPa`;
-    } else {
-      const beta_w =
-        mal.fy <= 235 ? 0.8 : mal.fy <= 275 ? 0.85 : mal.fy <= 355 ? 0.9 : 1.0;
-
-      A_w = a * L;
-      const f_vw_d = elek.fu_w / (Math.sqrt(3) * beta_w * gamma);
-      sigma = A_w > 0 ? (F * 1000) / A_w : 0;
-      tau = sigma / Math.sqrt(2);
-      kapasite = (f_vw_d * A_w) / 1000;
-      oranText = `τ = F/(a·L·√3) → f_vw,d = ${elek.fu_w}/(√3×${beta_w}×${gamma}) = ${formatSmartNumber(f_vw_d, 'tr-TR', 1)} MPa`;
-    }
+    // Elektrot ana malzemeden zayıfsa düşük olan çekme dayanımı kullanılır.
+    const fu = isAlin ? mal.fu : Math.min(mal.fu, elek.fu_w);
+    const { area: A_w, strength, resistanceKN: kapasite } = weldResistance({
+      kind: isAlin ? 'butt' : 'fillet',
+      thickness: a,
+      length: L,
+      fy: mal.fy,
+      fu,
+      gammaM2: gamma,
+    });
+    const sigma = (F * 1000) / A_w;
+    const oranText = isAlin
+      ? `f_d = min(fy/γM0; ${locale === 'tr' ? '0,9' : '0.9'}·fu/γM2) = ${formatSmartNumber(strength, numberLocale, 1)} MPa`
+      : `f_vw,d = fu/(√3·βw·γM2) = ${fu}/(√3×${correlationFactor(mal.fy)}×${gamma}) = ${formatSmartNumber(strength, numberLocale, 1)} MPa`;
 
     const kullanimOrani = kapasite > 0 ? (F / kapasite) * 100 : 0;
     const guvenli = kullanimOrani <= 100;
@@ -80,13 +73,12 @@ export default function KaynakDikisiHesaplamaCalculator() {
       isAlin,
       A_w,
       sigma,
-      tau,
       kapasite,
       oranText,
       kullanimOrani,
       guvenli,
     };
-  }, [tip, malzeme, elektrot, kalinlik, uzunluk, kuvvet, guvenlik]);
+  }, [tip, malzeme, elektrot, kalinlik, uzunluk, kuvvet, guvenlik, locale, numberLocale]);
 
   return (
     <div className="space-y-6">
@@ -193,13 +185,13 @@ export default function KaynakDikisiHesaplamaCalculator() {
 
           <div className="grid grid-cols-2 gap-3">
             {[
-              { l: 'Dikiş Kesit Alanı A_w', v: `${formatSmartNumber(hesap.A_w, 'tr-TR', 0)} mm²` },
+              { l: 'Dikiş Kesit Alanı A_w', v: `${formatSmartNumber(hesap.A_w, numberLocale, 0)} mm²` },
               {
-                l: hesap.isAlin ? 'Normal Gerilme σ' : 'Kayma Gerilmesi τ',
-                v: `${formatSmartNumber(hesap.isAlin ? hesap.sigma : hesap.tau, 'tr-TR', 1)} MPa`,
+                l: hesap.isAlin ? 'Normal Gerilme σ' : 'Boğaz Gerilmesi F/(a·L)',
+                v: `${formatSmartNumber(hesap.sigma, numberLocale, 1)} MPa`,
               },
-              { l: 'Dikiş Kapasitesi F_Rd', v: `${formatSmartNumber(hesap.kapasite, 'tr-TR', 1)} kN` },
-              { l: 'Kullanım Oranı', v: `%${formatSmartNumber(hesap.kullanimOrani, 'tr-TR', 1)}` },
+              { l: 'Dikiş Kapasitesi F_Rd', v: `${formatSmartNumber(hesap.kapasite, numberLocale, 1)} kN` },
+              { l: 'Kullanım Oranı', v: `%${formatSmartNumber(hesap.kullanimOrani, numberLocale, 1)}` },
             ].map((r, i) => (
               <div
                 key={i}
@@ -223,7 +215,7 @@ export default function KaynakDikisiHesaplamaCalculator() {
           <div className="text-sm">
             <p className="font-bold text-[var(--foreground)] mb-1">EN 1993-1-8 Notu</p>
             <p className="calc-prose">
-              Köşe kaynaklarında boğaz kalınlığı a, dikiş kenar ölçüsünün yaklaşık 0.7 katı alınır. Çift taraflı dikişlerde toplam alan iki katına çıkar. Bu hesap basitleştirilmiş yöntemle yapılmıştır; detaylı yöntemde yönlü gerilme bileşenleri ayrıca kontrol edilir.
+              Köşe kaynaklarında boğaz kalınlığı a, dikiş kenar ölçüsünün yaklaşık 0.7 katı alınır. Çift taraflı dikişlerde toplam alan iki katına çıkar. Bu hesap basitleştirilmiş yöntemle yapılmıştır; çekme dayanımı olarak zayıf parçanın değeri alınır. Alın kaynağında tam nüfuziyet varsayılır ve zayıf levhanın dayanımı esas alınır.
             </p>
           </div>
         </div>
@@ -235,19 +227,13 @@ export default function KaynakDikisiHesaplamaCalculator() {
           <h3 className="calc-section-title">Kaynak dikişi hesabı hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Bu araç alın ve köşe kaynaklarında etkin kaynak alanına göre yaklaşık taşıma kapasitesini ve kullanım oranını hesaplar.
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>kaynak dikişi hesaplama</strong>, <strong>köşe kaynağı kapasitesi</strong>,
-              <strong> alın kaynağı gerilme hesabı</strong>, <strong>en 1993 kaynak kontrolü</strong>.
-            </p>
-          </div>
         </div>
       </section>
     </div>

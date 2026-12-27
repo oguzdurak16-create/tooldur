@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from 'react';
 import { Gauge, Info, Sparkles } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type HeadMode = 'total' | 'components';
 
@@ -32,7 +33,8 @@ function nextStandardMotor(requiredKw: number) {
   return STANDARD_MOTOR_KW.find((value) => value >= requiredKw) || requiredKw;
 }
 
-export default function PompaGucHesaplamaCalculator() {
+export default function PompaGucHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [headMode, setHeadMode] = useState<HeadMode>('total');
   const [debi, setDebi] = useState('50');
   const [toplamBasma, setToplamBasma] = useState('30');
@@ -187,25 +189,25 @@ export default function PompaGucHesaplamaCalculator() {
 
           {headMode === 'components' && (
             <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <ResultCard label="Statik yükseklik" value={`${formatSmartNumber(hesap.staticHead, 'tr-TR', 2)} m`} />
-              <ResultCard label="Hat kayıpları" value={`${formatSmartNumber(hesap.frictionHead, 'tr-TR', 2)} m`} />
-              <ResultCard label="Basınç karşılığı" value={`${formatSmartNumber(hesap.pressureHead, 'tr-TR', 2)} m`} />
-              <ResultCard label="Toplam basma H" value={`${formatSmartNumber(hesap.H, 'tr-TR', 2 )} m`} accent />
+              <ResultCard label="Statik yükseklik" value={`${formatSmartNumber(hesap.staticHead, numberLocale, 2)} m`} />
+              <ResultCard label="Hat kayıpları" value={`${formatSmartNumber(hesap.frictionHead, numberLocale, 2)} m`} />
+              <ResultCard label="Basınç karşılığı" value={`${formatSmartNumber(hesap.pressureHead, numberLocale, 2)} m`} />
+              <ResultCard label="Toplam basma H" value={`${formatSmartNumber(hesap.H, numberLocale, 2 )} m`} accent />
             </div>
           )}
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <ResultCard label="Hidrolik güç" value={`${formatSmartNumber(hesap.hydraulicKw, 'tr-TR', 3)} kW`} />
-            <ResultCard label="Pompa mil gücü" value={`${formatSmartNumber(hesap.shaftKw, 'tr-TR', 3)} kW`} />
-            <ResultCard label={`Paylı gerekli motor (${formatSmartNumber(hesap.margin, 'tr-TR', 1)}%)`} value={`${formatSmartNumber(hesap.requiredMotorKw, 'tr-TR', 3)} kW`} />
-            <ResultCard label={hesap.requiredMotorKw <= 400 ? "Önerilen standart motor" : "Gerekli motor gücü ön seçimi"} value={`${formatSmartNumber(hesap.standardMotorKw, 'tr-TR', 2)} kW`} note={hesap.requiredMotorKw <= 400 ? `${formatSmartNumber(hesap.hp, 'tr-TR', 2)} HP` : "Listelenen 400 kW üst sınırı aşıldı; üretici seçimi gerekir."} accent />
-            <ResultCard label="Tahmini elektrik giriş gücü" value={`${formatSmartNumber(hesap.electricalInputKw, 'tr-TR', 2)} kW`} note={`Çalışma noktasında motor verimi: %${formatSmartNumber(hesap.etaMotor, 'tr-TR', 1)}`} />
-            <ResultCard label="Debi dönüşümü" value={`${formatSmartNumber(hesap.Qm3s * 1000, 'tr-TR', 2)} L/s`} note={`${formatSmartNumber(hesap.Q, 'tr-TR', 2)} m³/h`} />
+            <ResultCard label="Hidrolik güç" value={`${formatSmartNumber(hesap.hydraulicKw, numberLocale, 3)} kW`} />
+            <ResultCard label="Pompa mil gücü" value={`${formatSmartNumber(hesap.shaftKw, numberLocale, 3)} kW`} />
+            <ResultCard label={`Paylı gerekli motor (${formatSmartNumber(hesap.margin, numberLocale, 1)}%)`} value={`${formatSmartNumber(hesap.requiredMotorKw, numberLocale, 3)} kW`} />
+            <ResultCard label={hesap.requiredMotorKw <= 400 ? "Önerilen standart motor" : "Gerekli motor gücü ön seçimi"} value={`${formatSmartNumber(hesap.standardMotorKw, numberLocale, 2)} kW`} note={hesap.requiredMotorKw <= 400 ? `${formatSmartNumber(hesap.hp, numberLocale, 2)} HP` : "Listelenen 400 kW üst sınırı aşıldı; üretici seçimi gerekir."} accent />
+            <ResultCard label="Tahmini elektrik giriş gücü" value={`${formatSmartNumber(hesap.electricalInputKw, numberLocale, 2)} kW`} note={`Çalışma noktasında motor verimi: %${formatSmartNumber(hesap.etaMotor, numberLocale, 1)}`} />
+            <ResultCard label="Debi dönüşümü" value={`${formatSmartNumber(hesap.Qm3s * 1000, numberLocale, 2)} L/s`} note={`${formatSmartNumber(hesap.Q, numberLocale, 2)} m³/h`} />
           </div>
 
           <div className="mt-4 calc-panel rounded-xl p-4 text-xs">
-            <p className="font-mono calc-muted">Pmil = {formatSmartNumber(hesap.rho, 'tr-TR', 0)} × {formatSmartNumber(hesap.g, 'tr-TR', 2)} × {formatSmartNumber(hesap.Qm3s, 'tr-TR', 5)} × {formatSmartNumber(hesap.H, 'tr-TR', 2)} / {formatSmartNumber(hesap.etaPump / 100, 'tr-TR', 3)}</p>
-            <p className="font-mono calc-muted mt-1">Pompa mil gücü (üstteki W sonucu / 1000) = {formatSmartNumber(hesap.shaftKw, 'tr-TR', 3)} kW</p>
+            <p className="font-mono calc-muted">Pmil = {formatSmartNumber(hesap.rho, numberLocale, 0)} × {formatSmartNumber(hesap.g, numberLocale, 2)} × {formatSmartNumber(hesap.Qm3s, numberLocale, 5)} × {formatSmartNumber(hesap.H, numberLocale, 2)} / {formatSmartNumber(hesap.etaPump / 100, numberLocale, 3)}</p>
+            <p className="font-mono calc-muted mt-1">Pompa mil gücü (üstteki W sonucu / 1000) = {formatSmartNumber(hesap.shaftKw, numberLocale, 3)} kW</p>
           </div>
         </div>
       )}

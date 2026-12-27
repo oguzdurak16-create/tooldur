@@ -3,10 +3,12 @@
 import { useMemo, useState } from 'react';
 import { Activity, Info } from 'lucide-react';
 import { parseLocalizedNumber, parseGroupedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 type Result = { k: number; delta: number; ratio: number; wahl: number; stress: number; solidLength: number };
 
-export default function YayHesaplamaCalculator() {
+export default function YayHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [d, setD] = useState('5');
   const [D, setDMean] = useState('40');
   const [n, setN] = useState('8');
@@ -51,12 +53,12 @@ export default function YayHesaplamaCalculator() {
         <div className="calc-box">
           <h3 className="text-blue-600 dark:text-blue-400 text-sm font-bold mb-4">Yay Sonuçları</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <Card label="Yay rijitliği" value={`${formatSmartNumber(result.k, 'tr-TR', 2)} N/mm`} />
-            <Card label="Sıkışma" value={`${formatSmartNumber(result.delta, 'tr-TR', 2)} mm`} />
-            <Card label="Sarım oranı C" value={formatSmartNumber(result.ratio, 'tr-TR', 2)} />
-            <Card label="Wahl faktörü" value={formatSmartNumber(result.wahl, 'tr-TR', 3)} />
-            <Card label="Maks. kayma gerilmesi" value={`${formatSmartNumber(result.stress, 'tr-TR', 1)} MPa`} />
-            <Card label="Yaklaşık blok boyu" value={`${formatSmartNumber(result.solidLength, 'tr-TR', 1)} mm`} />
+            <Card label="Yay rijitliği" value={`${formatSmartNumber(result.k, numberLocale, 2)} N/mm`} />
+            <Card label="Sıkışma" value={`${formatSmartNumber(result.delta, numberLocale, 2)} mm`} />
+            <Card label="Sarım oranı C" value={formatSmartNumber(result.ratio, numberLocale, 2)} />
+            <Card label="Wahl faktörü" value={formatSmartNumber(result.wahl, numberLocale, 3)} />
+            <Card label="Maks. kayma gerilmesi" value={`${formatSmartNumber(result.stress, numberLocale, 1)} MPa`} />
+            <Card label="Yaklaşık blok boyu" value={`${formatSmartNumber(result.solidLength, numberLocale, 1)} mm`} />
           </div>
         </div>
       )}

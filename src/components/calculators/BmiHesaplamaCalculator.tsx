@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Activity, Scale, Ruler, UserRound, Sparkles, Info } from 'lucide-react';
 import { parseLocalizedNumber, formatSmartNumber } from '@/lib/calculator-utils';
+import type { Locale } from '@/lib/siteLanguage';
 
 const KATEGORILER = [
   { min: 0, max: 18.5, label: 'Zayıf', renk: '#60a5fa', emoji: '🔵' },
@@ -13,7 +14,8 @@ const KATEGORILER = [
   { min: 40, max: 999, label: 'Morbid Obez', renk: '#dc2626', emoji: '⚫' },
 ] as const;
 
-export default function BmiHesaplamaCalculator() {
+export default function BmiHesaplamaCalculator({ locale = 'tr' }: { locale?: Locale }) {
+  const numberLocale = locale === 'en' ? 'en-US' : 'tr-TR';
   const [boy, setBoy] = useState('');
   const [kilo, setKilo] = useState('');
   const [yas, setYas] = useState('');
@@ -133,7 +135,7 @@ export default function BmiHesaplamaCalculator() {
 
           <div className="text-center mb-2">
             <div className="text-4xl font-bold" style={{ color: hesap.kategori.renk }}>
-              {formatSmartNumber(hesap.bmi, 'tr-TR', 1)}
+              {formatSmartNumber(hesap.bmi, numberLocale, 1)}
             </div>
             <div className="text-lg font-bold mt-1" style={{ color: hesap.kategori.renk }}>
               {hesap.kategori.emoji} {hesap.kategori.label}
@@ -158,7 +160,7 @@ export default function BmiHesaplamaCalculator() {
               <div className="flex justify-between gap-4 text-sm">
                 <span className="calc-muted">İdeal Kilo Aralığı</span>
                 <span className="font-bold text-[var(--foreground)]">
-                  {formatSmartNumber(hesap.idealMin, 'tr-TR', 1)} – {formatSmartNumber(hesap.idealMax, 'tr-TR', 1)} kg
+                  {formatSmartNumber(hesap.idealMin, numberLocale, 1)} – {formatSmartNumber(hesap.idealMax, numberLocale, 1)} kg
                 </span>
               </div>
             </div>
@@ -167,7 +169,7 @@ export default function BmiHesaplamaCalculator() {
               <div className="flex justify-between gap-4 text-sm">
                 <span className="calc-muted">BMI Formülü</span>
                 <span className="font-mono text-[var(--foreground)] text-right">
-                  BMI = {formatSmartNumber(hesap.kiloKg, 'tr-TR', 1)} / ({formatSmartNumber(hesap.boyMetre, 'tr-TR', 2)})²
+                  BMI = {formatSmartNumber(hesap.kiloKg, numberLocale, 1)} / ({formatSmartNumber(hesap.boyMetre, numberLocale, 2)})²
                 </span>
               </div>
             </div>
@@ -175,7 +177,7 @@ export default function BmiHesaplamaCalculator() {
 
           <div className="calc-soft rounded-xl p-4">
             <p className="text-sm calc-muted">
-              Hesaplanan detaylı sonuç: <strong className="text-[var(--foreground)]">{formatSmartNumber(hesap.bmi, 'tr-TR', 2)}</strong>
+              Hesaplanan detaylı sonuç: <strong className="text-[var(--foreground)]">{formatSmartNumber(hesap.bmi, numberLocale, 2)}</strong>
               {hesap.yasNum ? ` • Yaş: ${hesap.yasNum}` : ''}
               {` • Cinsiyet: ${cinsiyet === 'erkek' ? 'Erkek' : 'Kadın'}`}
             </p>
@@ -218,7 +220,7 @@ export default function BmiHesaplamaCalculator() {
           <h3 className="calc-section-title">BMI hesaplama hakkında</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           <div className="calc-soft rounded-xl p-4">
             <p className="calc-prose">
               Vücut kitle indeksi, kişinin kilosunun boyunun metre cinsinden karesine bölünmesiyle bulunur.
@@ -226,12 +228,6 @@ export default function BmiHesaplamaCalculator() {
             </p>
           </div>
 
-          <div className="calc-soft rounded-xl p-4">
-            <p className="calc-prose">
-              Sık aramalar: <strong>bmi hesaplama</strong>, <strong>vücut kitle indeksi hesaplama</strong>,
-              <strong> ideal kilo aralığı</strong>, <strong>boy kilo endeksi</strong>.
-            </p>
-          </div>
         </div>
 
         <div className="calc-panel rounded-xl p-4">
