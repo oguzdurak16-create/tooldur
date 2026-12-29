@@ -22,7 +22,7 @@ const BUCKET = 'tooldur-cad';
 const FILES: SetupFile[] = [
   {
     key: 'solidworks',
-    title: 'TooldurCAD SolidWorks Setup',
+    title: 'CAD Destek SolidWorks Setup',
     desc: 'Lisanslı SOLIDWORKS kullanıcıları için görev bölmesi paneli ve CAD destek araçları kurulum paketi.',
     fileName: TOOLDUR_CAD.fileName,
     version: `v${TOOLDUR_CAD.version}`,
@@ -86,17 +86,17 @@ export default function DownloadSetupClient() {
     <main style={{ minHeight: '80vh', padding: '56px 16px 80px', background: 'var(--bg)' }}>
       <section className="td-container" style={{ maxWidth: 1180 }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 13px', borderRadius: 999, background: 'rgba(255,177,27,.1)', border: '1px solid rgba(255,177,27,.22)', color: 'var(--amber)', fontWeight: 900, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase' }}>
-          TooldurCAD · Güncel sürüm v{TOOLDUR_CAD.version}
+          CAD Destek · Güncel sürüm v{TOOLDUR_CAD.version}
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.05fr) minmax(300px, .95fr)', gap: 26, alignItems: 'center', marginTop: 18 }} className="tdcad-hero-grid">
           <div>
             <h1 style={{ margin: '0 0 12px', color: 'var(--ink)', fontSize: 'clamp(34px, 5vw, 58px)', lineHeight: 1.02, letterSpacing: '-.05em' }}>
-              TooldurCAD v{TOOLDUR_CAD.version} SOLIDWORKS eklentisi
+              CAD Destek v{TOOLDUR_CAD.version} SOLIDWORKS eklentisi
             </h1>
 
             <p style={{ maxWidth: 790, color: 'var(--ink-3)', fontSize: 17, lineHeight: 1.75, marginBottom: 22 }}>
-              TooldurCAD, SOLIDWORKS görev bölmesinde çalışan ücretsiz bir eklentidir. Seçtiğiniz mil ya da deliğin çapını okur; segman, O-ring ve kama kanalını, imbus baş yuvasını ve havşayı tablo ölçüsüyle modele açar. Kılavuz, tolerans, tork ve sac büküm dahil 38 hesap da aynı paneldedir.
+              CAD Destek, SOLIDWORKS görev bölmesinde çalışan ücretsiz bir eklentidir. Seçtiğiniz mil ya da deliğin çapını okur; segman, O-ring ve kama kanalını, imbus baş yuvasını ve havşayı tablo ölçüsüyle modele açar. Kılavuz, tolerans, tork ve sac büküm dahil 38 hesap da aynı paneldedir. Programın eski adı TooldurCAD’dir.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12, marginBottom: 24 }}>
@@ -199,9 +199,9 @@ export default function DownloadSetupClient() {
             <ol style={{ paddingInlineStart: 24, margin: '0 0 12px', listStyle: 'decimal' }}>
               <li>Setup dosyasını indirin ve açıksa SOLIDWORKS’ü kapatın.</li>
               <li>Setup dosyasını çalıştırın ve Windows yönetici izni ekranını onaylayın. Eski sürüm kuruluysa kaldırmanız gerekmez.</li>
-              <li>Kurulum başarı mesajı verince SOLIDWORKS’ü açın. <strong>Araçlar → Eklentiler</strong> (Tools → Add-Ins) bölümünden <strong>Tooldur CAD Yardımcısı</strong> kutusunu işaretleyin. Her açılışta yüklenmesi için başlangıç kutusunu da işaretleyebilirsiniz.</li>
+              <li>Kurulum başarı mesajı verince SOLIDWORKS’ü açın. <strong>Araçlar → Eklentiler</strong> (Tools → Add-Ins) bölümünden <strong>CAD Destek</strong> kutusunu işaretleyin. Her açılışta yüklenmesi için başlangıç kutusunu da işaretleyebilirsiniz.</li>
             </ol>
-            <p style={{ margin: 0 }}>Kurulum hata verirse günlük dosyası: <code style={{ overflowWrap: 'anywhere' }}>%TEMP%\TooldurCAD_{TOOLDUR_CAD.version}_offline_install.log</code></p>
+            <p style={{ margin: 0 }}>Kurulum hata verirse günlük dosyası: <code style={{ overflowWrap: 'anywhere' }}>%TEMP%\CAD_Destek_{TOOLDUR_CAD.version}_offline_install.log</code></p>
             <details style={{ marginTop: 10 }}>
               <summary>İndirme doğrulaması (SHA-256)</summary>
               <p style={{ margin: '6px 0' }}>Kurulum dosyası dijital olarak imzalanmamıştır. Dosyayı yalnızca bu resmi Tooldur sayfasından indirin.</p>
@@ -215,7 +215,7 @@ export default function DownloadSetupClient() {
             <HeartHandshake size={22} color="var(--amber)" />
             <h2 style={{ margin: 0, color: 'var(--ink)', fontSize: 22 }}>Tooldur’u destekle</h2>
           </div>
-          <p style={{ color: 'var(--ink-3)', lineHeight: 1.65, margin: '0 0 16px' }}>TooldurCAD, ücretsiz mühendislik araçları ve proje yönetimi özellikleri bağımsız olarak geliştiriliyor. Gönüllü destekler yeni araçların ve güncellemelerin devamına katkı sağlar.</p>
+          <p style={{ color: 'var(--ink-3)', lineHeight: 1.65, margin: '0 0 16px' }}>CAD Destek, ücretsiz mühendislik araçları ve proje yönetimi özellikleri bağımsız olarak geliştiriliyor. Gönüllü destekler yeni araçların ve güncellemelerin devamına katkı sağlar.</p>
           <Link href="/bizi-destekle" style={{ minHeight: 44, padding: '0 16px', borderRadius: 14, display: 'inline-flex', alignItems: 'center', gap: 9, background: 'linear-gradient(180deg, #ffd47a, #ffb11b)', color: '#090d15', textDecoration: 'none', fontWeight: 900 }}>
             Bizi Destekle <ArrowRight size={17} />
           </Link>

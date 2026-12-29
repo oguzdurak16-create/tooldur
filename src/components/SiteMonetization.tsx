@@ -74,7 +74,7 @@ export default function SiteMonetization() {
         >
           <div>
             <strong style={{ display: 'block', marginBottom: 5 }}>{en ? 'Support Tooldur’s development' : 'Tooldur işine yarıyorsa gelişimini destekle.'}</strong>
-            <span style={{ fontSize: 14, opacity: 0.72 }}>{en ? 'Help keep new engineering tools and TooldurCAD updates free.' : 'Yeni mühendislik araçları ve TooldurCAD geliştirmeleri ücretsiz kalmaya devam etsin.'}</span>
+            <span style={{ fontSize: 14, opacity: 0.72 }}>{en ? 'Help keep new engineering tools and CAD Destek updates free.' : 'Yeni mühendislik araçları ve CAD Destek geliştirmeleri ücretsiz kalmaya devam etsin.'}</span>
           </div>
           <Link
             href={en ? getLocalizedPath('en', 'support') : '/bizi-destekle'}

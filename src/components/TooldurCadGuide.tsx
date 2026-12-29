@@ -94,7 +94,7 @@ export default function TooldurCadGuide({ locale = 'tr' }: { locale?: Locale }) 
         <ol className={css.steps}>
           {text.steps.map(([name, desc, alt], index) => (
             <li key={name}>
-              <Image unoptimized src={`/tooldurcad/v42/step-${index + 1}.webp`} width={510} height={620} alt={alt} />
+              <Image unoptimized src={`/tooldurcad/v2/step-${index + 1}.webp`} width={510} height={620} alt={alt} />
               <h3>{index + 1}. {name}</h3>
               <p>{desc}</p>
             </li>

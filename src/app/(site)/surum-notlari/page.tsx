@@ -3,11 +3,17 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Sürüm Notları',
-  description: 'Tooldur ve TooldurCAD için güncel sürüm notları, yeni özellikler ve geliştirme kayıtları.',
+  description: 'Tooldur ve CAD Destek için güncel sürüm notları, yeni özellikler ve geliştirme kayıtları.',
   alternates: { canonical: '/surum-notlari' },
 };
 
 const versions = [
+  {
+    version: 'v2.0',
+    title: 'TooldurCAD artık CAD Destek',
+    date: 'Aralık 2026',
+    items: ['Programın adı CAD Destek oldu. Eski TooldurCAD kurulumunun yerine geçer; önce kaldırmanız gerekmez.', 'Millerin teknik resim taslağı yenilendi: eksen yatay gelir, boylar altta, çaplar üstte yazılır.', 'Kör delik veya iç kademe varsa kesit eklenir; iç çaplar ve derinlikler kesitte verilir.', 'Plakalarda delik konumları, diş adı ve havşa ölçüleri eklendi. Aynı ölçü iki kez yazılmaz.', 'Taslak bitince elle tamamlanacak ölçüler kısa bir liste olarak gösterilir.'],
+  },
   {
     version: 'v1.0.42',
     title: 'TooldurCAD modele kanal açıyor, panel yenilendi',
@@ -39,7 +45,7 @@ export default function SurumNotlariPage() {
     <main style={{ background: 'var(--bg)', minHeight: '100vh', padding: '38px 0 80px' }}>
       <div className="td-container">
         <h1 style={{ color: 'var(--ink)', fontSize: 'clamp(32px,4vw,54px)', letterSpacing: '-.05em', margin: 0 }}>Sürüm Notları</h1>
-        <p style={{ color: 'var(--ink-4)', maxWidth: 720, lineHeight: 1.7 }}>Tooldur, TooldurCAD ve proje yönetimi özelliklerinde yapılan önemli güncellemeler.</p>
+        <p style={{ color: 'var(--ink-4)', maxWidth: 720, lineHeight: 1.7 }}>Tooldur, CAD Destek ve proje yönetimi özelliklerinde yapılan önemli güncellemeler.</p>
         <div style={{ display: 'grid', gap: 16, marginTop: 24 }}>
           {versions.map((v) => (
             <article key={v.version} style={{ border: '1px solid var(--border)', borderRadius: 22, padding: 20, background: 'var(--bg-card)' }}>
@@ -52,7 +58,7 @@ export default function SurumNotlariPage() {
             </article>
           ))}
         </div>
-        <Link href="/kurulum-indir" style={{ display:'inline-flex', marginTop: 22, color:'var(--amber)', fontWeight:900 }}>TooldurCAD indirme sayfasına git →</Link>
+        <Link href="/kurulum-indir" style={{ display:'inline-flex', marginTop: 22, color:'var(--amber)', fontWeight:900 }}>CAD Destek indirme sayfasına git →</Link>
       </div>
     </main>
   );

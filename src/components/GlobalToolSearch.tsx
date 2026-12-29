@@ -46,10 +46,10 @@ export default function GlobalToolSearch({ locale }: Props) {
     },
     {
       href: getLocalizedPath(locale, 'tooldurcad'),
-      title: 'TooldurCAD',
+      title: 'CAD Destek',
       description: locale === 'tr' ? 'SolidWorks eklentisi ve kurulum adımları.' : 'SOLIDWORKS add-in and setup instructions.',
       icon: Wrench,
-      terms: 'cad cam solidworks eklenti addin desktop kurulum indir',
+      terms: 'tooldurcad cad destek cam solidworks eklenti addin desktop kurulum indir',
     },
     {
       href: getLocalizedPath(locale, 'blog'),

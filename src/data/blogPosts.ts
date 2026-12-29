@@ -169,7 +169,7 @@ export const blogPosts: BlogPost[] = [
     faq: [
       { question: 'Kama ölçüsü sadece mil çapına göre seçilebilir mi?', answer: 'Ön seçim mil çapına göre yapılabilir; ancak tork, malzeme, yük tipi ve çalışma şartları ayrıca kontrol edilmelidir.' },
       { question: 'Kama kanalı toleransı yazmak gerekli mi?', answer: 'Fonksiyonel bağlantılarda gereklidir. Tolerans belirtilmezse imalatçı genel toleransla işleyebilir ve montajda istenmeyen boşluk veya sıkılık oluşabilir.' },
-      { question: 'Kama kanalı teknik çağrısı otomatik oluşturulabilir mi?', answer: 'TooldurCAD ve Tooldur içindeki teknik çağrı araçları, seçilen değerlere göre kopyalanabilir teknik not üretmek için kullanılabilir.' },
+      { question: 'Kama kanalı teknik çağrısı otomatik oluşturulabilir mi?', answer: 'CAD Destek ve Tooldur içindeki teknik çağrı araçları, seçilen değerlere göre kopyalanabilir teknik not üretmek için kullanılabilir.' },
     ],
   },
   {

@@ -18,12 +18,12 @@ import { KREOSUS_SUPPORT_URL } from '@/lib/support';
 export const metadata: Metadata = {
   title: 'Bizi Destekle',
   description:
-    'Tooldur ücretsiz mühendislik araçları, TooldurCAD ve proje yönetimi özelliklerinin gelişimini destekleyin.',
+    'Tooldur ücretsiz mühendislik araçları, CAD Destek ve proje yönetimi özelliklerinin gelişimini destekleyin.',
   alternates: { canonical: 'https://www.tooldur.com/bizi-destekle' },
   openGraph: {
     title: 'Bizi Destekle',
     description:
-      'Ücretsiz mühendislik araçları, TooldurCAD ve proje yönetimi özelliklerinin gelişimine katkı sağlayın.',
+      'Ücretsiz mühendislik araçları, CAD Destek ve proje yönetimi özelliklerinin gelişimine katkı sağlayın.',
     url: 'https://www.tooldur.com/bizi-destekle',
     images: [{ url: '/support/tooldur-support-cover.png', width: 1920, height: 1080, alt: 'Tooldur destek sayfası' }],
   },
@@ -37,7 +37,7 @@ const supportReasons = [
   },
   {
     icon: Wrench,
-    title: 'TooldurCAD geliştirmeleri',
+    title: 'CAD Destek geliştirmeleri',
     text: 'Masaüstü uygulama ve CAD destek panelindeki yeni modüllerin, teknik çağrı metinlerinin ve arayüz iyileştirmelerinin devamını destekler.',
   },
   {
@@ -56,7 +56,7 @@ const tiers = [
   {
     name: 'Mühendis Destekçi',
     price: '₺100',
-    text: 'TooldurCAD ve yeni hesaplama araçlarının geliştirilmesine daha güçlü destek.',
+    text: 'CAD Destek ve yeni hesaplama araçlarının geliştirilmesine daha güçlü destek.',
   },
   {
     name: 'Ana Destekçi',
@@ -67,7 +67,7 @@ const tiers = [
 
 const roadmap = [
   'Yeni mekanik hesaplama araçları',
-  'TooldurCAD için yeni modüller',
+  'CAD Destek için yeni modüller',
   'Proje kaydetme ve görev takibi geliştirmeleri',
   'Daha hızlı, sade ve mobil uyumlu arayüz',
   'Standartlara uygun teknik not ve çağrı metinleri',
@@ -238,7 +238,7 @@ export default function BiziDesteklePage() {
               Hesapla. <span>Kaydet.</span> Takip Et.
             </h1>
             <p className="support-lead">
-              Tooldur; ücretsiz mühendislik hesaplama araçları, TooldurCAD ve üye olarak kullanılabilen proje kaydetme/takip özellikleriyle gelişiyor. Desteğiniz yeni araçların ve proje yönetimi altyapısının sürdürülebilir şekilde büyümesine katkı sağlar.
+              Tooldur; ücretsiz mühendislik hesaplama araçları, CAD Destek ve üye olarak kullanılabilen proje kaydetme/takip özellikleriyle gelişiyor. Desteğiniz yeni araçların ve proje yönetimi altyapısının sürdürülebilir şekilde büyümesine katkı sağlar.
             </p>
             <div className="support-actions">
               <a className="support-btn support-btn-primary" href={KREOSUS_SUPPORT_URL} target="_blank" rel="noopener noreferrer">
@@ -269,7 +269,7 @@ export default function BiziDesteklePage() {
             <div className="support-kicker">Bizi destekleyin</div>
             <h2>Desteğiniz Tooldur’un gelişmesine katkı sağlar.</h2>
             <p style={{ color: 'var(--ink-3)', lineHeight: 1.72, marginTop: 12, maxWidth: 720 }}>
-              Tooldur’u ücretsiz mühendislik araçları, TooldurCAD ve proje yönetimi özellikleriyle daha güçlü hale getirmek için gönüllü destek verebilirsiniz. Destek işlemleri güvenli şekilde Kreosus üzerinden tamamlanır.
+              Tooldur’u ücretsiz mühendislik araçları, CAD Destek ve proje yönetimi özellikleriyle daha güçlü hale getirmek için gönüllü destek verebilirsiniz. Destek işlemleri güvenli şekilde Kreosus üzerinden tamamlanır.
             </p>
             <div className="support-actions" style={{ marginTop: 20 }}>
               <a className="support-btn support-btn-primary" href={KREOSUS_SUPPORT_URL} target="_blank" rel="noopener noreferrer">
@@ -282,7 +282,7 @@ export default function BiziDesteklePage() {
             <h3 style={{ margin: '12px 0 8px', color: 'var(--ink)', fontSize: 22 }}>Destek neleri güçlendirir?</h3>
             <ul className="support-list">
               <li><BadgeCheck size={17} color="#35f0b6" /> Yeni mühendislik hesaplama araçları</li>
-              <li><BadgeCheck size={17} color="#35f0b6" /> TooldurCAD modülleri ve teknik çağrı metinleri</li>
+              <li><BadgeCheck size={17} color="#35f0b6" /> CAD Destek modülleri ve teknik çağrı metinleri</li>
               <li><BadgeCheck size={17} color="#35f0b6" /> Üyelikli proje kaydetme ve takip sistemi</li>
             </ul>
           </div>
@@ -293,7 +293,7 @@ export default function BiziDesteklePage() {
             <div className="support-kicker">Destek katmanları</div>
             <h2>Küçük destekler doğrudan geliştirmeye gider.</h2>
             <p>
-              Katmanlar gönüllü destek içindir. Tooldur araçlarının ücretsiz kalmasına, TooldurCAD’in gelişmesine ve proje yönetimi tarafındaki üyelikli takip yapısının güçlenmesine katkı sağlar.
+              Katmanlar gönüllü destek içindir. Tooldur araçlarının ücretsiz kalmasına, CAD Destek’in gelişmesine ve proje yönetimi tarafındaki üyelikli takip yapısının güçlenmesine katkı sağlar.
             </p>
           </div>
           <div className="support-tiers">
@@ -325,7 +325,7 @@ export default function BiziDesteklePage() {
         </section>
 
         <section className="support-section support-note">
-          <strong style={{ color: 'var(--ink)' }}>Not:</strong> Tooldur bağımsız bir mühendislik platformudur. Destek ödemeleri gönüllüdür; zorunlu üyelik, lisans satışı veya teknik danışmanlık hizmeti anlamına gelmez. TooldurCAD; Dassault Systèmes veya SOLIDWORKS tarafından geliştirilmiş, desteklenmiş, onaylanmış ya da sertifikalandırılmış resmi bir ürün değildir.
+          <strong style={{ color: 'var(--ink)' }}>Not:</strong> Tooldur bağımsız bir mühendislik platformudur. Destek ödemeleri gönüllüdür; zorunlu üyelik, lisans satışı veya teknik danışmanlık hizmeti anlamına gelmez. CAD Destek; Dassault Systèmes veya SOLIDWORKS tarafından geliştirilmiş, desteklenmiş, onaylanmış ya da sertifikalandırılmış resmi bir ürün değildir.
         </section>
       </section>
     </main>

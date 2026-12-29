@@ -87,7 +87,7 @@ export default function CadLanding({ locale }: { locale: CadLocale }) {
         <nav aria-label={copy.related}>
           <Link href={locale === 'tr' ? '/araclar' : '/en/tools'}>{copy.tools}</Link>
           <Link href="/arac/sac-yerlesim-hesaplama">{copy.sheet}</Link>
-          <Link href={locale === 'tr' ? '/kurulum-indir' : '/en/tooldurcad'}>TooldurCAD</Link>
+          <Link href={locale === 'tr' ? '/kurulum-indir' : '/en/tooldurcad'}>CAD Destek</Link>
           <a href="/cad-engine/NOTICE.txt">{copy.licenses}</a>
         </nav>
       </div>

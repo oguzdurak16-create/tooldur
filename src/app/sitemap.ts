@@ -46,8 +46,8 @@ const DECEMBER_PATHS = new Set([
   '/en/tool/iso-gecme-tolerans-hesaplama',
   '/en/tool/kablo-kesiti-hesaplama',
 ]);
-// TooldurCAD v1.0.42 sayfaları.
-const CAD_RELEASE_DATE = new Date('2026-12-25T00:00:00+03:00');
+// CAD Destek v2.0 sayfaları.
+const CAD_RELEASE_DATE = new Date('2026-12-29T00:00:00+03:00');
 const POLICY_RELEASE_DATE = new Date('2026-05-21T00:00:00+03:00');
 
 function roundPriority(value: number) {

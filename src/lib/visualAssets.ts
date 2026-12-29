@@ -17,7 +17,7 @@ const topic = (name: string, alt: string, caption: string): SiteVisual => ({
 export const siteVisuals = {
   home: topic('dashboard-workbench', 'Mühendislik hesaplama paneli, grafikler ve teknik araçlar', 'Mühendislik hesapları ve dijital çalışma alanı'),
   manufacturing: topic('tool-sheet-metal', 'Sac büküm kalıbı, büküm çizgisi ve ölçülendirme şeması', 'Sac metal, büküm ve imalat hesapları'),
-  cad: topic('tool-software', 'Kod ve CAD iş akışını temsil eden temiz teknik arayüz', 'TooldurCAD ve dijital mühendislik araçları'),
+  cad: topic('tool-software', 'Kod ve CAD iş akışını temsil eden temiz teknik arayüz', 'CAD Destek ve dijital mühendislik araçları'),
   guides: topic('tool-general', 'Hesap makinesi, geometri ve teknik ölçülendirme araçları', 'Teknik bilgi, formüller ve uygulama rehberleri'),
   project: topic('project-management', 'Kanban kolonları, görev kartları ve tamamlanma işareti', 'Proje, görev, termin ve ekip yönetimi'),
   dashboard: topic('dashboard-workbench', 'Mühendislik paneli, hesaplama grafiği ve modül kartları', 'Mühendislik paneli ve kişisel çalışma alanı'),

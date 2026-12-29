@@ -78,7 +78,7 @@ export default function Home() {
     </div>
 
     <section className={`${styles.container} ${styles.extras}`} aria-label="Diğer çalışma araçları">
-      <div className={styles.extra}><span className={styles.smallLabel}>SOLIDWORKS İÇİN</span><h2>Hesaptan çizime.</h2><p>TooldurCAD yardımcı araçlarıyla tasarımına devam et.</p><Link href="/kurulum-indir"><Download size={16} /> TooldurCAD’i indir <ArrowRight size={16} /></Link></div>
+      <div className={styles.extra}><span className={styles.smallLabel}>SOLIDWORKS İÇİN</span><h2>Hesaptan çizime.</h2><p>CAD Destek yardımcı araçlarıyla tasarımına devam et.</p><Link href="/kurulum-indir"><Download size={16} /> CAD Destek’i indir <ArrowRight size={16} /></Link></div>
       <div className={styles.extra}><span className={styles.smallLabel}>SATINALMA İÇİN</span><h2>Sipariş ve faturayı karşılaştır.</h2><p>InvoiceGuard ile miktar ve birim fiyat farklarını tarayıcında kontrol et.</p><a href="https://invoiceguard.hatchable.site/?utm_source=tooldur&utm_medium=referral&utm_campaign=launch" target="_blank" rel="noopener noreferrer">InvoiceGuard’ı aç <ArrowRight size={16} /></a></div>
     </section>
 

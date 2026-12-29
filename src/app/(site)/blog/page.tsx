@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.tooldur.com/blog' },
   openGraph: {
     title: 'Tooldur Blog - Mühendislik Rehberleri',
-    description: 'Makine tasarımı, tolerans, teknik resim ve TooldurCAD odaklı pratik mühendislik içerikleri.',
+    description: 'Makine tasarımı, tolerans, teknik resim ve CAD Destek odaklı pratik mühendislik içerikleri.',
     url: 'https://www.tooldur.com/blog',
     type: 'website',
     siteName: 'Tooldur',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Tooldur Blog - Mühendislik Rehberleri',
-    description: 'Makine tasarımı, tolerans, teknik resim ve TooldurCAD odaklı pratik mühendislik içerikleri.',
+    description: 'Makine tasarımı, tolerans, teknik resim ve CAD Destek odaklı pratik mühendislik içerikleri.',
     images: [siteVisuals.guides.og],
   },
 };
@@ -208,7 +208,7 @@ export default function BlogPage() {
             <div className="td-blog-kicker"><BookOpen size={16} /> Tooldur Blog</div>
             <h1>Makine tasarımı için pratik mühendislik rehberleri</h1>
             <p>
-              Tolerans, kama kanalı, kılavuz matkap, teknik resim ve TooldurCAD odaklı içerikler.
+              Tolerans, kama kanalı, kılavuz matkap, teknik resim ve CAD Destek odaklı içerikler.
               Amaç; aranan teknik bilgileri sade, uygulanabilir ve hesaplama araçlarıyla bağlantılı şekilde sunmak.
             </p>
             <div className="td-blog-actions">

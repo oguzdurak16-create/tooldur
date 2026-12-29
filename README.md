@@ -18,7 +18,7 @@ npm run dev
 - `public/` altındaki tüm görseller korunmuştur.
 - `public/home/` ana sayfa hero görsellerini içerir.
 - `public/visuals/` araç, kategori ve sosyal paylaşım görsellerini içerir.
-- `public/tooldurcad/` TooldurCAD ekran görüntülerini içerir.
+- `public/tooldurcad/` CAD Destek ekran görüntülerini içerir.
 - Eski güncelleme notları ve TypeScript build çıktısı paket dışına alınmıştır.
 
 ## 17 Temmuz 2026 site geliştirmesi
